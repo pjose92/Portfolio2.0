@@ -29,8 +29,8 @@ function Footer() {
           ))}
       </FooterSocialContainer>
       <FooterLink
-        aria-label="Lien github du Portfolio"
-        href="https://github.com/Mousticke/portfolio-new"
+        aria-label="Portfolio to Github"
+        href="https://github.com/pjose92"
         target="_blank"
         rel="noreferrer noopener"
       >
