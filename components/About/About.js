@@ -94,6 +94,9 @@ function About(props, ref) {
               <AboutListItem>HTML</AboutListItem>
               <AboutListItem>CSS</AboutListItem>
               <AboutListItem>JavaScript</AboutListItem>
+              <AboutListItem>Jest</AboutListItem>
+              <AboutListItem>Storybook</AboutListItem>
+              <AboutListItem>Figma</AboutListItem>
             </AboutListContainer>
           </AboutTechnologies>
         </div>
