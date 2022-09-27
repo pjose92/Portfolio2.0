@@ -29,12 +29,6 @@ const SEO = ({ page = "" }) => {
       <meta name="keywords" content={`${get(metaTag, "keywords", "")}`} />
       <meta itemProp="name" content={get(metaTag, "title", "")} />
       <meta name="theme-color" content="#060E19" />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:url" content={`${get(metaTag, "url", "")}${page}`} />
-      <meta
-        name="twitter:description"
-        content={get(metaTag, "description", "")}
-      />
       <meta
         property="og:description"
         content={get(metaTag, "description", "")}

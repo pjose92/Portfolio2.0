@@ -8,8 +8,8 @@ import {
 
 export const getSocialIcon = (name) => {
   switch (name) {
-    case "facebook":
-      return <FaFacebookF />;
+    // case "facebook":
+    //   return <FaFacebookF />;
     case "github":
       return <FaGithub />;
     case "linkedIn":
