@@ -7,7 +7,6 @@ import {
   HeroSummary,
   HeroActions,
   HeroContainer,
-  HeroCitation,
 } from "./Landing.styles";
 import Link from "next/link";
 import React from "react";

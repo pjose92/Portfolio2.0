@@ -3,18 +3,6 @@ import breakpoints from "@/styles/breakpoints";
 
 const { default: styled } = require("styled-components");
 
-export const BitmojiContainer = styled.div`
-  position: relative;
-  display: none;
-  max-width: 180px;
-  min-width: 170px;
-  @media ${breakpoints.media_screens.portrait_tablet} {
-    display: block;
-    margin-block-end: 20px;
-    align-self: center;
-  }
-`;
-
 export const ContactHead = styled.h2`
   font-size: clamp(30px, 20px + 2vw, 60px);
   font-weight: 700;
