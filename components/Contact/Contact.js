@@ -14,7 +14,7 @@ function Contact(props, ref) {
   return (
     <ContactSection id={props.id} ref={ref}>
       <ContactInterest className="contact-heading">
-        Are you still interested ?
+        Are you still interested?
       </ContactInterest>
       <ContactHead className="contact-subhead">Get In Touch!</ContactHead>
       <ContactSummary className="contact-summary">
