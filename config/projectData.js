@@ -10,7 +10,7 @@ const projects = [
       { name: "CSS", id: "0_1" },
       { name: "JavaScript", id: "0_2" },
     ],
-    source: "https://github.com/pjose92/projecta",
+    source: "https://github.com/pjose92/project",
     visit: "https://www.thesplandscaping.com/",
     id: 0,
   },
@@ -30,19 +30,35 @@ const projects = [
     id: 1,
   },
   {
-    title: "ToDo Web App",
+    title: "Password Generator",
     type: "Front-End Project",
     description:
-      "To-Do app developed in React with class components. The App can add, cross off and clear all the list after completed. With localStorge you can refresh the page and your list will still be there.",
-    image: "/projects/reactTodo.png",
+      "A Password Generator built in HTML, CSS, and JavaScript. User is able ot generate a password with choices from number of characters, letters, nunbers, and more.",
+    image: "/projects/passwordGenerator.png",
     tags: [
-      { name: "React", id: "2_0" },
-      { name: "Material-UI", id: "2_1" },
+      { name: "HTML", id: "2_0" },
+      { name: "CSS", id: "2_1" },
+      { name: "JavaScript", id: "2_2" },
+
     ],
-    source: "https://github.com/pjose92/React-Todo/tree/jose-Perezguerrero",
-    visit: "https://doreact.netlify.app/",
+    source: "https://github.com/pjose92/passwordGenerator",
+    visit: "https://nowpasswordgenerator.netlify.app/",
     id: 2,
   },
+  // {
+  //   title: "Sunnyside",
+  //   type: "Front-End Project",
+  //   description:
+  //     "To-Do app developed in React with class components. The App can add, cross off and clear all the list after completed. With localStorge you can refresh the page and your list will still be there.",
+  //   image: "/projects/reactTodo.png",
+  //   tags: [
+  //     { name: "React", id: "2_0" },
+  //     { name: "Material-UI", id: "2_1" },
+  //   ],
+  //   source: "",
+  //   visit: "https://doreact.netlify.app/",
+  //   id: 2,
+  // },
 ];
 
 export default projects;

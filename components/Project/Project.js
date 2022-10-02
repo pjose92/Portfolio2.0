@@ -7,7 +7,6 @@ import {
   ProjectDescriptionContainer,
   ProjectPreview,
   ProjectSection,
-  ProjectSubInfoMd,
   ProjectTag,
   ProjectTags,
   ProjectTitle,
