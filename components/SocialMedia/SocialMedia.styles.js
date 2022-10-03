@@ -16,7 +16,7 @@ export const SocialMediaContainer = styled.div`
 `;
 
 export const SocialMediaList = styled.div`
-  display flex;
+  display: flex;
   flex-direction: column;
   align-items: center;
   margin: 0;
