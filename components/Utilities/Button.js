@@ -131,7 +131,7 @@ const Button = React.forwardRef(
       as,
       ...props
     },
-    ref,
+    ref
   ) => {
     const classes = classNames(className);
 
@@ -148,8 +148,7 @@ const Button = React.forwardRef(
           aria-label={props.ariaLabel}
           href={props.href}
           target="_blank"
-          rel="noreferrer noopener"
-        >
+          rel="noreferrer noopener">
           {children}
         </StyledAnchor>
       );
@@ -162,12 +161,11 @@ const Button = React.forwardRef(
         size={size}
         align={align}
         type={type}
-        ref={ref}
-      >
+        ref={ref}>
         {children}
       </StyledButton>
     );
-  },
+  }
 );
 Button.defaultProps = {
   className: "",

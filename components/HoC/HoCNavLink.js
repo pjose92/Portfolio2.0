@@ -7,7 +7,7 @@ const HoCNavLink = (
   navLinks,
   navType,
   setShowSide,
-  activeLink,
+  activeLink
 ) => {
   const handleAsideClosing = () => {
     setShowSide((prevState) => !prevState);
@@ -26,8 +26,7 @@ const HoCNavLink = (
               ) : (
                 <a
                   className={`${activeLink === element ? "active" : ""}`}
-                  aria-label={name}
-                >
+                  aria-label={name}>
                   {name}
                 </a>
               )}

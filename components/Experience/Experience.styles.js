@@ -20,12 +20,10 @@ export const ExperienceArticle = styled.article`
     display: grid;
     grid-template-columns: 3fr minmax(250px, 2fr);
     gap: 50px;
-   
-    
   }
   .experience-summary {
     display: block;
-    & > p{
+    & > p {
       font-size: 0.9rem;
     }
   }

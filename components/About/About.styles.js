@@ -20,44 +20,41 @@ export const AboutArticle = styled.article`
     display: grid;
     grid-template-columns: 3fr minmax(250px, 2fr);
     gap: 50px;
-   
-    
   }
   .about-summary {
     display: block;
-    & > p{
+    & > p {
       font-size: 0.9rem;
     }
   }
-  .about-hero{
+  .about-hero {
     display: block;
     margin: 50px auto 0px;
     width: 70%;
     position: relative;
     @media ${breakpoints.media_screens.landscape_tablet} {
-        width: 100%;
-        margin: 0;
+      width: 100%;
+      margin: 0;
     }
 
-    & > span{
-        max-width:350px;
-        max-height:350px;
-        border-radius: 50%;
-        box-shadow: 0px 0px 16px 2px #00e0d8;
-        transition: ${transitionAll};
+    & > span {
+      max-width: 350px;
+      max-height: 350px;
+      border-radius: 50%;
+      box-shadow: 0px 0px 16px 2px #00e0d8;
+      transition: ${transitionAll};
+      & > img {
+        opacity: 1;
+      }
+      &:hover {
+        cursor: pointer;
+        box-shadow: 0px 0px 23px 15px #00e0d8;
         & > img {
-            opacity: 1;
+          opacity: 0.7;
         }
-        &:hover {
-            cursor: pointer;
-            box-shadow: 0px 0px 23px 15px #00e0d8; 
-            & > img {
-                opacity: 0.7;
-            }
-        }
+      }
     }
   }
-
 `;
 
 export const AboutHighlight = styled.a`
@@ -109,7 +106,6 @@ export const AboutListContainer = styled.ul`
   padding: 0px;
   overflow: hidden;
   list-style: none;
-
 `;
 export const AboutListItem = styled.li`
   position: relative;

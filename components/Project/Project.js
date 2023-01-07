@@ -56,8 +56,7 @@ function Project(props, ref) {
                   <a
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Source code"
-                  >
+                    aria-label="Source code">
                     <Image
                       title={title}
                       src={image}
@@ -76,8 +75,7 @@ function Project(props, ref) {
                   <a
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Source code"
-                  >
+                    aria-label="Source code">
                     <ProjectTitleMd className="mdDisplay">
                       {title}
                     </ProjectTitleMd>
@@ -92,7 +90,7 @@ function Project(props, ref) {
               {projectButtonComponent(source, visit, "smDisplay")}
               {projectTagsComponent(tags, "smDisplay")}
             </ProjectArticle>
-          ),
+          )
         )}
       </ProjectContainer>
     </ProjectSection>

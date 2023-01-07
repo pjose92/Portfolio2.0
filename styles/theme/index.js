@@ -30,7 +30,6 @@ const theme = {
     linkedInButton: "#0177b5",
     stackOverflowButton: "#ff4e00",
     githubButton: "#444",
-    
   },
 };
 

@@ -28,8 +28,7 @@ function Landing(props, ref) {
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Get my Resume"
-              >
+                aria-label="Get my Resume">
                 Get my Resume
               </a>
             </Link>

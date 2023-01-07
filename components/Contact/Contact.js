@@ -16,14 +16,13 @@ function Contact(props, ref) {
       </ContactInterest>
       <ContactHead className="contact-subhead">Get In Touch!</ContactHead>
       <ContactSummary className="contact-summary">
-        I am looking for new opportunities. You can always
-        contact me via email. Whether you contact me for an issue, questions,
-        comments or just for a greeting, I will answer you.
+        I am looking for new opportunities. You can always contact me via email.
+        Whether you contact me for an issue, questions, comments or just for a
+        greeting, I will answer you.
       </ContactSummary>
       <Link
         href="mailto:pjose14.jp38@yahoo.com.com?subject=Contact from your Portfolio"
-        passHref={true}
-      >
+        passHref={true}>
         <ContactButton className="boxButton" aria-label="Contact">
           Contact Me
         </ContactButton>
