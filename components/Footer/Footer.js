@@ -22,8 +22,7 @@ function Footer() {
               className={`${name}Button`}
               backgroundColor="#151b27"
               size="xs"
-              shape="rounded"
-            >
+              shape="rounded">
               {getSocialIcon(name)}
             </Button>
           ))}
@@ -32,8 +31,7 @@ function Footer() {
         aria-label="Portfolio to Github"
         href="https://github.com/pjose92"
         target="_blank"
-        rel="noreferrer noopener"
-      >
+        rel="noreferrer noopener">
         <p>Built by Jose Perez Guerrero</p>
         <p>NextJS ~ Styled Components</p>
       </FooterLink>

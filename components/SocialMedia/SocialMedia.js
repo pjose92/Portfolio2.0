@@ -18,8 +18,7 @@ function SocialMedia() {
               className={`${name}Button`}
               backgroundColor="#151b27"
               size="xs"
-              shape="rounded"
-            >
+              shape="rounded">
               {getSocialIcon(name)}
             </Button>
           ))}

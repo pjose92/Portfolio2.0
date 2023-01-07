@@ -13,7 +13,7 @@ function HoCNavLinkDesktop({ navLinksData, activeLink }) {
     navLinksData,
     "DefaultNav",
     null,
-    activeLink,
+    activeLink
   );
 }
 

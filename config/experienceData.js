@@ -5,12 +5,8 @@ const experiencesData = [
     url: "foxtro.com",
     title: "Frontend Engineer",
     type: "Full Time ",
-    summary:
-      "Built some cool shit",
-    jobs: [
-      "built cool shit",
-      "Destroyed bugs",
-    ],
+    summary: "Built some cool shit",
+    jobs: ["built cool shit", "Destroyed bugs"],
     startDate: "2021-09-27",
     endDate: "2022-09-16",
     tags: [

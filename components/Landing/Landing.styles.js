@@ -87,4 +87,3 @@ export const HeroActions = styled.div`
     }
   }
 `;
-

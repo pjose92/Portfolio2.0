@@ -39,7 +39,6 @@ const projects = [
       { name: "HTML", id: "2_0" },
       { name: "CSS", id: "2_1" },
       { name: "JavaScript", id: "2_2" },
-
     ],
     source: "https://github.com/pjose92/passwordGenerator",
     visit: "https://nowpasswordgenerator.netlify.app/",
