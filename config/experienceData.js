@@ -1,39 +1,13 @@
 const experiencesData = [
   {
-    id: "0",
+    id: 0,
     company: "Foxtrot",
-    url: "foxtro.com",
-    title: "Frontend Engineer",
+    url: "foxtrotco.com",
     type: "Full Time ",
-    summary: "Built some cool shit",
-    jobs: ["built cool shit", "Destroyed bugs"],
+    title: "I was a Frontend Engineer at Foxtrot, an e-commerce company.",
+    jobs: ["Contributed to a number of features and resolved numerous bugs.", "Wrote and rewrote various tests using Jest.", "Major project was the Store's page , which I collaborated on with Designers, QA, and other engineering team members. This feature allows users to view all stores in List View and navigate through different regions to display a new set of stores. They can also switch to Map View. It was a rewarding experience to bring this feature to life."],
     startDate: "2021-09-27",
     endDate: "2022-09-16",
-    tags: [
-      { id: "5_0", name: "Front-End" },
-      { id: "5_1", name: "Software" },
-      { id: "5_2", name: ".NET" },
-      { id: "5_3", name: "WebServices SOAP" },
-      { id: "5_4", name: "RestAPI" },
-      { id: "5_5", name: "V-Cycle" },
-      { id: "5_6", name: "GMC" },
-      { id: "5_7", name: "Bank" },
-      { id: "5_8", name: "Swift" },
-      { id: "5_9", name: "DB2" },
-      { id: "5_10", name: "RightFax" },
-    ],
-    contact: [
-      {
-        id: "5_0_0",
-        name: "",
-        title: "",
-      },
-      {
-        id: "5_0_1",
-        name: "",
-        title: "",
-      },
-    ],
   },
   // {
   //   id: "0",
