@@ -1,9 +1,6 @@
 import {
-  FaFacebookF,
   FaGithub,
-  FaStackOverflow,
   FaLinkedinIn,
-  FaInstagram,
 } from "react-icons/fa";
 
 export const getSocialIcon = (name) => {
