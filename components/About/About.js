@@ -1,3 +1,4 @@
+import techStack from "@/config/techStack";
 import Link from "next/link";
 import React from "react";
 import {
@@ -45,46 +46,20 @@ function About(props, ref) {
           <p>
             I have always loved creating things that rely on new technologies,
             especially in the{" "}
-            <AboutHashtag
-              aria-label="Front-End"
-              // target="_blank"
-              // rel="noreferrer noopener"
-            >
-              #Front-End
-            </AboutHashtag>
-            {/* </Link> */}. My goal is to improve my skills and best practices.
-            I love building web applications with{" "}
-            <AboutHashtag
-              aria-label="React"
-              // target="_blank"
-              // rel="noreferrer noopener"
-            >
-              #React
-            </AboutHashtag>
+            <AboutHashtag aria-label="Front-End">#Front-End</AboutHashtag>. My
+            goal is to improve my skills and best practices. I love building web
+            applications with{" "}
+            <AboutHashtag aria-label="React">#React</AboutHashtag>
             and
-            <AboutHashtag
-              aria-label="React"
-              // target="_blank"
-              // rel="noreferrer noopener"
-            >
-              #NextJS
-            </AboutHashtag>
-            .
+            <AboutHashtag aria-label="React">#NextJS</AboutHashtag>.
           </p>
 
           <AboutTechnologies>
             <p>Here are some technologies I have already working on:</p>
             <AboutListContainer>
-              <AboutListItem>React</AboutListItem>
-              <AboutListItem>NextJS</AboutListItem>
-              <AboutListItem>Styled-Components</AboutListItem>
-              <AboutListItem>HTML</AboutListItem>
-              <AboutListItem>CSS</AboutListItem>
-              <AboutListItem>JavaScript</AboutListItem>
-              <AboutListItem>Jest</AboutListItem>
-              <AboutListItem>Storybook</AboutListItem>
-              <AboutListItem>Figma</AboutListItem>
-              <AboutListItem>LaunchDarkly</AboutListItem>
+              {techStack.map(({ id, name }) => (
+                <AboutListItem key={id}>{name}</AboutListItem>
+              ))}
             </AboutListContainer>
           </AboutTechnologies>
         </div>
