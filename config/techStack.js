@@ -44,6 +44,10 @@ const techStack = [
     id: "10",
     name: "Shortcut",
   },
+  {
+    id: "11",
+    name: "Jira",
+  },
 ];
 
 export default techStack;
