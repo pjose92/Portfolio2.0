@@ -3,7 +3,7 @@ const projects = [
     title: "SP Landscaping",
     type: "Front-End Project",
     description:
-      "Re-Designed and deployed a one-page website for a landscaping business. Met all the requirements that the business owner needed.",
+      "Created and launched a sleek, one-page website for a landscaping business, expertly incorporating the client's desired features and functionality. Utilized a combination of HTML, CSS, and JavaScript for optimal design and performance, and deployed the site on the Netlify platform.",
     image: "/projects/spLandscape.png",
     tags: [
       { name: "HTML", id: "0_0" },
@@ -18,7 +18,7 @@ const projects = [
     title: "Magic Scroll",
     type: "Front-End Project",
     description:
-      "Built and deployed a clone of Apple Airpods Pro magic sroll effect. Desktop only.",
+      "Successfully replicated the iconic scrolling effect of the Apple AirPods Pro using a combination of HTML, CSS, and JavaScript, and successfully deployed it for use on Desktop only.",
     image: "/projects/Magic-Scroll.png",
     tags: [
       { name: "HTML", id: "1_0" },
@@ -33,7 +33,7 @@ const projects = [
     title: "Password Generator",
     type: "Front-End Project",
     description:
-      "A Password Generator built in HTML, CSS, and JavaScript. User is able ot generate a password with choices from number of characters, letters, nunbers, and more.",
+      "Customizable Password Generator, built with the latest HTML, CSS, and JavaScript technology. With the user in mind, designed a feature-rich tool that allows you to easily create a unique and complex password with a wide range of options, including the number of characters, inclusion of letters and numbers, and more.",
     image: "/projects/passwordGenerator.png",
     tags: [
       { name: "HTML", id: "2_0" },
