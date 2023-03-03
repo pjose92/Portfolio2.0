@@ -24,7 +24,7 @@ function Landing(props, ref) {
             {/* I&apos;m currently working as a Frontend Engineer at Foxtrot. */}
           </HeroSummary>
           <HeroActions>
-            <Link href="https://docs.google.com/document/d/1DIe4JFTGsQRusl3yJ9v45fvKytJs0imD75zOpXzEw6I/edit#heading=h.hioct4gs7vp9f">
+            <Link href="https://docs.google.com/document/d/14wHyRBLSzkqMdSVVo5pgYPOPM74IW8BTFRcnyfbyw58/edit">
               <a
                 target="_blank"
                 rel="noopener noreferrer"
