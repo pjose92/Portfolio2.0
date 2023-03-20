@@ -17,25 +17,27 @@ function Experience(props, ref) {
           <ExperienceArticle key={id}>
             <div className="experience-summary">
               <h4>{company}</h4>
-              <Link href="https://foxtrotco.com" passHref>
+              <Link href={`https://${url}`} passHref>
                 <ExperienceHashtag
-                  aria-label="Foxtrot-Home"
+                  aria-label={`${company}-Home`}
                   target="_blank"
                   rel="noreferrer noopener">
                   {url}
                 </ExperienceHashtag>
               </Link>
               <p>{title}</p>
-              <span>Some of my accomplishments </span>
+              <span>Accomplishments </span>
               <p>{jobs}</p>
-              <Link href="https://foxtrotco.com/stores/chicago" passHref>
-                <ExperienceHighlight
-                  aria-label="Foxtrot"
-                  target="_blank"
-                  rel="noreferrer noopener">
-                  Store's page
-                </ExperienceHighlight>
-              </Link>
+              {company === "Foxtrot" && (
+                <Link href={`https://${url}/stores/chicago`} passHref>
+                  <ExperienceHighlight
+                    aria-label={`${company}-Store`}
+                    target="_blank"
+                    rel="noreferrer noopener">
+                    Store's Page
+                  </ExperienceHighlight>
+                </Link>
+              )}
               <p>Start Date: {startDate}</p>
               <p>End Date: {endDate}</p>
             </div>
