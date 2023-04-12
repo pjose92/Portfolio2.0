@@ -82,6 +82,8 @@ export const ContactButton = styled.a`
   transition: ${transitionAll};
   &:hover {
     cursor: pointer;
-    background-color: ${(props) => props.theme.colors.hover_button};
+    background-color: black;
+    color: white;
+    /* background-color: ${(props) => props.theme.colors.hover_button}; */
   }
 `;

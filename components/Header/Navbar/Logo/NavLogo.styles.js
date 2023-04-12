@@ -9,7 +9,7 @@ export const NavLogoContainer = styled.div`
   a {
     white-space: nowrap;
     text-decoration: none;
-    color: #fff;
+    color: black;
     overflow: hidden;
     font-weight: 500;
     margin: 0 auto;
