@@ -87,7 +87,7 @@ export const AboutHighlight = styled.a`
 export const AboutHashtag = styled.a`
   background-color: #182030;
   box-shadow: inset 0 0 0 1px #246;
-  color: #9daccc;
+  color: white; //#9daccc;
   border: 1px solid transparent;
   border-radius: 6px;
   padding: 0 5px;
@@ -96,7 +96,7 @@ export const AboutHashtag = styled.a`
   font-family: ${(props) => props.theme.fonts.mono};
   font-size: 0.8rem;
   &:hover {
-    background-color: #273045;
+    background-color: black; //#273045;
   }
 `;
 
