@@ -84,6 +84,7 @@ export const HeroActions = styled.div`
     &:hover {
       background-color: ${(props) => props.theme.colors.hover_button};
       outline: none;
+      color: white;
     }
   }
 `;
