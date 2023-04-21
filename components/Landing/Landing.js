@@ -28,13 +28,13 @@ function Landing(props, ref) {
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Download Jose's resume">
-                Download My Resume
+                aria-label="Get my Resume">
+                Get My Resume
               </a>
             </Link>
             <Link href="mailto:pjose14.jp38@yahoo.com.com" passHref={true}>
-              <a rel="noopener noreferrer" aria-label="Contact Jose via email">
-                Contact Me
+              <a rel="noopener noreferrer" aria-label="Contact Jose">
+                Contact Jose
               </a>
             </Link>
           </HeroActions>
@@ -43,5 +43,4 @@ function Landing(props, ref) {
     </LandingSection>
   );
 }
-
-export default Landing;
+export default React.forwardRef(Landing);
