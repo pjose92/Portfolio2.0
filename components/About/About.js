@@ -53,9 +53,8 @@ function About(props, ref) {
             and
             <AboutHashtag aria-label="React">#NextJS</AboutHashtag>.
           </p>
-
           <AboutTechnologies>
-            <p>Here are some technologies I have already working on:</p>
+            <p>Here are some technologies I have already worked with:</p>
             <AboutListContainer>
               {techStack.map(({ id, name }) => (
                 <AboutListItem key={id}>{name}</AboutListItem>
