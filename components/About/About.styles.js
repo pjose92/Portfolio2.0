@@ -85,7 +85,7 @@ export const AboutHighlight = styled.a`
 `;
 
 export const AboutHashtag = styled.a`
-  background-color: #182030;
+  /* background-color: #182030;
   box-shadow: inset 0 0 0 1px #246;
   color: white; //#9daccc;
   border: 1px solid transparent;
@@ -94,9 +94,27 @@ export const AboutHashtag = styled.a`
   display: inline;
   transition: ${transitionAll};
   font-family: ${(props) => props.theme.fonts.mono};
+  font-size: 0.8rem; */
+
+  background-color: #182030;
+  box-shadow: inset 0 0 0 1px #246;
+  color: white; //#9daccc;
+  /* border: 1px solid transparent; */
+  /* border-radius: 6px; */
+  /* padding: 0 5px; */
+  display: inline;
+  /* transition: ${transitionAll}; */
+  font-family: ${(props) => props.theme.fonts.mono};
   font-size: 0.8rem;
+  appearance: none;
+  border: none;
+  border-radius: 30px;
+  padding: 6px 8px;
+  height: 100%;
+  width: 100%;
   &:hover {
-    background-color: black; //#273045;
+    background-color: white; //#273045;
+    color: black;
   }
 `;
 

@@ -52,8 +52,10 @@ export const ProjectArticle = styled.article`
   transition: ${transitionAll};
   &:hover {
     /* box-shadow: 0px 0px 15px -4px black; //#00e0d8 */
-    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;    border-radius: 5px;
-
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
+      rgba(0, 0, 0, 0.3) 0px 30px 60px -30px,
+      rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+    border-radius: 5px;
   }
   @media ${breakpoints.media_screens.landscape_tablet} {
     grid-gap: 1rem;
@@ -172,7 +174,10 @@ export const ProjectDescription = styled.div`
     margin-block-start: 0rem;
     margin-inline-end: 0rem;
     background-color: white; //hsl(219deg 55% 12%);
-    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;    border-radius: 5px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
+      rgba(0, 0, 0, 0.3) 0px 30px 60px -30px,
+      rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+    border-radius: 5px;
     padding: 15px;
 
     & > p {
@@ -190,7 +195,26 @@ export const ProjectButtons = styled.div`
   flex-wrap: wrap;
 
   a {
-    color: ${(props) => props.theme.colors.text_secondary};
+    background-color: white;
+    box-shadow: inset 0 0 0 1px #246;
+    color: black; //#9daccc;
+    /* border: 1px solid transparent; */
+    /* border-radius: 6px; */
+    /* padding: 0 5px; */
+    display: inline;
+    /* transition: ${transitionAll}; */
+    font-family: ${(props) => props.theme.fonts.mono};
+    font-size: 0.8rem;
+    appearance: none;
+    border: none;
+    border-radius: 30px;
+    padding: 6px 8px;
+    margin: 1px 2px;
+    &:hover {
+      background-color: black; //#273045;
+      color: white;
+    }
+    /* color: ${(props) => props.theme.colors.text_secondary};
     background-color: transparent;
     border: 1px solid ${(props) => props.theme.colors.text_secondary};
     border-radius: 4px;
@@ -203,11 +227,11 @@ export const ProjectButtons = styled.div`
     margin-block-start: 10px;
 
     &:hover {
-      /* background-color: ${(props) => props.theme.colors.hover_button}; */
+      background-color: ${(props) => props.theme.colors.hover_button};
       background-color: black;
       color: white;
       outline: none;
-    }
+    } */
   }
   @media ${breakpoints.media_screens.landscape_tablet} {
     width: 100%;
@@ -226,10 +250,10 @@ export const ProjectTags = styled.div`
 `;
 
 export const ProjectTag = styled.span`
-  margin: 1px 2px;
+  /* margin: 1px 2px;
   background-color: black; //#182030;
   box-shadow: inset 0 0 0 1px #246;
-  color: white; //#9daccc;
+  color: red; //#9daccc;
   border: 1px solid transparent;
   border-radius: 6px;
   padding: 0 5px;
@@ -239,5 +263,25 @@ export const ProjectTag = styled.span`
   &:hover {
     background-color: #273045;
     cursor: pointer;
+  } */
+
+  background-color: #182030;
+  box-shadow: inset 0 0 0 1px #246;
+  color: white; //#9daccc;
+  /* border: 1px solid transparent; */
+  /* border-radius: 6px; */
+  /* padding: 0 5px; */
+  display: inline;
+  /* transition: ${transitionAll}; */
+  font-family: ${(props) => props.theme.fonts.mono};
+  font-size: 0.8rem;
+  appearance: none;
+  border: none;
+  border-radius: 30px;
+  padding: 6px 8px;
+  margin: 1px 2px;
+  &:hover {
+    background-color: white; //#273045;
+    color: black;
   }
 `;

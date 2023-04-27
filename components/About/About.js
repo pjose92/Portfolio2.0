@@ -23,7 +23,16 @@ function About(props, ref) {
           </p>
           <span>So, who am I? </span>
           <p>
-            I am a Frontend Engineer with experience in e-commerce. I am
+            "I am a Frontend Engineer with experience in e-commerce and
+            marketing agencies. Currently based in{" "}
+            <AboutHighlight aria-label="Chicago" rel="noreferrer noopener">
+              Chicago
+            </AboutHighlight>{" "}
+            , I am passionate about creating high-quality and user-friendly web
+            experiences. I have a proven track record of developing responsive
+            and accessible websites that meet business objectives and enhance
+            the user experience.
+            {/* I am a Frontend Engineer with experience in e-commerce. I am
             currently based in{" "}
             <AboutHighlight aria-label="Chicago" rel="noreferrer noopener">
               Chicago
@@ -41,7 +50,7 @@ function About(props, ref) {
                 Foxtrot
               </AboutHighlight>
             </Link>{" "}
-            .
+            . */}
           </p>
           <p>
             I have always loved creating things that rely on new technologies,
@@ -49,8 +58,7 @@ function About(props, ref) {
             <AboutHashtag aria-label="Front-End">#Front-End</AboutHashtag>. My
             goal is to improve my skills and best practices. I love building web
             applications with{" "}
-            <AboutHashtag aria-label="React">#React</AboutHashtag>
-            and
+            <AboutHashtag aria-label="React">#React</AboutHashtag> and{" "}
             <AboutHashtag aria-label="React">#NextJS</AboutHashtag>.
           </p>
           <AboutTechnologies>
