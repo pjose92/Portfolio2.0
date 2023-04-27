@@ -40,12 +40,29 @@ export const NavListItem = styled.li`
     padding: 10px;
     color: ${(props) => props.theme.colors.text};
     transition: ${transitionAll};
-    &.active {
+    /* &.active {
       color: ${(props) => props.theme.colors.hover_link};
-    }
+    } */
     &:hover {
-      color: ${(props) => props.theme.colors.hover_link};
+      font-style: italic;
+      &:after {
+        width: 100%;
+      }
     }
+    &:after {
+      content: "";
+      display: block;
+      width: 0px;
+      height: 1px;
+      position: relative;
+      bottom: 0.15em;
+      background-color: ${(props) => props.theme.colors.text_secondary};
+      transition: ${transitionAll};
+      opacity: 0.5;
+    }
+    /* &:hover {
+      color: ${(props) => props.theme.colors.hover_link};
+    } */
     &:before {
       color: ${(props) => props.theme.colors.numbering};
       font-family: ${(props) => props.theme.fonts.mono};
