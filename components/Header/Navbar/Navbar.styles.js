@@ -40,9 +40,13 @@ export const NavListItem = styled.li`
     padding: 10px;
     color: ${(props) => props.theme.colors.text};
     transition: ${transitionAll};
-    /* &.active {
-      color: ${(props) => props.theme.colors.hover_link};
-    } */
+    &.active {
+      /* color: ${(props) => props.theme.colors.hover_link}; */
+      font-style: italic;
+      &:after {
+        width: 100%;
+      }
+    }
     &:hover {
       font-style: italic;
       &:after {
