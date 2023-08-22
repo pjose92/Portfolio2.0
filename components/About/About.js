@@ -23,8 +23,8 @@ function About(props, ref) {
           </p>
           <span>So, who am I? </span>
           <p>
-            "I am a Frontend Engineer with experience in e-commerce and
-            marketing agencies. Currently based in{" "}
+            I am a Frontend Engineer with experience in e-commerce and marketing
+            agencies. Currently based in{" "}
             <AboutHighlight aria-label="Chicago" rel="noreferrer noopener">
               Chicago
             </AboutHighlight>{" "}
