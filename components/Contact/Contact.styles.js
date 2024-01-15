@@ -74,7 +74,7 @@ export const ContactButton = styled.a`
   margin-block-start: 1em;
   padding: 1em;
   line-height: 1;
-  border-radius: 3px;
+  border-radius: 10px;
   font-size: 0.8rem;
   color: ${(props) => props.theme.colors.text_secondary};
   background-color: transparent;
