@@ -109,7 +109,7 @@ export const AboutHashtag = styled.a`
   appearance: none;
   border: none;
   border-radius: 30px;
-  padding: 6px 8px;
+  padding: 2px 8px;
   height: 100%;
   width: 100%;
   &:hover {

@@ -67,7 +67,7 @@ export const HeroActions = styled.div`
     color: ${(props) => props.theme.colors.text_secondary};
     background-color: transparent;
     border: 1px solid ${(props) => props.theme.colors.text_secondary};
-    border-radius: 4px;
+    border-radius: 10px;
     padding: 15px;
     line-height: 1;
     text-decoration: none;
