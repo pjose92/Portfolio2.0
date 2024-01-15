@@ -278,7 +278,7 @@ export const ProjectTag = styled.span`
   appearance: none;
   border: none;
   border-radius: 30px;
-  padding: 6px 8px;
+  padding: 2px 8px;
   margin: 1px 2px;
   &:hover {
     background-color: white; //#273045;
