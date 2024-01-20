@@ -32,7 +32,7 @@ function Landing(props, ref) {
                 Get My Resume
               </a>
             </Link>
-            <Link href="mailto:pjose14.jp38@yahoo.com.com" passHref={true}>
+            <Link href="mailto:pjose14.jp38@yahoo.com" passHref={true}>
               <a rel="noopener noreferrer" aria-label="Contact Jose">
                 Contact Jose
               </a>

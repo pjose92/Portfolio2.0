@@ -21,7 +21,7 @@ function Contact(props, ref) {
         greeting, I will answer you.
       </ContactSummary>
       <Link
-        href="mailto:pjose14.jp38@yahoo.com.com?subject=Contact from your Portfolio"
+        href="mailto:pjose14.jp38@yahoo.com?subject=Contact from your Portfolio"
         passHref={true}>
         <ContactButton className="boxButton" aria-label="Contact">
           Contact Me
