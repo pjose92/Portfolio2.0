@@ -10,6 +10,11 @@
     "lint-staged": "lint-staged",
     "format": "prettier --write \"**/*.{js,jsx,json,md}\""
   },
+  "script": {
+    "build": "next build",
+    "heroku-postbuild": "npm run build",
+    "start": "next start"
+  },
   "lint-staged": {
     "*.{js,css,json,md}": [
       "prettier --write"
