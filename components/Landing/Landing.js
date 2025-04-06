@@ -24,18 +24,23 @@ function Landing(props, ref) {
             {/* I&apos;m currently working as a Frontend Engineer at Foxtrot. */}
           </HeroSummary>
           <HeroActions>
-            <Link href="https://docs.google.com/document/d/14wHyRBLSzkqMdSVVo5pgYPOPM74IW8BTFRcnyfbyw58/edit">
-              <a
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Get my Resume">
+            <Link
+              href="https://docs.google.com/document/d/14wHyRBLSzkqMdSVVo5pgYPOPM74IW8BTFRcnyfbyw58/edit"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Get my Resume">
+              
                 Get My Resume
-              </a>
+              
             </Link>
-            <Link href="mailto:pjose14.jp38@yahoo.com" passHref={true}>
-              <a rel="noopener noreferrer" aria-label="Contact Jose">
+            <Link
+              href="mailto:pjose14.jp38@yahoo.com"
+              passHref={true}
+              rel="noopener noreferrer"
+              aria-label="Contact Jose">
+              
                 Contact Jose
-              </a>
+              
             </Link>
           </HeroActions>
         </HeroContainer>

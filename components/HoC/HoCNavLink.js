@@ -16,23 +16,24 @@ const HoCNavLink = (
   return (
     <WrappedComponent>
       {navLinks &&
-        navLinks.map(({ id, url, name, element }) => (
-          <ListItemComponent key={id}>
-            <LinkComponent href={url} passHref={true}>
-              {navType === "AsideNav" ? (
-                <a onClick={handleAsideClosing} aria-label={name}>
-                  {name}
-                </a>
-              ) : (
-                <a
-                  className={`${activeLink === element ? "active" : ""}`}
-                  aria-label={name}>
-                  {name}
-                </a>
-              )}
-            </LinkComponent>
-          </ListItemComponent>
-        ))}
+        navLinks.map(({ id, url, name, element }) => {
+          const commonProps = {
+            href: url,
+            "aria-label": name,
+          };
+
+          if (navType === "AsideNav") {
+            commonProps.onClick = handleAsideClosing;
+          } else {
+            commonProps.className = activeLink === element ? "active" : "";
+          }
+
+          return (
+            <ListItemComponent key={id}>
+              <LinkComponent {...commonProps}>{name}</LinkComponent>
+            </ListItemComponent>
+          );
+        })}
     </WrappedComponent>
   );
 };

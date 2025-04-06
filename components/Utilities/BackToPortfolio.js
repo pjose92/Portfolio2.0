@@ -43,11 +43,11 @@ const BackInfo = styled.span`
 function BackToPortfolio() {
   return (
     <BackContainer>
-      <Link href="/">
-        <a aria-label="Return to Portfolio">
-          <BackArrow>←</BackArrow>
-          <BackInfo>Back To the Portfolio</BackInfo>
-        </a>
+      <Link href="/" aria-label="Return to Portfolio">
+
+        <BackArrow>←</BackArrow>
+        <BackInfo>Back To the Portfolio</BackInfo>
+
       </Link>
     </BackContainer>
   );

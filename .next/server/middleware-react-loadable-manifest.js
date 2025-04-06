@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST="{\"pages/index.js -> scrollreveal\":{\"id\":\"pages/index.js -> scrollreveal\",\"files\":[\"static/chunks/_pages-dir-browser_node_modules_scrollreveal_dist_scrollreveal_es_js.js\"]}}"

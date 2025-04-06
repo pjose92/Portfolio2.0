@@ -17,7 +17,7 @@ function Experience(props, ref) {
           <ExperienceArticle key={id}>
             <div className="experience-summary">
               <h4>{company}</h4>
-              <Link href={`https://${url}`} passHref>
+              <Link href={`https://${url}`} passHref legacyBehavior>
                 <ExperienceHashtag
                   aria-label={`${company}-Home`}
                   target="_blank"
@@ -29,7 +29,7 @@ function Experience(props, ref) {
               <span>Accomplishments </span>
               <p>{jobs}</p>
               {company === "Foxtrot" && (
-                <Link href={`https://${url}/stores/chicago`} passHref>
+                <Link href={`https://${url}/stores/chicago`} passHref legacyBehavior>
                   <ExperienceHighlight
                     aria-label={`${company}-Store`}
                     target="_blank"

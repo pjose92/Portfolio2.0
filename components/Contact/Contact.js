@@ -22,7 +22,8 @@ function Contact(props, ref) {
       </ContactSummary>
       <Link
         href="mailto:pjose14.jp38@yahoo.com?subject=Contact from your Portfolio"
-        passHref={true}>
+        passHref={true}
+        legacyBehavior>
         <ContactButton className="boxButton" aria-label="Contact">
           Contact Me
         </ContactButton>
