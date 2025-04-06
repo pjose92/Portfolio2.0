@@ -20,16 +20,25 @@ import Link from "next/link";
 function Project(props, ref) {
   const projectButtonComponent = (source, visit, display) => (
     <ProjectButtons className={display}>
-      <Link href={source} passHref>
-        <a target="_blank" rel="noopener noreferrer" aria-label="Source code">
+      <Link
+        href={source}
+        passHref
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Source code">
+        
           Source
-        </a>
+        
       </Link>
       {visit !== "" && (
-        <Link href={visit}>
-          <a target="_blank" rel="noopener noreferrer" aria-label="Visit Site">
+        <Link
+          href={visit}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Site">
+          
             Visit
-          </a>
+          
         </Link>
       )}
     </ProjectButtons>
@@ -52,34 +61,38 @@ function Project(props, ref) {
             <ProjectArticle key={id}>
               <ProjectTitle className="smDisplay">{title}</ProjectTitle>
               <ProjectPreview>
-                <Link href={source} passHref>
-                  <a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Source code">
-                    <Image
-                      title={title}
-                      src={image}
-                      alt={`Feature project ${title}`}
-                      layout="responsive"
-                      loading="lazy"
-                      width={800}
-                      height={500}
-                    />
-                  </a>
+                <Link
+                  href={source}
+                  passHref
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Source code">
+
+                  <Image
+                    title={title}
+                    src={image}
+                    alt={`Feature project ${title}`}
+                    layout="responsive"
+                    loading="lazy"
+                    width={800}
+                    height={500}
+                  />
+
                 </Link>
               </ProjectPreview>
               <ProjectDescriptionContainer>
                 <ProjectType className="mdDisplay">{type}</ProjectType>
-                <Link href={source} passHref>
-                  <a
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Source code">
-                    <ProjectTitleMd className="mdDisplay">
-                      {title}
-                    </ProjectTitleMd>
-                  </a>
+                <Link
+                  href={source}
+                  passHref
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Source code">
+
+                  <ProjectTitleMd className="mdDisplay">
+                    {title}
+                  </ProjectTitleMd>
+
                 </Link>
                 <ProjectDescription>
                   <p>{description}</p>
