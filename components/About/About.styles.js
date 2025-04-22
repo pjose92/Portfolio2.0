@@ -132,16 +132,52 @@ export const AboutListItem = styled.li`
   padding-left: 1.2em;
 
   font-size: 0.9rem;
-  &:before {
+  /* &:before {
     content: "◈";
     font-size: 0.8em;
     padding-right: 2px;
     color: ${(props) => props.theme.colors.text_secondary};
-  }
+  } */
 `;
 
 export const AboutTechnologies = styled.div`
   & > p {
     font-size: 0.9rem;
   }
+`;
+
+export const TechGroupWrapper = styled.div`
+  margin-top: 1.5rem;
+`;
+
+export const TechGroupTitle = styled.button`
+  font-size: 1rem;
+  font-weight: 600;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0;
+  color: #333;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  &:hover {
+    color: #0070f3;
+  }
+
+  svg {
+    transition: transform 0.3s ease;
+    transform: ${({ expanded }) => (expanded ? "rotate(180deg)" : "rotate(0)")};
+  }
+`;
+
+export const AccordionContent = styled.div`
+  overflow: hidden;
+  max-height: ${({ expanded }) => (expanded ? "500px" : "0")};
+  opacity: ${({ expanded }) => (expanded ? 1 : 0)};
+  transition: all 0.3s ease;
+  margin-top: ${({ expanded }) => (expanded ? "0.5rem" : "0")};
 `;

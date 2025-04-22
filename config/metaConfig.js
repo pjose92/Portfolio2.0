@@ -1,8 +1,8 @@
 const metaTag = {
   language: "en_US",
-  title: "Jose Perez Guerrero | Frontend Engineer ~ Software Engineer",
+  title: "Jose Perez Guerrero | Software Engineer and Data Analyst ~ Software Engineer",
   description:
-    "Frontend Engineer based in Chicago, specializing in Front-End/Software development.",
+    "Software Engineer and Data Analyst based in Chicago, specializing in Front-End/Software development.",
   keywords:
     "Jose Perez Guerrero, Jose, Perez, Chicago, software engineer, front-end engineer, web developer, javascript",
   url: process.env.NEXT_PUBLIC_SITE_URL,
