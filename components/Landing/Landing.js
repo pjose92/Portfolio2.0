@@ -20,8 +20,8 @@ function Landing(props, ref) {
           <HeroName>Jose Perez Guerrero</HeroName>
           <HeroDoing>Let&apos;s build things together.</HeroDoing>
           <HeroSummary>
-            Frontend Engineer based in Chicago. <br />
-            {/* I&apos;m currently working as a Frontend Engineer at Foxtrot. */}
+            Software Engineer and Data Analyst based in Chicago. <br />
+            {/* I&apos;m currently working as a Software Engineer and Data Analyst at Foxtrot. */}
           </HeroSummary>
           <HeroActions>
             <Link

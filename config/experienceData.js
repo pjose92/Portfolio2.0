@@ -4,19 +4,19 @@ const experiencesData = [
     company: "iCrossing",
     url: "icrossing.com",
     type: "Full Time ",
-    title: "Frontend Engineer at iCrossing, a marketing agency.",
+    title: "Frontend Software Engineer at iCrossing, a marketing agency.",
     jobs: [
       "Developed front-end code for a diverse range of highly visible marketing and eCommerce websites, utilized HTML, CSS, and JavaScript to create high-fidelity, responsive layouts. Collaborated with back-end developers to ensure seamless integration of front-end code and cross-browser compatibility. Additionally, worked closely with Technical Managers to estimate work assignments, maintain high-quality deliverables, and provide status updates, issue resolution, and escalations. Resolved any problems that arose during the project and escalated any issues that could not be resolved.",
     ],
     startDate: "2023-01-16",
-    endDate: "",
+    endDate: "2025-01-30",
   },
   {
     id: 1,
     company: "Foxtrot",
     url: "foxtrotco.com",
     type: "Full Time ",
-    title: "Frontend Engineer at Foxtrot, an e-commerce company.",
+    title: " Frontend Software Engineer at Foxtrot, an e-commerce company.",
     jobs: [
       "Contributed to a number of features and resolved numerous bugs. Wrote and rewrote various tests using Jest. Major project was the Store's page , which I collaborated on with Designers, QA, and other engineering team members. This feature allows users to view all stores in List View and navigate through different regions to display a new set of stores. They can also switch to Map View. It was a rewarding experience to bring this feature to life.",
     ],

@@ -1,6 +1,7 @@
+import React, { useState } from "react";
 import techStack from "@/config/techStack";
 import Link from "next/link";
-import React from "react";
+import { FaChevronDown } from "react-icons/fa";
 import {
   AboutArticle,
   AboutContainer,
@@ -9,65 +10,80 @@ import {
   AboutTechnologies,
   AboutListItem,
   AboutListContainer,
+  TechGroupTitle,
+  TechGroupWrapper,
+  AccordionContent,
 } from "./About.styles";
 
+
 function About(props, ref) {
+  const [expandedGroup, setExpandedGroup] = useState("Frontend");
+
+  const toggleGroup = (group) => {
+    setExpandedGroup((prev) => (prev === group ? null : group));
+  };
+
   return (
     <AboutContainer id={props.id} ref={ref}>
       <h2 className="title-count">About Me</h2>
       <AboutArticle>
         <div className="about-summary">
           <p>
-            Hi there! My name is Jose Perez and I am always ready to start a new
-            project and start building amazing things on the internet.
-          </p>
-          <span>So, who am I? </span>
-          <p>
-            I am a Frontend Engineer with experience in e-commerce and marketing
-            agencies. Currently based in{" "}
+            Hi there! My name is Jose Perez and I’m a Software Engineer and Data Analyst based in{" "}
             <AboutHighlight aria-label="Chicago" rel="noreferrer noopener">
               Chicago
-            </AboutHighlight>{" "}
-            , I am passionate about creating high-quality and user-friendly web
-            experiences. I have a proven track record of developing responsive
-            and accessible websites that meet business objectives and enhance
-            the user experience.
-            {/* I am a Frontend Engineer with experience in e-commerce. I am
-            currently based in{" "}
-            <AboutHighlight aria-label="Chicago" rel="noreferrer noopener">
-              Chicago
-            </AboutHighlight>{" "}
-            and I worked as a{" "}
-            <AboutHighlight aria-label="Jose" rel="noreferrer noopener">
-              Frontend Engineer
-            </AboutHighlight>{" "}
-            at{" "}
-            <Link href="https://foxtrotco.com/home" passHref>
-              <AboutHighlight
-                aria-label="Foxtrot"
-                target="_blank"
-                rel="noreferrer noopener">
-                Foxtrot
-              </AboutHighlight>
-            </Link>{" "}
-            . */}
+            </AboutHighlight>
+            . I love building things that live on the web—from beautiful, accessible user interfaces
+            to data-driven dashboards.
           </p>
+
           <p>
-            I have always loved creating things that rely on new technologies,
-            especially in the{" "}
-            <AboutHashtag aria-label="Front-End">#Front-End</AboutHashtag>. My
-            goal is to improve my skills and best practices. I love building web
-            applications with{" "}
+            I’ve worked with e-commerce and marketing agencies to deliver scalable, responsive, and
+            performance-focused websites and tools. My goal is always to merge functionality with
+            design while solving real-world problems through clean code.
+          </p>
+
+          <p>
+            I have a strong passion for{" "}
+            <AboutHashtag aria-label="Front-End">#Front-End</AboutHashtag> development, with a
+            particular love for{" "}
             <AboutHashtag aria-label="React">#React</AboutHashtag> and{" "}
-            <AboutHashtag aria-label="React">#NextJS</AboutHashtag>.
+            <AboutHashtag aria-label="Next.js">#NextJS</AboutHashtag>. I’m also growing my skills in
+            analytics and automation with tools like Python, SQL, and Tableau.
           </p>
+
           <AboutTechnologies>
-            <p>Here are some technologies I have already worked with:</p>
-            <AboutListContainer>
-              {techStack.map(({ id, name }) => (
-                <AboutListItem key={id}>{name}</AboutListItem>
-              ))}
-            </AboutListContainer>
+            <p>Here are some technologies I’ve worked with recently:</p>
+
+            {["Frontend", "Backend", "Data", "Tools"].map((group) => {
+              const groupItems = techStack.filter((tech) => tech.category === group);
+              const isOpen = expandedGroup === group;
+
+              return (
+                <TechGroupWrapper key={group}>
+                  <TechGroupTitle
+                    onClick={() => toggleGroup(group)}
+                    expanded={isOpen}>
+                    {group}
+                    <FaChevronDown />
+                  </TechGroupTitle>
+
+                  <AccordionContent expanded={isOpen}>
+                    <AboutListContainer>
+                      {groupItems.map(({ id, name, icon: Icon }) => (
+                        <AboutListItem key={id}>
+                          <Icon
+                            size={18}
+                            style={{ marginRight: "0.5rem", verticalAlign: "middle" }}
+                          />
+                          {name}
+                        </AboutListItem>
+                      ))}
+                    </AboutListContainer>
+                  </AccordionContent>
+                </TechGroupWrapper>
+              );
+            })}
           </AboutTechnologies>
         </div>
       </AboutArticle>
