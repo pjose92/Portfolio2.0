@@ -128,7 +128,7 @@ export const ProjectPreview = styled.div`
       height: 100%;
       inset: 0px;
       z-index: 3;
-      background-color: hsl(209deg 50% 9% / 67%); //hsl(209deg 90% 49% / 57%);
+      /* background-color: hsl(209deg 50% 9% / 67%); //hsl(209deg 90% 49% / 57%); */
     }
     &:hover {
       & a::before {

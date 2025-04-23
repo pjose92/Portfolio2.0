@@ -25,18 +25,24 @@ function Project(props, ref) {
 
   const tabs = ["Front-End Project", "Data Analyst Project"];
 
-  const projectButtonComponent = (source, visit, display) => (
-    <ProjectButtons className={display}>
-      <Link href={source} passHref target="_blank" rel="noopener noreferrer">
-        Source
-      </Link>
-      {visit && (
-        <Link href={visit} target="_blank" rel="noopener noreferrer">
-          Visit
-        </Link>
-      )}
-    </ProjectButtons>
-  );
+  const projectButtonComponent = (source, visit, display) => {
+    if (!source && !visit) return null;
+
+    return (
+      <ProjectButtons className={display}>
+        {source && (
+          <Link href={source} passHref target="_blank" rel="noopener noreferrer">
+            Source
+          </Link>
+        )}
+        {visit && (
+          <Link href={visit} target="_blank" rel="noopener noreferrer">
+            Visit
+          </Link>
+        )}
+      </ProjectButtons>
+    );
+  };
 
   const projectTagsComponent = (tags, display) => (
     <ProjectTags className={display}>
@@ -85,7 +91,7 @@ function Project(props, ref) {
                   <ProjectTitle className="smDisplay">{title}</ProjectTitle>
                   <ProjectPreview>
                     <Link
-                      href={source}
+                      href={visit || source || "#"}
                       passHref
                       target="_blank"
                       rel="noopener noreferrer">
@@ -103,7 +109,7 @@ function Project(props, ref) {
                   <ProjectDescriptionContainer>
                     <ProjectType className="mdDisplay">{type}</ProjectType>
                     <Link
-                      href={source}
+                      href={visit || source || "#"}
                       passHref
                       target="_blank"
                       rel="noopener noreferrer">
@@ -124,54 +130,6 @@ function Project(props, ref) {
             )
         )}
       </ProjectContainer>
-
-      {/* <ProjectContainer>
-        {projects
-          .filter((project) => project.type === selectedTab)
-          .map(
-            ({ title, type, description, image, tags, source, visit, id }) => (
-              <ProjectArticle key={id}>
-                <ProjectTitle className="smDisplay">{title}</ProjectTitle>
-                <ProjectPreview>
-                  <Link
-                    href={source}
-                    passHref
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    <Image
-                      title={title}
-                      src={image}
-                      alt={`Feature project ${title}`}
-                      layout="responsive"
-                      loading="lazy"
-                      width={800}
-                      height={500}
-                    />
-                  </Link>
-                </ProjectPreview>
-                <ProjectDescriptionContainer>
-                  <ProjectType className="mdDisplay">{type}</ProjectType>
-                  <Link
-                    href={source}
-                    passHref
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    <ProjectTitleMd className="mdDisplay">
-                      {title}
-                    </ProjectTitleMd>
-                  </Link>
-                  <ProjectDescription>
-                    <p>{description}</p>
-                    {projectTagsComponent(tags, "mdDisplay")}
-                    {projectButtonComponent(source, visit, "mdDisplay")}
-                  </ProjectDescription>
-                </ProjectDescriptionContainer>
-                {projectButtonComponent(source, visit, "smDisplay")}
-                {projectTagsComponent(tags, "smDisplay")}
-              </ProjectArticle>
-            )
-          )}
-      </ProjectContainer> */}
     </ProjectSection>
   );
 }
