@@ -44,6 +44,32 @@ const projects = [
     visit: "https://nowpasswordgenerator.netlify.app/",
     id: 2,
   },
+  {
+    title: "Cybersecurity Attacks",
+    type: "Data Analyst Project",
+    description:
+      "This interactive Tableau dashboard visualizes global cybersecurity attacks by type, frequency, and region. Users can explore data trends, filter by categories, and gain insights into the evolving landscape of cyber threats.",
+    image: "/projects/cybersec.png",
+    tags: [
+      { name: "Tableau", id: "3_0" },
+    ],
+    source: "",
+    visit: "https://public.tableau.com/views/CybersecurityAttacks_17439584547950/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
+    id: 3,
+  },
+  {
+    title: "AirBnB Seattle Listing",
+    type: "Data Analyst Project",
+    description:
+      "This interactive Tableau dashboard analyzes Airbnb listings in Seattle, highlighting trends in price, availability, and ratings across neighborhoods to help identify the most profitable areas for rental investment.",
+    image: "/projects/airbnb.png",
+    tags: [
+      { name: "Tableau", id: "4_0" },
+    ],
+    source: "",
+    visit: "https://public.tableau.com/views/AirBnb-SeattleProject/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
+    id: 4,
+  },
   // {
   //   title: "Sunnyside",
   //   type: "Front-End Project",
