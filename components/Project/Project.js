@@ -88,7 +88,14 @@ function Project(props, ref) {
                 id,
               }) => (
                 <ProjectArticle key={id}>
+                  <Link
+                      href={visit || source || "#"}
+                      passHref
+                      target="_blank"
+                      rel="noopener noreferrer">
                   <ProjectTitle className="smDisplay">{title}</ProjectTitle>
+                  </Link>
+                  <ProjectType className="mdDisplay">{type}</ProjectType>
                   <ProjectPreview>
                     <Link
                       href={visit || source || "#"}
@@ -107,8 +114,7 @@ function Project(props, ref) {
                     </Link>
                   </ProjectPreview>
                   <ProjectDescriptionContainer>
-                    <ProjectType className="mdDisplay">{type}</ProjectType>
-                    <Link
+                    {/* <Link
                       href={visit || source || "#"}
                       passHref
                       target="_blank"
@@ -116,15 +122,15 @@ function Project(props, ref) {
                       <ProjectTitleMd className="mdDisplay">
                         {title}
                       </ProjectTitleMd>
-                    </Link>
+                    </Link> */}
                     <ProjectDescription>
                       <p>{description}</p>
                       {projectTagsComponent(tags, "mdDisplay")}
                       {projectButtonComponent(source, visit, "mdDisplay")}
                     </ProjectDescription>
                   </ProjectDescriptionContainer>
-                  {projectButtonComponent(source, visit, "smDisplay")}
-                  {projectTagsComponent(tags, "smDisplay")}
+                  {/* {projectButtonComponent(source, visit, "smDisplay")}
+                  {projectTagsComponent(tags, "smDisplay")} */}
                 </ProjectArticle>
               )
             )
