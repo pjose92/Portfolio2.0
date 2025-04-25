@@ -21,9 +21,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 function Project(props, ref) {
-  const [selectedTab, setSelectedTab] = useState("Front-End Project");
+  const [selectedTab, setSelectedTab] = useState("All");
 
-  const tabs = ["Front-End Project", "Data Analyst Project"];
+  const tabs = ["All", "Front-End Project", "Data Analyst Project"];
+  
 
   const projectButtonComponent = (source, visit, display) => {
     if (!source && !visit) return null;
@@ -31,7 +32,11 @@ function Project(props, ref) {
     return (
       <ProjectButtons className={display}>
         {source && (
-          <Link href={source} passHref target="_blank" rel="noopener noreferrer">
+          <Link
+            href={source}
+            passHref
+            target="_blank"
+            rel="noopener noreferrer">
             Source
           </Link>
         )}
@@ -69,71 +74,53 @@ function Project(props, ref) {
       </TabContainer>
 
       <ProjectContainer>
-        {projects.filter((p) => p.type === selectedTab).length === 0 ? (
+        {selectedTab !== "All" &&
+        projects.filter((p) => p.type === selectedTab).length === 0 ? (
           <ComingSoonMessage>
-            🚧 Data Analyst Projects Coming Soon! 🚧
+            🚧 {selectedTab.replace(" Project", "")} Projects Coming Soon! 🚧
           </ComingSoonMessage>
         ) : (
-          projects
-            .filter((project) => project.type === selectedTab)
-            .map(
-              ({
-                title,
-                type,
-                description,
-                image,
-                tags,
-                source,
-                visit,
-                id,
-              }) => (
-                <ProjectArticle key={id}>
-                  <Link
-                      href={visit || source || "#"}
-                      passHref
-                      target="_blank"
-                      rel="noopener noreferrer">
+          (selectedTab === "All"
+            ? [...projects].sort((a, b) => a.title.localeCompare(b.title))
+            : projects.filter((project) => project.type === selectedTab)
+          ).map(
+            ({ title, type, description, image, tags, source, visit, id }) => (
+              <ProjectArticle key={id}>
+                <Link
+                  href={visit || source || "#"}
+                  passHref
+                  target="_blank"
+                  rel="noopener noreferrer">
                   <ProjectTitle className="smDisplay">{title}</ProjectTitle>
+                </Link>
+                <ProjectType className="mdDisplay">{type}</ProjectType>
+                <ProjectPreview>
+                  <Link
+                    href={visit || source || "#"}
+                    passHref
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    <Image
+                      title={title}
+                      src={image}
+                      alt={`Feature project ${title}`}
+                      layout="responsive"
+                      loading="lazy"
+                      width={800}
+                      height={500}
+                    />
                   </Link>
-                  <ProjectType className="mdDisplay">{type}</ProjectType>
-                  <ProjectPreview>
-                    <Link
-                      href={visit || source || "#"}
-                      passHref
-                      target="_blank"
-                      rel="noopener noreferrer">
-                      <Image
-                        title={title}
-                        src={image}
-                        alt={`Feature project ${title}`}
-                        layout="responsive"
-                        loading="lazy"
-                        width={800}
-                        height={500}
-                      />
-                    </Link>
-                  </ProjectPreview>
-                  <ProjectDescriptionContainer>
-                    {/* <Link
-                      href={visit || source || "#"}
-                      passHref
-                      target="_blank"
-                      rel="noopener noreferrer">
-                      <ProjectTitleMd className="mdDisplay">
-                        {title}
-                      </ProjectTitleMd>
-                    </Link> */}
-                    <ProjectDescription>
-                      <p>{description}</p>
-                      {projectTagsComponent(tags, "mdDisplay")}
-                      {projectButtonComponent(source, visit, "mdDisplay")}
-                    </ProjectDescription>
-                  </ProjectDescriptionContainer>
-                  {/* {projectButtonComponent(source, visit, "smDisplay")}
-                  {projectTagsComponent(tags, "smDisplay")} */}
-                </ProjectArticle>
-              )
+                </ProjectPreview>
+                <ProjectDescriptionContainer>
+                  <ProjectDescription>
+                    <p>{description}</p>
+                    {projectTagsComponent(tags, "mdDisplay")}
+                    {projectButtonComponent(source, visit, "mdDisplay")}
+                  </ProjectDescription>
+                </ProjectDescriptionContainer>
+              </ProjectArticle>
             )
+          )
         )}
       </ProjectContainer>
     </ProjectSection>
