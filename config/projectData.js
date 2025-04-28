@@ -70,6 +70,20 @@ const projects = [
     visit: "https://public.tableau.com/views/AirBnb-SeattleProject/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link",
     id: 4,
   },
+  {
+    title: "Chicago Public Arrest Cleaning Data",
+    type: "Data Analyst Project",
+    description:
+      "This project focuses on cleaning and preparing publicly available crime data from the Chicago Police Department for further analysis and visualization. The original dataset is large (over 2GB) and contains inconsistencies, formatting issues, and unnecessary data that were cleaned using Python and pandas.",
+    image: "/projects/data-analyst-bg.jpg",
+    tags: [
+      { name: "Python", id: "5_0" },
+      { name: "Pandas", id: "5_1" },
+    ],
+    source: "",
+    visit: "https://github.com/pjose92/Chicago-Public-Arrest-Data",
+    id: 5,
+  },
   // {
   //   title: "Sunnyside",
   //   type: "Front-End Project",
