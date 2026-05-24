@@ -14,36 +14,36 @@ const projects = [
     visit: "https://www.thesplandscaping.com/",
     id: 0,
   },
-  {
-    title: "Magic Scroll",
-    type: "Front-End Project",
-    description:
-      "Successfully replicated the iconic scrolling effect of the Apple AirPods Pro using a combination of HTML, CSS, and JavaScript, and successfully deployed it for use on Desktop only.",
-    image: "/projects/Magic-Scroll.png",
-    tags: [
-      { name: "HTML", id: "1_0" },
-      { name: "CSS", id: "1_1" },
-      { name: "JavaScript", id: "1_2" },
-    ],
-    source: "https://github.com/pjose92/Apple-Like-Magic-Scroll",
-    visit: "https://magicscrolling.netlify.app/",
-    id: 1,
-  },
-  {
-    title: "Password Generator",
-    type: "Front-End Project",
-    description:
-      "Customizable Password Generator, built with the latest HTML, CSS, and JavaScript technology. With the user in mind, designed a feature-rich tool that allows you to easily create a unique and complex password with a wide range of options, including the number of characters, inclusion of letters and numbers, and more.",
-    image: "/projects/passwordGenerator.png",
-    tags: [
-      { name: "HTML", id: "2_0" },
-      { name: "CSS", id: "2_1" },
-      { name: "JavaScript", id: "2_2" },
-    ],
-    source: "https://github.com/pjose92/passwordGenerator",
-    visit: "https://nowpasswordgenerator.netlify.app/",
-    id: 2,
-  },
+  // {
+  //   title: "Magic Scroll",
+  //   type: "Front-End Project",
+  //   description:
+  //     "Successfully replicated the iconic scrolling effect of the Apple AirPods Pro using a combination of HTML, CSS, and JavaScript, and successfully deployed it for use on Desktop only.",
+  //   image: "/projects/Magic-Scroll.png",
+  //   tags: [
+  //     { name: "HTML", id: "1_0" },
+  //     { name: "CSS", id: "1_1" },
+  //     { name: "JavaScript", id: "1_2" },
+  //   ],
+  //   source: "https://github.com/pjose92/Apple-Like-Magic-Scroll",
+  //   visit: "https://magicscrolling.netlify.app/",
+  //   id: 1,
+  // },
+  // {
+  //   title: "Password Generator",
+  //   type: "Front-End Project",
+  //   description:
+  //     "Customizable Password Generator, built with the latest HTML, CSS, and JavaScript technology. With the user in mind, designed a feature-rich tool that allows you to easily create a unique and complex password with a wide range of options, including the number of characters, inclusion of letters and numbers, and more.",
+  //   image: "/projects/passwordGenerator.png",
+  //   tags: [
+  //     { name: "HTML", id: "2_0" },
+  //     { name: "CSS", id: "2_1" },
+  //     { name: "JavaScript", id: "2_2" },
+  //   ],
+  //   source: "https://github.com/pjose92/passwordGenerator",
+  //   visit: "https://nowpasswordgenerator.netlify.app/",
+  //   id: 2,
+  // },
   {
     title: "Cybersecurity Attacks",
     type: "Data Analyst Project",
@@ -84,20 +84,38 @@ const projects = [
     visit: "https://github.com/pjose92/Chicago-Public-Arrest-Data",
     id: 5,
   },
-  // {
-  //   title: "Sunnyside",
-  //   type: "Front-End Project",
-  //   description:
-  //     "To-Do app developed in React with class components. The App can add, cross off and clear all the list after completed. With localStorge you can refresh the page and your list will still be there.",
-  //   image: "/projects/reactTodo.png",
-  //   tags: [
-  //     { name: "React", id: "2_0" },
-  //     { name: "Material-UI", id: "2_1" },
-  //   ],
-  //   source: "",
-  //   visit: "https://doreact.netlify.app/",
-  //   id: 2,
-  // },
+  {
+    title: "Bridgestone and Firestone Tire Decision Guide",
+    type: "Front-End Project",
+    description:
+      "Built an interactive Tire Decision Guide for Bridgestone and Firestone using Redux, JavaScript, HTML, CSS, and AEM integrations to help users find the right tires based on driving needs and vehicle data. Worked on dynamic state management, store availability integrations, accessibility, and performance optimization across high-traffic eCommerce platforms.",
+    image: "/projects/firestone_bridgestone_guide.png",
+    tags: [
+      { name: "HTML", id: "6_0" },
+      { name: "CSS", id: "6_1" },
+      { name: "JavaScript", id: "6_2" },
+      { name: "Redux", id: "6_3" },
+      { name: "AEM", id: "6_4" },
+    ],
+    source: "",
+    visit: "https://www.firestonetire.com/tire-decision-guide/",
+    id: 6,
+  },
+  {
+    title: "Financial Reconciliation Dashboard",
+    type: "Front-End Project",
+    description:
+      "Developed a Financial Reconciliation Dashboard using Vue 3, TypeScript, Vite, and Tailwind CSS to automate transaction matching and identify discrepancies across financial datasets. Built CSV import/export workflows, filtering, reconciliation logic, and data visualizations with a focus on scalability and performance.",
+    image: "/projects/financial_reconciliation.png",
+    tags: [
+      { name: "Vue", id: "6_0" },
+      { name: "Tailwind CSS", id: "6_1" },
+      { name: "TypeScript", id: "6_2" },
+    ],
+    source: "https://github.com/pjose92/reconciliation-dashboard",
+    visit: "https://reconciliation-dashboard-iota.vercel.app/",
+    id: 6,
+  },
 ];
 
 export default projects;

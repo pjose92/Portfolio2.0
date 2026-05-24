@@ -37,6 +37,7 @@ export const ProjectTitle = styled.h3`
   display: flex;
   justify-content: center;
   align-items: center;
+  text-align: center;
   cursor: pointer;
   color: black;
   & > a {
