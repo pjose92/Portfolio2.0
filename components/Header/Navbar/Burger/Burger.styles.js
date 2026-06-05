@@ -2,7 +2,13 @@ import styled from "styled-components";
 import breakpoints from "@/styles/breakpoints";
 import { transitionAll, transitionHamburger } from "@/styles/transitions";
 
-export const NavBurgerContainer = styled.div`
+export const NavBurgerContainer = styled.button`
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  appearance: none;
+
   display: flex;
   flex-direction: column;
   position: relative;
@@ -11,10 +17,7 @@ export const NavBurgerContainer = styled.div`
   user-select: none;
   align-items: flex-end;
   z-index: 11;
-
-  &:hover {
-    cursor: pointer;
-  }
+  cursor: pointer;
 
   @media ${breakpoints.media_screens.landscape_tablet} {
     display: none;

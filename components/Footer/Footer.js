@@ -32,7 +32,7 @@ function Footer() {
         href="https://github.com/pjose92"
         target="_blank"
         rel="noreferrer noopener">
-        <p>Built by Jose Perez Guerrero &copy;2025</p>
+        <p>Built by Jose Perez Guerrero &copy;2026</p>
         <p>NextJS ~ Styled Components</p>
       </FooterLink>
     </FooterContainer>
