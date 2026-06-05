@@ -20,7 +20,7 @@ function Landing(props, ref) {
           <HeroName>Jose Perez Guerrero</HeroName>
           <HeroDoing>Let&apos;s build things together.</HeroDoing>
           <HeroSummary>
-            Software Engineer and Data Analyst based in Chicago. <br />
+            Frontend Software Engineer building scalable eCommerce, data dashboards, and user-focused web applications.<br />
             {/* I&apos;m currently working as a Software Engineer and Data Analyst at Foxtrot. */}
           </HeroSummary>
           <HeroActions>

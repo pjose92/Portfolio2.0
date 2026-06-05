@@ -8,7 +8,13 @@ import React from "react";
 
 function Burger({ toggle, sideMenuOpen }) {
   return (
-    <NavBurgerContainer onClick={toggle}>
+    <NavBurgerContainer
+      type="button"
+      onClick={toggle}
+      aria-label={sideMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+      aria-expanded={sideMenuOpen}
+      aria-controls="mobile-navigation"
+    >
       <NavBurgerInner sideMenuOpen={sideMenuOpen}>
         <NavBurgerLines sideMenuOpen={sideMenuOpen} />
       </NavBurgerInner>
