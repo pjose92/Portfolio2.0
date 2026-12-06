@@ -15,5 +15,6 @@ module.exports = withPWA({
     CONTRACT_OWNER: process.env.CONTRACT_OWNER,
   },
 
+  outputFileTracingRoot: __dirname,
   reactStrictMode: true,
 });
