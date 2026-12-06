@@ -11,7 +11,7 @@
     "format": "prettier --write \"**/*.{js,jsx,json,md}\""
   },
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "script": {
     "build": "next build",
