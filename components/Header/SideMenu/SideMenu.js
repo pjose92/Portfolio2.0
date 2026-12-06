@@ -23,9 +23,9 @@ function HoCNavLinkSmallDevice({ navLinksData, setShowSide }) {
 
 function SideMenu({ sideMenuOpen, setShowSide, navLinksData }) {
   return (
-    <NavSideMenu sideMenuOpen={sideMenuOpen} aria-hidden={!sideMenuOpen}>
+    <NavSideMenu $sideMenuOpen={sideMenuOpen} aria-hidden={!sideMenuOpen}>
       <Aside>
-        <AsideNavContainer sideMenuOpen={sideMenuOpen}>
+        <AsideNavContainer $sideMenuOpen={sideMenuOpen}>
           <HoCNavLinkSmallDevice
             setShowSide={setShowSide}
             navLinksData={navLinksData}

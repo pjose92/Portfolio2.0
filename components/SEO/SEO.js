@@ -123,7 +123,6 @@ const SEO = ({ page = "" }) => {
         sizes="16x16"
         href="/assets/favicons/favicon-16x16.png"
       />
-      <link rel="manifest" href="/site.webmanifest" />
       <link
         rel="mask-icon"
         href="/assets/icons/safari-pinned-tab.svg"

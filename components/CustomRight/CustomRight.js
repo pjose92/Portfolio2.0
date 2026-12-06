@@ -1,19 +1,17 @@
-import Link from "next/link";
-import { CustomRightContainer, CustomRightContent } from "./CustomRight.styles";
+import {
+  CustomRightContainer,
+  CustomRightContent,
+} from "./CustomRight.styles";
 
 function CustomRight() {
   return (
     <CustomRightContainer>
       <CustomRightContent>
-        <Link
+        <a
           href="mailto:pjose14.jp38@yahoo.com"
-          passHref={true}
-          rel="noopener noreferrer"
-          aria-label="pjose14.jp38@yahoo.com">
-          
-            pjose14.jp38@yahoo.com
-          
-        </Link>
+          aria-label="Email Jose Perez Guerrero">
+          pjose14.jp38@yahoo.com
+        </a>
       </CustomRightContent>
     </CustomRightContainer>
   );
