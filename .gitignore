@@ -1,1 +1,25 @@
-node_modules
+# Dependencies
+/node_modules/
+
+# Next.js build output
+/.next/
+/out/
+
+# Local environment files
+.env*
+!.env.example
+
+# Deployment metadata
+/.vercel/
+
+# OS files
+.DS_Store
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing and build metadata
+/coverage/
+*.tsbuildinfo
