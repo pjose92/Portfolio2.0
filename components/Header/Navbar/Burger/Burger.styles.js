@@ -29,7 +29,7 @@ export const NavBurgerInner = styled.div`
   justify-content: center;
   align-content: center;
   position: relative;
-  padding: ${(props) => (props.sideMenuOpen ? `1.1em` : `1.3em`)};
+  padding: ${(props) => (props.$sideMenuOpen ? `1.1em` : `1.3em`)};
   width: 2.1rem;
   height: 1.6rem;
   transition: ${transitionAll};
@@ -46,11 +46,11 @@ export const NavBurgerLines = styled.div`
   background-color: ${(props) => props.theme.colors.navbar_bar_burger};
   transition-duration: 0.22s;
   transition-property: transform;
-  transition-delay: ${(props) => (props.sideMenuOpen ? `0.12s` : `0s`)};
-  transform: rotate(${(props) => (props.sideMenuOpen ? `225deg` : `0deg`)});
+  transition-delay: ${(props) => (props.$sideMenuOpen ? `0.12s` : `0s`)};
+  transform: rotate(${(props) => (props.$sideMenuOpen ? `225deg` : `0deg`)});
   transition-timing-function: cubic-bezier(
     ${(props) =>
-      props.sideMenuOpen ? `0.215, 0.61, 0.355, 1` : `0.55, 0.055, 0.675, 0.19`}
+      props.$sideMenuOpen ? `0.215, 0.61, 0.355, 1` : `0.55, 0.055, 0.675, 0.19`}
   );
   &:before,
   &:after {
@@ -68,18 +68,18 @@ export const NavBurgerLines = styled.div`
     border-radius: 0.2rem;
   }
   &:before {
-    top: ${(props) => (props.sideMenuOpen ? `0` : `-10px`)};
-    opacity: ${(props) => (props.sideMenuOpen ? 0 : 1)};
+    top: ${(props) => (props.$sideMenuOpen ? `0` : `-10px`)};
+    opacity: ${(props) => (props.$sideMenuOpen ? 0 : 1)};
     transition: ${(props) =>
-      props.sideMenuOpen
+      props.$sideMenuOpen
         ? transitionHamburger.beforeActive
         : transitionHamburger.before};
   }
   &:after {
-    bottom: ${(props) => (props.sideMenuOpen ? `0` : `-10px`)};
-    transform: rotate(${(props) => (props.sideMenuOpen ? `-90deg` : `0`)});
+    bottom: ${(props) => (props.$sideMenuOpen ? `0` : `-10px`)};
+    transform: rotate(${(props) => (props.$sideMenuOpen ? `-90deg` : `0`)});
     transition: ${(props) =>
-      props.sideMenuOpen
+      props.$sideMenuOpen
         ? transitionHamburger.afterActive
         : transitionHamburger.after};
   }

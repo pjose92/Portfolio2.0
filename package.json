@@ -6,7 +6,7 @@
     "build": "cross-env NODE_ENV=production next build",
     "postbuild": "cross-env NODE_ENV=production next-sitemap --config next-sitemap.js",
     "start": "cross-env NODE_ENV=production next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "lint-staged": "lint-staged",
     "format": "prettier --write \"**/*.{js,jsx,json,md}\""
   },
@@ -27,30 +27,33 @@
     ]
   },
   "dependencies": {
-    "@ducanh2912/next-pwa": "^10.2.9",
     "@vercel/analytics": "^1.5.0",
     "classnames": "^2.3.2",
     "ethers": "^6.16.0",
     "globby": "^11.0.1",
-    "next": "^15.2.4",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-icons": "^4.12.0",
-    "react-transition-group": "^4.4.2",
     "scrollreveal": "^4.0.9",
-    "sharp": "^0.34.0",
-    "styled-components": "^5.3.3",
+    "sharp": "^0.35.6",
+    "styled-components": "^6.7.0",
     "styled-normalize": "^8.0.7"
   },
   "devDependencies": {
     "cross-env": "^7.0.3",
-    "eslint": "8.4.1",
-    "eslint-config-next": "12.0.7",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
     "eslint-plugin-import": "^2.25.3",
     "husky": "^7.0.4",
     "lint-staged": "^12.1.2",
     "lodash": "^4.17.21",
     "next-sitemap": "^1.6.237",
     "prettier": "^2.5.1"
+  },
+  "overrides": {
+    "ethers": {
+      "ws": "8.23.1"
+    }
   }
 }

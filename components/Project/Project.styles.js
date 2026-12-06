@@ -142,15 +142,15 @@ export const TabButton = styled.button`
   font-size: 1rem;
   font-weight: 500;
   border: 2px solid black;
-  background: ${({ active }) => (active ? "#111" : "#fff")};
-  color: ${({ active }) => (active ? "#fff" : "#111")};
+  background: ${({ $active }) => ($active ? "#111" : "#fff")};
+  color: ${({ $active }) => ($active ? "#fff" : "#111")};
   border-radius: 9999px;
   transition: all 0.2s ease-in-out;
   cursor: pointer;
 
   &:hover {
-    background: ${({ active }) => (active ? "#111" : "black")};
-    color: ${({ active }) => (active ? "#fff" : "#fff")};
+    background: ${({ $active }) => ($active ? "#111" : "black")};
+    color: ${({ $active }) => ($active ? "#fff" : "#fff")};
     transform: scale(1.03);
   }
 

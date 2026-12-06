@@ -68,13 +68,17 @@ export default function Home() {
     }
   }, []);
 
-  const throttledHandleActiveLink = throttle(handleActiveLink);
   useEffect(() => {
+    // Create the throttled handler inside the effect.
+    const throttledHandleActiveLink = throttle(handleActiveLink);
+
     window.addEventListener("scroll", throttledHandleActiveLink);
+
+    // Remove the listener when the component unmounts.
     return () => {
       window.removeEventListener("scroll", throttledHandleActiveLink);
     };
-  }, [throttledHandleActiveLink]);
+  }, [handleActiveLink]);
 
   useEffect(() => {
     async function animate() {
