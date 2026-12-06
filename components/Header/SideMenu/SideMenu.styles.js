@@ -12,8 +12,8 @@ export const NavSideMenu = styled.div`
   z-index: 10;
   outline: 0;
   transition: ${transitionAll};
-  transform: translateX(${(props) => (props.sideMenuOpen ? 0 : 100)}vw);
-  visibility: ${(props) => (props.sideMenuOpen ? "visible" : "hidden")};
+  transform: translateX(${(props) => (props.$sideMenuOpen ? 0 : 100)}vw);
+  visibility: ${(props) => (props.$sideMenuOpen ? "visible" : "hidden")};
   display: block;
 
   @media ${breakpoints.media_screens.landscape_tablet} {
@@ -54,8 +54,8 @@ export const AsideNavContainer = styled.nav`
   text-align: center;
   color: ${(props) => props.theme.colors.text};
   transform: ${(props) =>
-    props.sideMenuOpen ? `rotateX(0deg)` : `rotateX(-70deg)`};
-  opacity: ${(props) => (props.sideMenuOpen ? `1` : `0`)};
+    props.$sideMenuOpen ? `rotateX(0deg)` : `rotateX(-70deg)`};
+  opacity: ${(props) => (props.$sideMenuOpen ? `1` : `0`)};
   transition: ${transitionAll};
   transition-duration: 500ms;
 `;
