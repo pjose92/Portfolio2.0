@@ -10,7 +10,6 @@ import {
   ProjectTag,
   ProjectTags,
   ProjectTitle,
-  ProjectTitleMd,
   ProjectType,
   TabContainer,
   TabButton,
@@ -18,37 +17,44 @@ import {
 } from "./Project.styles";
 import projects from "@/config/projectData";
 import Image from "next/image";
-import Link from "next/link";
 
 function Project(props, ref) {
   const [selectedTab, setSelectedTab] = useState("All");
 
-  const tabs = ["All", "Front-End Project", "Data Analyst Project"];
-  
+  const tabs = [
+    "All",
+    "Front-End Project",
+    "Data Analyst Project",
+  ];
 
+  // Render external project links when available.
   const projectButtonComponent = (source, visit, display) => {
     if (!source && !visit) return null;
 
     return (
       <ProjectButtons className={display}>
         {source && (
-          <Link
+          <a
             href={source}
-            passHref
             target="_blank"
             rel="noopener noreferrer">
             Source
-          </Link>
+          </a>
         )}
+
         {visit && (
-          <Link href={visit} target="_blank" rel="noopener noreferrer">
+          <a
+            href={visit}
+            target="_blank"
+            rel="noopener noreferrer">
             Visit
-          </Link>
+          </a>
         )}
       </ProjectButtons>
     );
   };
 
+  // Render the technology tags associated with each project.
   const projectTagsComponent = (tags, display) => (
     <ProjectTags className={display}>
       {tags.map(({ name, id }) => (
@@ -57,65 +63,94 @@ function Project(props, ref) {
     </ProjectTags>
   );
 
+  // Filter projects by the selected category.
+  const filteredProjects =
+    selectedTab === "All"
+      ? [...projects].sort((a, b) =>
+          a.title.localeCompare(b.title)
+        )
+      : projects.filter(
+          (project) => project.type === selectedTab
+        );
+
   return (
     <ProjectSection id={props.id} ref={ref}>
       <h2 className="title-count">Projects</h2>
 
-      {/* Tabs */}
+      {/* Project category tabs */}
       <TabContainer>
         {tabs.map((tab) => (
           <TabButton
             key={tab}
             onClick={() => setSelectedTab(tab)}
-            active={selectedTab === tab}>
+            $active={selectedTab === tab}>
             {tab.replace(" Project", "")}
           </TabButton>
         ))}
       </TabContainer>
 
       <ProjectContainer>
-        {selectedTab !== "All" &&
-        projects.filter((p) => p.type === selectedTab).length === 0 ? (
+        {filteredProjects.length === 0 ? (
           <ComingSoonMessage>
             🚧 {selectedTab.replace(" Project", "")} Projects Coming Soon! 🚧
           </ComingSoonMessage>
         ) : (
-          (selectedTab === "All"
-            ? [...projects].sort((a, b) => a.title.localeCompare(b.title))
-            : projects.filter((project) => project.type === selectedTab)
-          ).map(
-            ({ title, type, description, image, tags, source, visit, id }) => (
+          filteredProjects.map(
+            ({
+              title,
+              type,
+              description,
+              image,
+              tags,
+              source,
+              visit,
+              id,
+            }) => (
               <ProjectArticle key={id}>
-                <Link
+                <a
                   href={visit || source || "#"}
-                  passHref
                   target="_blank"
                   rel="noopener noreferrer">
-                  <ProjectTitle className="smDisplay">{title}</ProjectTitle>
-                </Link>
-                <ProjectType className="mdDisplay">{type}</ProjectType>
+                  <ProjectTitle className="smDisplay">
+                    {title}
+                  </ProjectTitle>
+                </a>
+
+                <ProjectType className="mdDisplay">
+                  {type}
+                </ProjectType>
+
                 <ProjectPreview>
-                  <Link
+                  <a
                     href={visit || source || "#"}
-                    passHref
                     target="_blank"
                     rel="noopener noreferrer">
                     <Image
                       title={title}
                       src={image}
                       alt={`Feature project ${title}`}
-                      layout="responsive"
                       loading="lazy"
                       width={800}
                       height={500}
+                      style={{
+                        width: "100%",
+                        height: "auto",
+                      }}
                     />
-                  </Link>
+                  </a>
                 </ProjectPreview>
+
                 <ProjectDescriptionContainer>
                   <ProjectDescription>
                     <p>{description}</p>
+
                     {projectTagsComponent(tags, "mdDisplay")}
-                    {projectButtonComponent(source, visit, "mdDisplay")}
+
+                    {projectButtonComponent(
+                      source,
+                      visit,
+                      "mdDisplay"
+                    )}
                   </ProjectDescription>
                 </ProjectDescriptionContainer>
               </ProjectArticle>

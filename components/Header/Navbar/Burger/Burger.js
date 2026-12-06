@@ -15,8 +15,8 @@ function Burger({ toggle, sideMenuOpen }) {
       aria-expanded={sideMenuOpen}
       aria-controls="mobile-navigation"
     >
-      <NavBurgerInner sideMenuOpen={sideMenuOpen}>
-        <NavBurgerLines sideMenuOpen={sideMenuOpen} />
+      <NavBurgerInner $sideMenuOpen={sideMenuOpen}>
+        <NavBurgerLines $sideMenuOpen={sideMenuOpen} />
       </NavBurgerInner>
     </NavBurgerContainer>
   );
