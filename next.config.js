@@ -6,15 +6,13 @@ const withPWA = require("@ducanh2912/next-pwa").default({
 });
 
 module.exports = withPWA({
+  // Never expose private keys or provider secrets through Next.js env.
+  // Read sensitive credentials only in server-side code at runtime.
   env: {
     ACCOUNT_INTERACTION_PUBLIC_KEY: process.env.ACCOUNT_INTERACTION_PUBLIC_KEY,
-    ACCOUNT_INTERACTION_PRIVATE_KEY:
-      process.env.ACCOUNT_INTERACTION_PRIVATE_KEY,
-    INFURA_PROVIDER_SECRET: process.env.INFURA_PROVIDER_SECRET,
     INFURA_PROVIDER_ID: process.env.INFURA_PROVIDER_ID,
     ETHEREUM_NETWORK: process.env.ETHEREUM_NETWORK,
     CONTRACT_OWNER: process.env.CONTRACT_OWNER,
-    CONTRACT_OWNER_PRIVATE_KEY: process.env.CONTRACT_OWNER_PRIVATE_KEY,
   },
 
   reactStrictMode: true,
