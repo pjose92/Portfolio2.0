@@ -1,3 +1,4 @@
+import SectionHeading from "@/components/ui/SectionHeading";
 
 import { useState } from "react";
 import type { SectionProps, TechCategory } from "@/types";
@@ -35,7 +36,7 @@ function About({ id, ref }: SectionProps) {
 
   return (
     <AboutContainer id={id} ref={ref}>
-      <h2 className="title-count">About Me</h2>
+      <SectionHeading>About Me</SectionHeading>
 
       <AboutArticle>
         <div className="about-summary">
