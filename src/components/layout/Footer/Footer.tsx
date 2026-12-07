@@ -4,8 +4,8 @@ import {
   FooterSocialContainer,
 } from "./Footer.styles";
 import socialLinksData from "@/config/socialMediaLinksData";
-import { getSocialIcon } from "@/components/Utilities/SocialMedia";
-import Button from "@/components/Utilities/Button";
+import { getSocialIcon } from "@/components/common/SocialMedia/SocialMediaIcon";
+import Button from "@/components/ui/Button/Button";
 
 function Footer() {
   return (
