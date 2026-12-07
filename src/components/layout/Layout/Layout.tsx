@@ -1,7 +1,6 @@
-
 import type { ReactNode } from "react";
+import Footer from "../Footer/Footer";
 import { Container, MainContainer } from "./Layout.styles";
-import { Footer } from "@/components";
 
 interface LayoutProps {
   noFooter?: boolean;

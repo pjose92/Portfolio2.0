@@ -1,3 +1,4 @@
+import SectionHeading from "@/components/ui/SectionHeading";
 
 import type { SectionProps } from "@/types";
 import experiencesData from "@/config/experienceData";
@@ -12,7 +13,7 @@ import {
 function Experience({ id, ref }: SectionProps) {
   return (
     <ExperienceContainer id={id} ref={ref}>
-      <h2 className="title-count">Experiences</h2>
+      <SectionHeading>Experiences</SectionHeading>
 
       {experiencesData.map(
         ({ company, url, title, jobs, startDate, endDate, id }) => (
@@ -21,6 +22,7 @@ function Experience({ id, ref }: SectionProps) {
               <h4>{company}</h4>
 
               <ExperienceHashtag
+                as="a"
                 href={`https://${url}`}
                 aria-label={`${company}-Home`}
                 target="_blank"
