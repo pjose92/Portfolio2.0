@@ -1,11 +1,9 @@
+import Section from "@/components/ui/Section";
 import styled from "styled-components";
 import { transitionAll } from "@/styles/transitions";
 import breakpoints from "@/styles/breakpoints";
 
-export const LandingSection = styled.section`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+export const LandingSection = styled(Section)`
   align-items: flex-start;
   min-height: 100vh;
   padding: 0;

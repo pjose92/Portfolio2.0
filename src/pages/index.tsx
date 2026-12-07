@@ -16,125 +16,93 @@ import {
   useEffect,
   useCallback,
   useState,
+  useMemo,
 } from "react";
 
 import type { SectionId } from "@/types";
-
-import scrollConfig from "@/config/scrollConfig";
+import { useScrollReveal } from "@/hooks";
 import { throttle } from "@/utils";
 
 export default function Home() {
   const [activeLink, setActiveLink] =
     useState<SectionId>("home");
 
-  // References to each portfolio section.
   const refLandingContainer = useRef<HTMLElement>(null);
   const revealAboutContainer = useRef<HTMLElement>(null);
   const revealExperienceContainer = useRef<HTMLElement>(null);
   const revealProjectContainer = useRef<HTMLElement>(null);
   const revealContactContainer = useRef<HTMLElement>(null);
 
-  // Update the active navigation link based on scroll position.
+  // Keep the animation targets stable across renders.
+  const revealSections = useMemo(
+    () => [
+      revealAboutContainer,
+      revealExperienceContainer,
+      revealProjectContainer,
+      revealContactContainer,
+    ],
+    []
+  );
+
+  useScrollReveal(revealSections);
+
+  // Update navigation according to the current scroll position.
   const handleActiveLink = useCallback(() => {
     const scrollY = window.scrollY;
 
-    const sections: {
-      id: SectionId;
-      element: HTMLElement | null;
-    }[] = [
-      {
-        id: "home",
-        element: refLandingContainer.current,
-      },
-      {
-        id: "about",
-        element: revealAboutContainer.current,
-      },
-      {
-        id: "experience",
-        element: revealExperienceContainer.current,
-      },
-      {
-        id: "projects",
-        element: revealProjectContainer.current,
-      },
-    ];
+    const sections = [
+      { id: "home", element: refLandingContainer.current },
+      { id: "about", element: revealAboutContainer.current },
+      { id: "experience", element: revealExperienceContainer.current },
+      { id: "projects", element: revealProjectContainer.current },
+      { id: "contact", element: revealContactContainer.current },
+    ] as const;
 
-    for (const { id, element } of sections) {
-      // Skip sections that have not mounted.
-      if (!element) continue;
+    const documentHeight = document.documentElement.scrollHeight;
 
-      const sectionTop = element.offsetTop;
-      const sectionBottom =
-        sectionTop + element.clientHeight;
-
-      if (
-        scrollY >= sectionTop &&
-        scrollY <= sectionBottom
-      ) {
-        setActiveLink(id);
-      }
-    }
-
-    // Highlight Contact when reaching the bottom.
+    // Ensure Contact becomes active at the bottom of the page.
     if (
-      Math.ceil(window.innerHeight + scrollY) >=
-      document.documentElement.scrollHeight
+      documentHeight > window.innerHeight &&
+      Math.ceil(window.innerHeight + scrollY) >= documentHeight
     ) {
       setActiveLink("contact");
+      return;
     }
-  }, []);
 
-  useEffect(() => {
-    const throttledHandleActiveLink =
-      throttle(handleActiveLink);
+    let currentSection: SectionId = "home";
 
-    window.addEventListener(
-      "scroll",
-      throttledHandleActiveLink
-    );
+    for (const { id, element } of sections) {
+      if (!element) continue;
 
-    return () => {
-      window.removeEventListener(
-        "scroll",
-        throttledHandleActiveLink
-      );
-    };
-  }, [handleActiveLink]);
+      const sectionTop =
+        element.getBoundingClientRect().top + scrollY;
 
-  useEffect(() => {
-    let cancelled = false;
-
-    async function animate() {
-      // Load ScrollReveal only in the browser.
-      const ScrollReveal = (
-        await import("scrollreveal")
-      ).default;
-
-      if (cancelled) return;
-
-      const sr = ScrollReveal();
-
-      const sections = [
-        revealAboutContainer.current,
-        revealExperienceContainer.current,
-        revealProjectContainer.current,
-        revealContactContainer.current,
-      ];
-
-      for (const section of sections) {
-        if (section) {
-          sr.reveal(section, scrollConfig());
-        }
+      if (scrollY >= sectionTop) {
+        currentSection = id;
       }
     }
 
-    void animate();
+    setActiveLink(currentSection);
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = throttle(handleActiveLink);
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", handleScroll);
 
     return () => {
-      cancelled = true;
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+
+      handleScroll.cancel();
     };
-  }, []);
+  }, [handleActiveLink]);
 
   return (
     <>
@@ -143,30 +111,18 @@ export default function Home() {
       <Layout>
         <SEO />
 
-        <Landing
-          id="home"
-          ref={refLandingContainer}
-        />
+        <Landing id="home" ref={refLandingContainer} />
 
-        <About
-          id="about"
-          ref={revealAboutContainer}
-        />
+        <About id="about" ref={revealAboutContainer} />
 
         <Experience
           id="experience"
           ref={revealExperienceContainer}
         />
 
-        <Project
-          id="projects"
-          ref={revealProjectContainer}
-        />
+        <Project id="projects" ref={revealProjectContainer} />
 
-        <Contact
-          id="contact"
-          ref={revealContactContainer}
-        />
+        <Contact id="contact" ref={revealContactContainer} />
       </Layout>
 
       <SocialMedia />

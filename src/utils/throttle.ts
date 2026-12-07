@@ -1,30 +1,66 @@
+export type ThrottledFunction<Args extends unknown[]> = {
+  (...args: Args): void;
+  cancel: () => void;
+};
 
 const throttle = <Args extends unknown[]>(
   callback: (...args: Args) => void,
   delay: number = 100
-) => {
-  let last: number | null = null;
-  let time: ReturnType<typeof setTimeout> | null = null;
+): ThrottledFunction<Args> => {
+  let lastExecution: number | null = null;
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  let pendingArgs: Args | null = null;
 
-  return (...args: Args): void => {
+  const interval = Math.max(0, delay);
+
+  const execute = (args: Args): void => {
+    lastExecution = Date.now();
+    pendingArgs = null;
+    callback(...args);
+  };
+
+  const throttled = (...args: Args): void => {
     const now = Date.now();
 
-    // Delay execution when called within the throttle interval.
-    if (last !== null && now < last + delay) {
-      if (time !== null) {
-        clearTimeout(time);
+    const remaining =
+      lastExecution === null
+        ? 0
+        : interval - (now - lastExecution);
+
+    pendingArgs = args;
+
+    if (remaining <= 0) {
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
       }
 
-      time = setTimeout(() => {
-        last = now;
-        callback(...args);
-      }, delay);
-    } else {
-      // Execute immediately when outside the throttle interval.
-      last = now;
-      callback(...args);
+      execute(args);
+      return;
+    }
+
+    if (timer === null) {
+      timer = setTimeout(() => {
+        timer = null;
+
+        if (pendingArgs !== null) {
+          execute(pendingArgs);
+        }
+      }, remaining);
     }
   };
+
+  throttled.cancel = (): void => {
+    if (timer !== null) {
+      clearTimeout(timer);
+    }
+
+    timer = null;
+    pendingArgs = null;
+    lastExecution = null;
+  };
+
+  return throttled;
 };
 
 export default throttle;

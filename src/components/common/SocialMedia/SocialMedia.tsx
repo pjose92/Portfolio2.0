@@ -1,27 +1,18 @@
-import { SocialMediaContainer, SocialMediaList } from "./SocialMedia.styles";
+import {
+  SocialMediaContainer,
+  SocialMediaList,
+} from "./SocialMedia.styles";
+
 import socialLinksData from "@/config/socialMediaLinksData";
-import { getSocialIcon } from "@/components/common/SocialMedia/SocialMediaIcon";
-import Button from "@/components/ui/Button/Button";
+import SocialLink from "../SocialLink";
 
 function SocialMedia() {
   return (
     <SocialMediaContainer>
       <SocialMediaList>
-        {socialLinksData &&
-          socialLinksData.map(({ id, url, name }) => (
-            <Button
-              key={id}
-              style={{ transitionDelay: `${100}ms` }}
-              as="a"
-              ariaLabel={name}
-              href={url}
-              className={`${name}Button`}
-              backgroundColor="#151b27"
-              size="xs"
-              shape="rounded">
-              {getSocialIcon(name)}
-            </Button>
-          ))}
+        {socialLinksData.map((link) => (
+          <SocialLink key={link.id} link={link} />
+        ))}
       </SocialMediaList>
     </SocialMediaContainer>
   );

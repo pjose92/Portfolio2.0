@@ -1,3 +1,4 @@
+import Section from "@/components/ui/Section";
 import { transitionAll } from "@/styles/transitions";
 import breakpoints from "@/styles/breakpoints";
 
@@ -58,10 +59,7 @@ export const ContactInterest = styled.p`
   }*/
 `;
 
-export const ContactSection = styled.section`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+export const ContactSection = styled(Section)`
   align-items: center;
   text-align: center;
   max-width: 600px;
