@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { SideMenuProps } from "@/types";
 
 import SocialMedia from "./NavSocialMedia/NavSocialMedia";
-import HoCNavLink from "@/components/HoC/HoCNavLink";
+import HoCNavLink from "@/components/layout/Header/HoCNavLink";
 
 import {
   NavSideMenu,

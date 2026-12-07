@@ -18,14 +18,6 @@ export default defineConfig([
     },
   },
 
-  {
-    // Allow CommonJS in the existing build script.
-    files: ["scripts/sitemap-generator.js"],
-    rules: {
-      "@typescript-eslint/no-require-imports": "off",
-    },
-  },
-
   globalIgnores([
     ".next/**",
     "out/**",

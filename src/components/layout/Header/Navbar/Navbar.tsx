@@ -6,7 +6,7 @@ import type { NavbarProps } from "@/types";
 
 import Burger from "./Burger/Burger";
 import NavLogo from "./Logo/NavLogo";
-import HoCNavLink from "@/components/HoC/HoCNavLink";
+import HoCNavLink from "@/components/layout/Header/HoCNavLink";
 
 import {
   NavContainer,

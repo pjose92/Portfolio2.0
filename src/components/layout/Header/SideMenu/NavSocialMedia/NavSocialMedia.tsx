@@ -1,7 +1,7 @@
 import socialLinksData from "@/config/socialMediaLinksData";
-import Button from "@/components/Utilities/Button";
+import Button from "@/components/ui/Button/Button";
 import { AsideSocialContainer } from "./NavSocialMedia.styles";
-import { getSocialIcon } from "@/components/Utilities/SocialMedia";
+import { getSocialIcon } from "@/components/common/SocialMedia/SocialMediaIcon";
 
 function NavSocialMedia() {
   return (
