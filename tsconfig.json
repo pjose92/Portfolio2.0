@@ -16,17 +16,8 @@
     "incremental": true,
     "forceConsistentCasingInFileNames": true,
     "paths": {
-      "@/components": ["./components/index"],
-      "@/components/*": ["./components/*"],
-      "@/styles/*": ["./styles/*"],
-      "@/hooks": ["./hooks/index"],
-      "@/hooks/*": ["./hooks/*"],
-      "@/config/*": ["./config/*"],
-      "@/utils": ["./utils/index"],
-      "@/utils/*": ["./utils/*"],
-      "@/public/*": ["./public/*"],
-      "@/types": ["./types/index"],
-      "@/types/*": ["./types/*"]
+      "@/*": ["./src/*"],
+      "@/public/*": ["./public/*"]
     }
   },
   "include": [
@@ -37,5 +28,10 @@
     "**/*.jsx",
     ".next/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "public", "out", "build"]
+  "exclude": [
+    "node_modules",
+    "public",
+    "out",
+    "build"
+  ]
 }

@@ -1,6 +1,5 @@
-import Layout from "../Layout/Layout";
-
 import {
+  Layout,
   Header,
   CustomRight,
   SocialMedia,
