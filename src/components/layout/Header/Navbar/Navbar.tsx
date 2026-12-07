@@ -1,12 +1,9 @@
-
 import { memo } from "react";
-import Link from "next/link";
-
 import type { NavbarProps } from "@/types";
 
 import Burger from "./Burger/Burger";
 import NavLogo from "./Logo/NavLogo";
-import HoCNavLink from "@/components/layout/Header/HoCNavLink";
+import NavigationList from "../NavigationList";
 
 import {
   NavContainer,
@@ -14,26 +11,6 @@ import {
   NavList,
   NavListItem,
 } from "./Navbar.styles";
-
-type DesktopNavProps = Pick<
-  NavbarProps,
-  "navLinksData" | "activeLink"
->;
-
-function HoCNavLinkDesktop({
-  navLinksData,
-  activeLink,
-}: DesktopNavProps) {
-  return HoCNavLink(
-    NavList,
-    NavListItem,
-    Link,
-    navLinksData,
-    "DefaultNav",
-    null,
-    activeLink
-  );
-}
 
 function Navbar({
   toggleSideMenu,
@@ -46,8 +23,10 @@ function Navbar({
       <NavLogo />
 
       <NavLinks>
-        <HoCNavLinkDesktop
-          navLinksData={navLinksData}
+        <NavigationList
+          links={navLinksData}
+          List={NavList}
+          ListItem={NavListItem}
           activeLink={activeLink}
         />
       </NavLinks>

@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { throttle } from "@/utils";
 
@@ -13,38 +12,69 @@ const useHeaderStyle = ({
   top = true,
   sizeThreshold = 768,
 }: HeaderStyleOptions = {}) => {
-  const [isTop, setIsTop] = useState<boolean>(top);
-  const [showSide, setShowSide] = useState<boolean>(sideMenu);
+  const [isTop, setIsTop] = useState(top);
+  const [showSide, setShowSide] = useState(sideMenu);
 
-  // Update the header based on the scroll position.
+  // Synchronize the header with the current scroll position.
   useEffect(() => {
     const handleWindowScroll = throttle(() => {
       setIsTop(window.scrollY < 100);
     });
 
-    window.addEventListener("scroll", handleWindowScroll);
+    handleWindowScroll();
+
+    window.addEventListener("scroll", handleWindowScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("scroll", handleWindowScroll);
+      handleWindowScroll.cancel();
     };
   }, []);
 
-  // Close the mobile menu when the viewport becomes wider.
+  // Close mobile navigation at the desktop breakpoint.
   useEffect(() => {
-    const handleWindowResize = throttle(() => {
-      if (window.innerWidth > sizeThreshold) {
+    const mediaQuery = window.matchMedia(
+      `(min-width: ${sizeThreshold}px)`
+    );
+
+    const handleViewportChange = (): void => {
+      if (mediaQuery.matches) {
         setShowSide(false);
       }
-    });
+    };
 
-    window.addEventListener("resize", handleWindowResize);
+    handleViewportChange();
+
+    mediaQuery.addEventListener("change", handleViewportChange);
 
     return () => {
-      window.removeEventListener("resize", handleWindowResize);
+      mediaQuery.removeEventListener(
+        "change",
+        handleViewportChange
+      );
     };
   }, [sizeThreshold]);
 
-  // Apply the blur effect while the mobile menu is open.
+  // Allow keyboard users to dismiss mobile navigation.
+  useEffect(() => {
+    if (!showSide) return;
+
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") {
+        setShowSide(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showSide]);
+
+  // Apply the blur effect while mobile navigation is open.
   useEffect(() => {
     const root = document.querySelector("#__next");
 

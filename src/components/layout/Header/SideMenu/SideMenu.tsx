@@ -1,11 +1,8 @@
-
 import { memo } from "react";
-import Link from "next/link";
-
 import type { SideMenuProps } from "@/types";
 
 import SocialMedia from "./NavSocialMedia/NavSocialMedia";
-import HoCNavLink from "@/components/layout/Header/HoCNavLink";
+import NavigationList from "../NavigationList";
 
 import {
   NavSideMenu,
@@ -14,25 +11,6 @@ import {
   AsideNavList,
   AsideNavListItem,
 } from "./SideMenu.styles";
-
-type MobileNavProps = Pick<
-  SideMenuProps,
-  "navLinksData" | "setShowSide"
->;
-
-function HoCNavLinkSmallDevice({
-  navLinksData,
-  setShowSide,
-}: MobileNavProps) {
-  return HoCNavLink(
-    AsideNavList,
-    AsideNavListItem,
-    Link,
-    navLinksData,
-    "AsideNav",
-    setShowSide
-  );
-}
 
 function SideMenu({
   sideMenuOpen,
@@ -44,12 +22,15 @@ function SideMenu({
       id="mobile-navigation"
       $sideMenuOpen={sideMenuOpen}
       aria-hidden={!sideMenuOpen}
+      inert={!sideMenuOpen}
     >
       <Aside>
         <AsideNavContainer $sideMenuOpen={sideMenuOpen}>
-          <HoCNavLinkSmallDevice
-            setShowSide={setShowSide}
-            navLinksData={navLinksData}
+          <NavigationList
+            links={navLinksData}
+            List={AsideNavList}
+            ListItem={AsideNavListItem}
+            onNavigate={() => setShowSide(false)}
           />
         </AsideNavContainer>
 

@@ -1,3 +1,5 @@
+import Badge from "@/components/ui/Badge";
+import Section from "@/components/ui/Section";
 import breakpoints from "@/styles/breakpoints";
 import { transitionAll } from "@/styles/transitions";
 import styled from "styled-components";
@@ -6,12 +8,8 @@ interface AccordionProps {
   $expanded: boolean;
 }
 
-export const AboutContainer = styled.section`
-  max-width: 1000px;
+export const AboutContainer = styled(Section)`
   min-height: 40vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   word-break: keep-all;
 `;
 
@@ -88,38 +86,9 @@ export const AboutHighlight = styled.a`
   }
 `;
 
-export const AboutHashtag = styled.a`
-  /* background-color: #182030;
-  box-shadow: inset 0 0 0 1px #246;
-  color: white; //#9daccc;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  padding: 0 5px;
-  display: inline;
-  transition: ${transitionAll};
-  font-family: ${(props) => props.theme.fonts.mono};
-  font-size: 0.8rem; */
-
-  background-color: #182030;
-  box-shadow: inset 0 0 0 1px #246;
-  color: white; //#9daccc;
-  /* border: 1px solid transparent; */
-  /* border-radius: 6px; */
-  /* padding: 0 5px; */
-  display: inline;
-  /* transition: ${transitionAll}; */
-  font-family: ${(props) => props.theme.fonts.mono};
-  font-size: 0.8rem;
-  appearance: none;
-  border: none;
-  border-radius: 30px;
-  padding: 2px 8px;
+export const AboutHashtag = styled(Badge)`
   height: 100%;
   width: 100%;
-  &:hover {
-    background-color: white; //#273045;
-    color: black;
-  }
 `;
 
 export const AboutListContainer = styled.ul`

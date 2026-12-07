@@ -1,3 +1,10 @@
+import {
+  spacing,
+  typography,
+  borderRadius,
+  layout,
+  viewport,
+} from "./tokens";
 
 const theme = {
   fonts: {
@@ -29,6 +36,12 @@ const theme = {
     stackOverflowButton: "#ff4e00",
     githubButton: "#444",
   },
+
+  spacing,
+  typography,
+  borderRadius,
+  layout,
+  viewport,
 };
 
 export type AppTheme = typeof theme;
