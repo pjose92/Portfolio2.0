@@ -1,41 +1,31 @@
+
 import styled from "styled-components";
-import breakpoints from "@/styles/breakpoints";
 
 export const NavLogoContainer = styled.div`
   display: flex;
-  font-size: 1.2em;
-  font-family: "Orbitron";
+  align-items: center;
+  flex-shrink: 0;
 
   a {
-    white-space: nowrap;
-    text-decoration: none;
-    color: black;
-    overflow: hidden;
-    font-weight: 500;
-    margin: 0 auto;
-    animation: typing 1s steps(20, end);
+    display: inline-flex;
+    align-items: baseline;
 
-    .text-secondary {
-      color: ${(props) => props.theme.colors.text_secondary};
-      margin-left: 2px;
-      margin-right: 2px;
-      font-weight: 400;
+    font-family: ${({ theme }) => theme.fonts.title};
+    font-size: 1.875rem;
+    font-weight: ${({ theme }) => theme.typography.weight.bold};
+    letter-spacing: -0.06em;
+    line-height: 1;
+
+    color: ${({ theme }) => theme.colors.textPrimary};
+
+    transition: color 180ms ease;
+
+    &:hover {
+      color: ${({ theme }) => theme.colors.accent};
     }
-    .text-hero {
-      &:before {
-        content: "J.P";
-        @media ${breakpoints.media_screens.portrait_tablet} {
-          content: "JPCODES";
-        }
-      }
-    }
-    @keyframes typing {
-      from {
-        width: 0;
-      }
-      to {
-        width: 100%;
-      }
-    }
+  }
+
+  .logo-accent {
+    color: ${({ theme }) => theme.colors.accent};
   }
 `;

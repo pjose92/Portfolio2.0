@@ -18,9 +18,8 @@ function Header({ activeLink }: HeaderProps) {
     ),
   });
 
-  // Toggle the mobile navigation menu.
   const toggleSideMenu = useCallback(() => {
-    setShowSide((prevState) => !prevState);
+    setShowSide((previousState) => !previousState);
   }, [setShowSide]);
 
   return (
@@ -36,6 +35,7 @@ function Header({ activeLink }: HeaderProps) {
         sideMenuOpen={showSide}
         setShowSide={setShowSide}
         navLinksData={navLinksData}
+        activeLink={activeLink}
       />
     </HeaderContainer>
   );

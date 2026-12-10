@@ -1,33 +1,58 @@
+
 import styled from "styled-components";
 
-export const StyledSectionHeading = styled.h2`
+export const SectionHeadingContainer = styled.div`
   display: flex;
-  align-items: center;
-  position: relative;
-  margin-block-end: 30px;
+  flex-direction: column;
+  align-items: flex-start;
+
   width: 100%;
-  white-space: nowrap;
-  font-size: ${({ theme }) => theme.typography.h1};
+  margin-bottom: ${({ theme }) => theme.spacing["2xl"]};
+`;
 
-  &::before {
-    position: relative;
-    counter-increment: section 1;
-    content: "0" counter(section) ".";
-    margin-right: 10px;
-    color: ${({ theme }) => theme.colors.numbering};
-    font-family: ${({ theme }) => theme.fonts.mono};
-    font-weight: 400;
-    font-size: 1.2rem;
-  }
+export const SectionEyebrow = styled.span`
+  display: block;
 
-  &::after {
-    content: "";
-    display: block;
-    position: relative;
-    height: 1px;
-    margin-left: 20px;
-    width: 100%;
-    background-color: ${({ theme }) =>
-      theme.colors.title_after_bar};
-  }
+  margin-bottom: ${({ theme }) => theme.spacing.md};
+
+  color: ${({ theme }) => theme.colors.accent};
+
+  font-family: ${({ theme }) => theme.fonts.mono};
+  font-size: ${({ theme }) => theme.typography.caption};
+  font-weight: ${({ theme }) =>
+    theme.typography.weight.semibold};
+
+  letter-spacing: ${({ theme }) =>
+    theme.typography.letterSpacing.wide};
+
+  text-transform: uppercase;
+`;
+
+export const StyledSectionHeading = styled.h2`
+  width: 100%;
+  margin: 0;
+
+  color: ${({ theme }) => theme.colors.textPrimary};
+
+  font-size: ${({ theme }) => theme.typography.display};
+  font-weight: ${({ theme }) =>
+    theme.typography.weight.bold};
+
+  line-height: ${({ theme }) =>
+    theme.typography.lineHeight.heading};
+
+  letter-spacing: ${({ theme }) =>
+    theme.typography.letterSpacing.tight};
+`;
+
+export const SectionDescription = styled.p`
+  max-width: ${({ theme }) => theme.layout.contentMaxWidth};
+
+  margin: ${({ theme }) => theme.spacing.md} 0 0;
+
+  color: ${({ theme }) => theme.colors.textSecondary};
+
+  font-size: ${({ theme }) => theme.typography.lead};
+  line-height: ${({ theme }) =>
+    theme.typography.lineHeight.relaxed};
 `;

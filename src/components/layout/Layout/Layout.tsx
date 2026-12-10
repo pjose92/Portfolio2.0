@@ -1,6 +1,12 @@
+
 import type { ReactNode } from "react";
+
 import Footer from "../Footer/Footer";
-import { Container, MainContainer } from "./Layout.styles";
+
+import {
+  Container,
+  MainContainer,
+} from "./Layout.styles";
 
 interface LayoutProps {
   noFooter?: boolean;
@@ -13,7 +19,12 @@ function Layout({
 }: LayoutProps) {
   return (
     <Container id="wrapper">
-      <MainContainer>{children}</MainContainer>
+      <MainContainer
+        id="main-content"
+        tabIndex={-1}
+      >
+        {children}
+      </MainContainer>
 
       {!noFooter && <Footer />}
     </Container>

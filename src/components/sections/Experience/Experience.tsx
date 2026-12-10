@@ -1,59 +1,44 @@
-import SectionHeading from "@/components/ui/SectionHeading";
 
 import type { SectionProps } from "@/types";
+
+import SectionHeading from "@/components/ui/SectionHeading";
 import experiencesData from "@/config/experienceData";
+
+import ExperienceCard from "./ExperienceCard";
 
 import {
   ExperienceContainer,
-  ExperienceArticle,
-  ExperienceHighlight,
-  ExperienceHashtag,
+  ExperienceTimeline,
 } from "./Experience.styles";
+
+const sortedExperiences = [...experiencesData].sort(
+  (first, second) =>
+    second.startDate.localeCompare(first.startDate)
+);
 
 function Experience({ id, ref }: SectionProps) {
   return (
-    <ExperienceContainer id={id} ref={ref}>
-      <SectionHeading>Experiences</SectionHeading>
+    <ExperienceContainer
+      id={id}
+      ref={ref}
+      aria-labelledby="experience-heading"
+    >
+      <SectionHeading
+        id="experience-heading"
+        eyebrow="Professional experience"
+        description="A career built around technology, collaboration, and solving real-world business challenges."
+      >
+        Experience that drives impact.
+      </SectionHeading>
 
-      {experiencesData.map(
-        ({ company, url, title, jobs, startDate, endDate, id }) => (
-          <ExperienceArticle key={id}>
-            <div className="experience-summary">
-              <h4>{company}</h4>
-
-              <ExperienceHashtag
-                as="a"
-                href={`https://${url}`}
-                aria-label={`${company}-Home`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {url}
-              </ExperienceHashtag>
-
-              <p>{title}</p>
-
-              <span>Accomplishments </span>
-
-              <p>{jobs}</p>
-
-              {company === "Foxtrot" && (
-                <ExperienceHighlight
-                  href={`https://${url}/stores/chicago`}
-                  aria-label={`${company}-Store`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Store&apos;s Page
-                </ExperienceHighlight>
-              )}
-
-              <p>Start Date: {startDate}</p>
-              <p>End Date: {endDate}</p>
-            </div>
-          </ExperienceArticle>
-        )
-      )}
+      <ExperienceTimeline>
+        {sortedExperiences.map((experience) => (
+          <ExperienceCard
+            key={experience.id}
+            experience={experience}
+          />
+        ))}
+      </ExperienceTimeline>
     </ExperienceContainer>
   );
 }

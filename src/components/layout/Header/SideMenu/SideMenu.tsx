@@ -1,3 +1,4 @@
+
 import { memo } from "react";
 import type { SideMenuProps } from "@/types";
 
@@ -16,6 +17,7 @@ function SideMenu({
   sideMenuOpen,
   setShowSide,
   navLinksData,
+  activeLink,
 }: SideMenuProps) {
   return (
     <NavSideMenu
@@ -25,11 +27,12 @@ function SideMenu({
       inert={!sideMenuOpen}
     >
       <Aside>
-        <AsideNavContainer $sideMenuOpen={sideMenuOpen}>
+        <AsideNavContainer aria-label="Mobile navigation">
           <NavigationList
             links={navLinksData}
             List={AsideNavList}
             ListItem={AsideNavListItem}
+            activeLink={activeLink}
             onNavigate={() => setShowSide(false)}
           />
         </AsideNavContainer>

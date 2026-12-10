@@ -17,7 +17,7 @@ export interface BurgerProps {
   sideMenuOpen: boolean;
 }
 
-export interface SideMenuProps {
+export interface SideMenuProps extends HeaderProps {
   sideMenuOpen: boolean;
   setShowSide: Dispatch<SetStateAction<boolean>>;
   navLinksData: NavigationLink[];
