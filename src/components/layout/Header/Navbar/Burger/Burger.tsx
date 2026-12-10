@@ -1,16 +1,17 @@
 
 import { memo } from "react";
+import { FiMenu, FiX } from "react-icons/fi";
 import type { BurgerProps } from "@/types";
 
 import {
   NavBurgerContainer,
   NavBurgerInner,
-  NavBurgerLines,
 } from "./Burger.styles";
 
 function Burger({ toggle, sideMenuOpen }: BurgerProps) {
   return (
     <NavBurgerContainer
+      id="mobile-navigation-toggle"
       type="button"
       onClick={toggle}
       aria-label={
@@ -21,8 +22,11 @@ function Burger({ toggle, sideMenuOpen }: BurgerProps) {
       aria-expanded={sideMenuOpen}
       aria-controls="mobile-navigation"
     >
-      <NavBurgerInner $sideMenuOpen={sideMenuOpen}>
-        <NavBurgerLines $sideMenuOpen={sideMenuOpen} />
+      <NavBurgerInner
+        $sideMenuOpen={sideMenuOpen}
+        aria-hidden="true"
+      >
+        {sideMenuOpen ? <FiX /> : <FiMenu />}
       </NavBurgerInner>
     </NavBurgerContainer>
   );

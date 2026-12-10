@@ -1,22 +1,64 @@
-import SectionHeading from "@/components/ui/SectionHeading";
-
-import { useState } from "react";
-import type { SectionProps, TechCategory } from "@/types";
-import techStack from "@/config/techStack";
-import { FaChevronDown } from "react-icons/fa";
 
 import {
-  AboutArticle,
+  FiCode,
+  FiLayers,
+  FiBarChart2,
+  FiUsers,
+} from "react-icons/fi";
+
+import type { SectionProps, TechCategory } from "@/types";
+
+import SectionHeading from "@/components/ui/SectionHeading";
+import techStack from "@/config/techStack";
+
+import {
   AboutContainer,
-  AboutHighlight,
-  AboutHashtag,
+  AboutIntroduction,
+  CompetencyGrid,
+  CompetencyCard,
+  CompetencyIcon,
+  CompetencyTitle,
+  CompetencyDescription,
   AboutTechnologies,
-  AboutListItem,
-  AboutListContainer,
+  TechnologiesHeading,
+  TechnologiesDescription,
+  TechGroupGrid,
+  TechGroup,
   TechGroupTitle,
-  TechGroupWrapper,
-  AccordionContent,
+  AboutListContainer,
+  AboutListItem,
 } from "./About.styles";
+
+const competencies = [
+  {
+    id: "engineering",
+    title: "Software Engineering",
+    description:
+      "Building scalable, accessible, and maintainable web applications with modern technologies.",
+    icon: FiCode,
+  },
+  {
+    id: "solutions",
+    title: "Solutions Engineering",
+    description:
+      "Connecting technical capabilities with business requirements and practical solutions.",
+    icon: FiLayers,
+  },
+  {
+    id: "analytics",
+    title: "Data & Analytics",
+    description:
+      "Transforming complex data into meaningful insights through visualization and automation.",
+    icon: FiBarChart2,
+  },
+  {
+    id: "collaboration",
+    title: "Collaboration",
+    description:
+      "Working across engineering, design, and business teams to deliver meaningful outcomes.",
+    icon: FiUsers,
+  },
+];
 
 const techCategories: TechCategory[] = [
   "Frontend",
@@ -26,102 +68,101 @@ const techCategories: TechCategory[] = [
 ];
 
 function About({ id, ref }: SectionProps) {
-  const [expandedGroup, setExpandedGroup] =
-    useState<TechCategory | null>("Frontend");
-
-  // Open the selected group or collapse it if already open.
-  const toggleGroup = (group: TechCategory): void => {
-    setExpandedGroup((prev) => (prev === group ? null : group));
-  };
-
   return (
-    <AboutContainer id={id} ref={ref}>
-      <SectionHeading>About Me</SectionHeading>
+    <AboutContainer
+      id={id}
+      ref={ref}
+      aria-labelledby="about-heading"
+    >
+      <SectionHeading
+        id="about-heading"
+        eyebrow="About me"
+        description="A multidisciplinary approach to engineering, analytics, and business."
+      >
+        Engineering with purpose.
+      </SectionHeading>
 
-      <AboutArticle>
-        <div className="about-summary">
-          <p>
-            Hi there! My name is Jose Perez and I’m a Software Engineer
-            and Data Analyst based in{" "}
-            <AboutHighlight
-              aria-label="Chicago"
-              rel="noreferrer noopener"
-            >
-              Chicago
-            </AboutHighlight>
-            . I love building things that live on the web—from beautiful,
-            accessible user interfaces to data-driven dashboards.
-          </p>
+      <AboutIntroduction>
+        <p>
+          I&apos;m Jose Perez Guerrero, a Chicago-based
+          software engineer with experience building
+          digital products, e-commerce platforms, and
+          data-driven applications.
+        </p>
 
-          <p>
-            I’ve worked with e-commerce and marketing agencies to deliver
-            scalable, responsive, and performance-focused websites and
-            tools. My goal is always to merge functionality with design
-            while solving real-world problems through clean code.
-          </p>
+        <p>
+          My background combines modern web development,
+          analytical thinking, and cross-functional
+          collaboration. I enjoy solving complex problems
+          and creating solutions that deliver meaningful
+          value to both users and businesses.
+        </p>
 
-          <p>
-            I have a strong passion for{" "}
-            <AboutHashtag aria-label="Front-End">
-              #Front-End
-            </AboutHashtag>{" "}
-            development, with a particular love for{" "}
-            <AboutHashtag aria-label="React">#React</AboutHashtag>{" "}
-            and{" "}
-            <AboutHashtag aria-label="Next.js">#NextJS</AboutHashtag>.
-            I’m also growing my skills in analytics and automation with
-            tools like Python, SQL, and Tableau.
-          </p>
+        <p>
+          I&apos;m also expanding my expertise into finance,
+          with a particular interest in financial analysis,
+          business intelligence, and the intersection of
+          technology and financial decision-making.
+        </p>
+      </AboutIntroduction>
 
-          <AboutTechnologies>
-            <p>Here are some technologies I’ve worked with recently:</p>
+      <CompetencyGrid>
+        {competencies.map(
+          ({ id, title, description, icon: Icon }) => (
+            <CompetencyCard key={id}>
+              <CompetencyIcon>
+                <Icon aria-hidden="true" />
+              </CompetencyIcon>
 
-            {techCategories.map((group) => {
-              const groupItems = techStack.filter(
-                (tech) => tech.category === group
-              );
+              <CompetencyTitle>
+                {title}
+              </CompetencyTitle>
 
-              const isOpen = expandedGroup === group;
+              <CompetencyDescription>
+                {description}
+              </CompetencyDescription>
+            </CompetencyCard>
+          )
+        )}
+      </CompetencyGrid>
 
-              return (
-                <TechGroupWrapper key={group}>
-                  <TechGroupTitle
-                    type="button"
-                    onClick={() => toggleGroup(group)}
-                    $expanded={isOpen}
-                    aria-expanded={isOpen}
-                    aria-controls={`tech-group-${group}`}
-                  >
-                    {group}
-                    <FaChevronDown aria-hidden="true" />
-                  </TechGroupTitle>
+      <AboutTechnologies>
+        <TechnologiesHeading>
+          Technical expertise
+        </TechnologiesHeading>
 
-                  <AccordionContent
-                    id={`tech-group-${group}`}
-                    $expanded={isOpen}
-                    aria-hidden={!isOpen}
-                  >
-                    <AboutListContainer>
-                      {groupItems.map(({ id, name, icon: Icon }) => (
-                        <AboutListItem key={id}>
-                          <Icon
-                            size={18}
-                            style={{
-                              marginRight: "0.5rem",
-                              verticalAlign: "middle",
-                            }}
-                          />
-                          {name}
-                        </AboutListItem>
-                      ))}
-                    </AboutListContainer>
-                  </AccordionContent>
-                </TechGroupWrapper>
-              );
-            })}
-          </AboutTechnologies>
-        </div>
-      </AboutArticle>
+        <TechnologiesDescription>
+          Technologies and tools I use to build,
+          analyze, and deliver solutions.
+        </TechnologiesDescription>
+
+        <TechGroupGrid>
+          {techCategories.map((group) => {
+            const groupItems = techStack.filter(
+              (tech) => tech.category === group
+            );
+
+            return (
+              <TechGroup key={group}>
+                <TechGroupTitle>
+                  {group}
+                </TechGroupTitle>
+
+                <AboutListContainer>
+                  {groupItems.map(
+                    ({ id, name, icon: Icon }) => (
+                      <AboutListItem key={id}>
+                        <Icon aria-hidden="true" />
+                        <span>{name}</span>
+                      </AboutListItem>
+                    )
+                  )}
+                </AboutListContainer>
+              </TechGroup>
+            );
+          })}
+        </TechGroupGrid>
+      </AboutTechnologies>
     </AboutContainer>
   );
 }

@@ -1,79 +1,120 @@
+
 import styled from "styled-components";
+import Link from "next/link";
 import breakpoints from "@/styles/breakpoints";
-import { transitionAll } from "@/styles/transitions";
 
 export const NavContainer = styled.nav`
   position: relative;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
-  counter-reset: item 0;
+
   width: 100%;
+  max-width: ${({ theme }) => theme.layout.sectionMaxWidth};
+  height: 100%;
+  margin: 0 auto;
 `;
 
 export const NavLinks = styled.div`
   display: none;
   align-items: center;
-  font-size: 14px;
-  font-family: ${(props) => props.theme.fonts.mono};
+  gap: ${({ theme }) => theme.spacing.xl};
 
   @media ${breakpoints.media_screens.landscape_tablet} {
     display: flex;
   }
 `;
 
-export const NavList = styled.ol`
+export const NavList = styled.ul`
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: ${({ theme }) => theme.spacing.lg};
+
   padding: 0;
   margin: 0;
   list-style: none;
 `;
 
 export const NavListItem = styled.li`
-  margin: 0 5px;
   position: relative;
-  counter-increment: item 1;
 
   a {
-    padding: 10px;
-    color: ${(props) => props.theme.colors.text};
-    transition: ${transitionAll};
-    &.active {
-      /* color: ${(props) => props.theme.colors.hover_link}; */
-      font-style: italic;
-      &:after {
-        width: 100%;
-      }
-    }
-    &:hover {
-      font-style: italic;
-      &:after {
-        width: 100%;
-      }
-    }
-    &:after {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    padding: 8px 0;
+
+    font-size: ${({ theme }) => theme.typography.small};
+    font-weight: ${({ theme }) => theme.typography.weight.medium};
+
+    color: ${({ theme }) => theme.colors.textSecondary};
+
+    transition: color 180ms ease;
+
+    &::after {
       content: "";
-      display: block;
-      width: 0px;
-      height: 1px;
-      position: relative;
-      bottom: 0.15em;
-      background-color: ${(props) => props.theme.colors.text_secondary};
-      transition: ${transitionAll};
-      opacity: 0.5;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+
+      height: 2px;
+      border-radius: ${({ theme }) => theme.borderRadius.pill};
+      background-color: ${({ theme }) => theme.colors.accent};
+
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
     }
-    /* &:hover {
-      color: ${(props) => props.theme.colors.hover_link};
-    } */
-    &:before {
-      color: ${(props) => props.theme.colors.numbering};
-      font-family: ${(props) => props.theme.fonts.mono};
-      font-size: 0.9em;
-      content: "0" counter(item) ".";
-      margin-right: 5px;
-      text-align: right;
+
+    &:hover,
+    &.active {
+      color: ${({ theme }) => theme.colors.accent};
     }
+
+    &:hover::after,
+    &.active::after {
+      transform: scaleX(1);
+    }
+  }
+`;
+
+export const NavContactButton = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: ${({ theme }) => theme.spacing.sm};
+
+  min-height: 42px;
+  padding: 10px 18px;
+
+  background-color: ${({ theme }) => theme.colors.textPrimary};
+  color: ${({ theme }) => theme.colors.white};
+
+  border: 1px solid transparent;
+  border-radius: ${({ theme }) => theme.borderRadius.md};
+
+  font-size: ${({ theme }) => theme.typography.small};
+  font-weight: ${({ theme }) => theme.typography.weight.medium};
+  white-space: nowrap;
+
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+
+  &:hover {
+    background-color: ${({ theme }) => theme.colors.accent};
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  svg {
+    flex-shrink: 0;
+    font-size: 1rem;
   }
 `;

@@ -1,38 +1,41 @@
+
 import styled from "styled-components";
 import breakpoints from "@/styles/breakpoints";
-import { transitionAll } from "@/styles/transitions";
 
 export const HeaderContainer = styled.header<{ $isTop: boolean }>`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   position: fixed;
-  top: 0px;
+  inset: 0 0 auto;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+
   width: 100%;
-  height: 70px;
-  padding: 0 20px;
-  z-index: 11;
-  backdrop-filter: blur(10px);
-  filter: none !important;
-  pointer-events: auto !important;
-  user-select: auto !important;
+  height: ${({ theme }) => theme.layout.headerHeight};
+  padding: 0 ${({ theme }) => theme.layout.padding.mobile};
 
-  transition: ${transitionAll};
+  background-color: ${({ $isTop, theme }) =>
+    $isTop ? theme.colors.background : "rgba(255, 255, 255, 0.92)"};
 
-  background: ${(props) =>
-    props.$isTop ? `transparent` : props.theme.colors.navbar_inner_scrolled};
-  box-shadow: ${(props) =>
-    props.$isTop
-      ? `none`
-      : `0 1em 1em -1em ${props.theme.colors.navbar_box_shadow}`};
+  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 
-  opacity: ${(props) => (props.$isTop ? 1 : 0.9)};
+  box-shadow: ${({ $isTop, theme }) =>
+    $isTop ? theme.shadows.none : theme.shadows.sm};
+
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+
+  @media ${breakpoints.media_screens.portrait_tablet} {
+    padding-inline: ${({ theme }) => theme.layout.padding.tablet};
+  }
 
   @media ${breakpoints.media_screens.landscape_tablet} {
-    padding: 0 30px;
+    padding-inline: ${({ theme }) =>
+      theme.layout.padding.landscapeTablet};
   }
 
   @media ${breakpoints.media_screens.desktop} {
-    padding: 0 40px;
+    padding-inline: ${({ theme }) => theme.layout.padding.desktop};
   }
 `;
