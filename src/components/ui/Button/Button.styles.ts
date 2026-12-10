@@ -1,5 +1,6 @@
+
 import styled, { css } from "styled-components";
-import { transitionAll } from "@/styles/transitions";
+
 import type {
   ButtonSize,
   StyledButtonProps,
@@ -16,44 +17,65 @@ const buttonSizes = {
 >;
 
 const sharedStyles = css<StyledButtonProps>`
-  font-size: 0.8em;
-  line-height: 2em;
-  display: inline-block;
-  font-weight: 400;
-  user-select: none;
-  cursor: pointer;
-  transition: ${transitionAll};
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-  text-align: ${({ $align }) => $align};
+  width: ${({ $size }) =>
+    `${buttonSizes[$size].dimension}rem`};
+
+  height: ${({ $size }) =>
+    `${buttonSizes[$size].dimension}rem`};
+
+  flex-shrink: 0;
+
+  padding: ${({ $size }) =>
+    buttonSizes[$size].padding};
+
+  margin: 0;
+
+  border: none;
 
   border-radius: ${({ $shape, theme }) =>
     $shape === "square"
       ? theme.borderRadius.none
       : theme.borderRadius.circle};
 
-  padding: ${({ $size }) => buttonSizes[$size].padding};
-
   background-color: ${({ $backgroundColor }) =>
     $backgroundColor};
 
-  margin: 0.3em;
-  border: none;
+  font-size: ${({ theme }) =>
+    theme.typography.small};
+
+  font-weight: ${({ theme }) =>
+    theme.typography.weight.medium};
+
+  line-height: 1;
+
+  text-align: ${({ $align }) => $align};
+
+  text-decoration: none;
+
+  user-select: none;
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
 
   &:focus-visible {
     outline: 2px solid ${({ theme }) =>
-      theme.colors.hover_link};
+      theme.colors.accent};
+
     outline-offset: 4px;
   }
 `;
 
 export const StyledButton = styled.button<StyledButtonProps>`
   ${sharedStyles}
-
-  width: ${({ $size }) =>
-    `${buttonSizes[$size].dimension}em`};
-
-  height: ${({ $size }) =>
-    `${buttonSizes[$size].dimension}em`};
 
   &:disabled {
     opacity: 0.5;
@@ -63,10 +85,4 @@ export const StyledButton = styled.button<StyledButtonProps>`
 
 export const StyledAnchor = styled.a<StyledButtonProps>`
   ${sharedStyles}
-
-  width: ${({ $size }) =>
-    `${buttonSizes[$size].dimension}rem`};
-
-  height: ${({ $size }) =>
-    `${buttonSizes[$size].dimension}rem`};
 `;

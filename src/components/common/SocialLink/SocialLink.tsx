@@ -1,27 +1,41 @@
-import Button from "@/components/ui/Button";
-import { getSocialIcon } from "../SocialMedia/SocialMediaIcon";
+
+import { FiGithub, FiLinkedin } from "react-icons/fi";
+
 import type { SocialMediaLink } from "@/types";
+
+import { SocialAnchor } from "./SocialLink.styles";
 
 interface SocialLinkProps {
   link: SocialMediaLink;
 }
 
+const socialDetails = {
+  github: {
+    label: "GitHub",
+    icon: FiGithub,
+  },
+
+  linkedIn: {
+    label: "LinkedIn",
+    icon: FiLinkedin,
+  },
+};
+
 function SocialLink({ link }: SocialLinkProps) {
   const { name, url } = link;
 
+  const { label, icon: SocialIcon } =
+    socialDetails[name];
+
   return (
-    <Button
-      as="a"
+    <SocialAnchor
       href={url}
-      ariaLabel={name === "github" ? "GitHub" : "LinkedIn"}
-      className={`${name}Button`}
-      backgroundColor="#151b27"
-      size="xs"
-      shape="rounded"
-      style={{ transitionDelay: "100ms" }}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${label} (opens in a new tab)`}
     >
-      {getSocialIcon(name)}
-    </Button>
+      <SocialIcon aria-hidden="true" />
+    </SocialAnchor>
   );
 }
 

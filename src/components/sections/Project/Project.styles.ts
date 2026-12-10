@@ -1,51 +1,136 @@
-import Section from "@/components/ui/Section";
+
 import styled from "styled-components";
 
+import Section from "@/components/ui/Section";
+import breakpoints from "@/styles/breakpoints";
+
 export const ProjectSection = styled(Section)`
-  min-height: 40vh;
-  word-break: keep-all;
-  padding: 50px 0;
+  width: 100%;
+
+  padding-block: ${({ theme }) =>
+    theme.layout.sectionSpacing.mobile};
+
+  @media ${breakpoints.media_screens.landscape_tablet} {
+    padding-block: ${({ theme }) =>
+      theme.layout.sectionSpacing.desktop};
+  }
 `;
 
 export const ProjectContainer = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: ${({ theme }) => theme.spacing.lg};
+
+  @media ${breakpoints.media_screens.landscape_tablet} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 `;
 
 export const TabContainer = styled.div`
   display: flex;
-  gap: 1rem;
-  margin-bottom: 2rem;
   flex-wrap: wrap;
+
+  gap: ${({ theme }) => theme.spacing.sm};
+
+  margin-bottom: ${({ theme }) =>
+    theme.spacing.lg};
 `;
 
-export const TabButton = styled.button<{ $active: boolean }>`
-  padding: 0.5rem 1.25rem;
-  font-size: 1rem;
-  font-weight: 500;
-  border: 2px solid black;
-  background: ${({ $active }) => ($active ? "#111" : "#fff")};
-  color: ${({ $active }) => ($active ? "#fff" : "#111")};
-  border-radius: 9999px;
-  transition: all 0.2s ease-in-out;
+export const TabButton = styled.button<{
+  $active: boolean;
+}>`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+
+  padding: 10px 18px;
+
+  background-color: ${({ theme, $active }) =>
+    $active
+      ? theme.colors.textPrimary
+      : theme.colors.surface};
+
+  color: ${({ theme, $active }) =>
+    $active
+      ? theme.colors.white
+      : theme.colors.textSecondary};
+
+  border: 1px solid
+    ${({ theme, $active }) =>
+      $active
+        ? theme.colors.textPrimary
+        : theme.colors.border};
+
+  border-radius: ${({ theme }) =>
+    theme.borderRadius.md};
+
+  font-family: inherit;
+
+  font-size: ${({ theme }) =>
+    theme.typography.small};
+
+  font-weight: ${({ theme }) =>
+    theme.typography.weight.medium};
+
   cursor: pointer;
 
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+
   &:hover {
-    background: ${({ $active }) => ($active ? "#111" : "black")};
-    color: ${({ $active }) => ($active ? "#fff" : "#fff")};
-    transform: scale(1.03);
+    background-color: ${({ theme, $active }) =>
+      $active
+        ? theme.colors.textPrimary
+        : theme.colors.surfaceHover};
+
+    border-color: ${({ theme, $active }) =>
+      $active
+        ? theme.colors.textPrimary
+        : theme.colors.borderStrong};
   }
 
-  &:focus {
-    outline: none;
-    border-color: #111;
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) =>
+      theme.colors.accent};
+
+    outline-offset: 4px;
   }
+`;
+
+export const ProjectResults = styled.p`
+  margin: 0 0 ${({ theme }) => theme.spacing.lg};
+
+  color: ${({ theme }) =>
+    theme.colors.textMuted};
+
+  font-size: ${({ theme }) =>
+    theme.typography.small};
 `;
 
 export const ComingSoonMessage = styled.p`
-  font-size: 1.25rem;
-  margin-top: 1rem;
-  color: #777;
+  grid-column: 1 / -1;
+
+  padding: ${({ theme }) => theme.spacing["2xl"]};
+
+  margin: 0;
+
+  color: ${({ theme }) =>
+    theme.colors.textSecondary};
+
+  background-color: ${({ theme }) =>
+    theme.colors.surface};
+
+  border: 1px dashed ${({ theme }) =>
+    theme.colors.borderStrong};
+
+  border-radius: ${({ theme }) =>
+    theme.borderRadius.lg};
+
   text-align: center;
 `;

@@ -1,18 +1,36 @@
+
 import type { SiteMetadata } from "@/types";
+
+import contactData from "./contactData";
+import socialMediaLinksData from "./socialMediaLinksData";
 
 const metaTag: SiteMetadata = {
   language: "en_US",
+
   title:
-    "Jose Perez Guerrero | Software Engineer and Data Analyst ~ Software Engineer",
+    "Jose Perez Guerrero | Software Engineering, Analytics & Finance",
+
   description:
-    "Software Engineer and Data Analyst based in Chicago, specializing in Front-End/Software development.",
+    "Chicago-based software engineer with experience in frontend development, data analytics, and an expanding focus on financial analysis and business solutions.",
+
   keywords:
-    "Jose Perez Guerrero, Jose, Perez, Chicago, software engineer, front-end engineer, web developer, javascript",
-  url: process.env.NEXT_PUBLIC_SITE_URL,
-  name: "Jose Perez Guerrero",
-  location: "Chicago",
-  email: "pjose14.jp38@yahoo.com",
-  github_account: "https://github.com/pjose92",
+    "Jose Perez Guerrero, Chicago, Software Engineer, Solutions Engineer, Data Analytics, Financial Analysis, Financial Modeling, TypeScript, React, Next.js",
+
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://jperezguerrero.com",
+
+  name: contactData.name,
+
+  location: contactData.location.city,
+
+  email: contactData.email,
+
+  github_account:
+    socialMediaLinksData.find(
+      (link) => link.name === "github"
+    )?.url ?? "",
+
   type: "website",
 };
 

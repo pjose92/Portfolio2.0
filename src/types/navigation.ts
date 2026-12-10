@@ -1,8 +1,8 @@
-
 export type SectionId =
   | "home"
   | "about"
   | "experience"
+  | "finance"
   | "projects"
   | "contact";
 

@@ -1,98 +1,322 @@
+
 import styled from "styled-components";
-import Badge from "@/components/ui/Badge";
-import { transitionAll } from "@/styles/transitions";
 
 export const ProjectArticle = styled.article`
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   flex-direction: column;
-  padding: 1rem;
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-  }
-`;
+  min-width: 0;
+  height: 100%;
 
-export const ProjectTitle = styled.h3`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  color: black;
-  & > a {
-    color: ${(props) => props.theme.colors.text};
-  }
-  transition: ${transitionAll};
-  &:hover {
-    & > a {
-      color: ${(props) => props.theme.colors.hover_link};
-      outline: none;
+  overflow: hidden;
+
+  background-color: ${({ theme }) =>
+    theme.colors.background};
+
+  border: 1px solid ${({ theme }) =>
+    theme.colors.border};
+
+  border-radius: ${({ theme }) =>
+    theme.borderRadius.xl};
+
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-4px);
+
+      border-color: ${({ theme }) =>
+        theme.colors.borderStrong};
+
+      box-shadow: ${({ theme }) =>
+        theme.shadows.lg};
     }
   }
-`;
-
-
-
-export const ProjectType = styled.p`
-  color: ${(props) => props.theme.colors.text_secondary};
-  font-weight: 400;
-  font-size: 14px;
-  text-align: center;
-  font-family: ${(props) => props.theme.fonts.mono};
 `;
 
 export const ProjectPreview = styled.div`
   position: relative;
-`;
 
-export const ProjectDescriptionContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-`;
+  width: 100%;
+  aspect-ratio: 16 / 10;
 
-export const ProjectDescription = styled.div`
-  display: flex;
-  flex-direction: column;
-  margin-top: 0.5rem;
-  & > p {
-    font-weight: 400;
-    font-size: 14px;
+  overflow: hidden;
+
+  background-color: ${({ theme }) =>
+    theme.colors.surface};
+
+  border-bottom: 1px solid ${({ theme }) =>
+    theme.colors.border};
+
+  img {
+    transition: transform 300ms ease;
   }
-`;
 
-export const ProjectButtons = styled.div`
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  flex-wrap: wrap;
-
-  a {
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-    background-color: #f0f0f0;
-    color: #111;
-    font-weight: 500;
-    transition: background 0.3s ease;
-
-    &:hover {
-      background-color: #111;
-      color: #fff;
+  @media (hover: hover) {
+    ${ProjectArticle}:hover & img {
+      transform: scale(1.025);
     }
   }
 `;
 
-export const ProjectTags = styled.div`
+export const ProjectPlaceholder = styled.div`
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  gap: ${({ theme }) => theme.spacing.md};
+
+  background: linear-gradient(
+    135deg,
+    ${({ theme }) => theme.colors.surface},
+    ${({ theme }) => theme.colors.accentLight}
+  );
 `;
 
-export const ProjectTag = styled(Badge)`
-  margin: 1px 2px;
+export const PlaceholderIcon = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 72px;
+  height: 72px;
+
+  color: ${({ theme }) =>
+    theme.colors.accent};
+
+  background-color: ${({ theme }) =>
+    theme.colors.background};
+
+  border: 1px solid ${({ theme }) =>
+    theme.colors.border};
+
+  border-radius: ${({ theme }) =>
+    theme.borderRadius["2xl"]};
+
+  box-shadow: ${({ theme }) =>
+    theme.shadows.sm};
+
+  svg {
+    width: 36px;
+    height: 36px;
+  }
+`;
+
+export const PlaceholderLabel = styled.span`
+  color: ${({ theme }) =>
+    theme.colors.textMuted};
+
+  font-family: ${({ theme }) =>
+    theme.fonts.mono};
+
+  font-size: ${({ theme }) =>
+    theme.typography.caption};
+
+  letter-spacing: ${({ theme }) =>
+    theme.typography.letterSpacing.wide};
+
+  text-transform: uppercase;
+`;
+
+export const ProjectContent = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-width: 0;
+
+  padding: ${({ theme }) =>
+    theme.spacing.lg};
+`;
+
+export const ProjectMeta = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: ${({ theme }) => theme.spacing.sm};
+
+  margin-bottom: ${({ theme }) =>
+    theme.spacing.md};
+`;
+
+export const ProjectCategoryLabel = styled.span`
+  color: ${({ theme }) =>
+    theme.colors.accent};
+
+  font-family: ${({ theme }) =>
+    theme.fonts.mono};
+
+  font-size: ${({ theme }) =>
+    theme.typography.caption};
+
+  font-weight: ${({ theme }) =>
+    theme.typography.weight.medium};
+
+  letter-spacing: ${({ theme }) =>
+    theme.typography.letterSpacing.wide};
+
+  text-transform: uppercase;
+`;
+
+export const FeaturedLabel = styled.span`
+  padding: 4px 8px;
+
+  color: ${({ theme }) =>
+    theme.colors.textSecondary};
+
+  background-color: ${({ theme }) =>
+    theme.colors.surface};
+
+  border: 1px solid ${({ theme }) =>
+    theme.colors.border};
+
+  border-radius: ${({ theme }) =>
+    theme.borderRadius.sm};
+
+  font-size: ${({ theme }) =>
+    theme.typography.caption};
+`;
+
+export const ProjectTitle = styled.h3`
+  margin: 0 0 ${({ theme }) => theme.spacing.sm};
+
+  color: ${({ theme }) =>
+    theme.colors.textPrimary};
+
+  font-size: ${({ theme }) =>
+    theme.typography.h4};
+
+  font-weight: ${({ theme }) =>
+    theme.typography.weight.semibold};
+
+  line-height: ${({ theme }) =>
+    theme.typography.lineHeight.heading};
+
+  overflow-wrap: anywhere;
+`;
+
+export const ProjectDescription = styled.p`
+  margin: 0 0 ${({ theme }) => theme.spacing.lg};
+
+  color: ${({ theme }) =>
+    theme.colors.textSecondary};
+
+  font-size: ${({ theme }) =>
+    theme.typography.small};
+
+  line-height: ${({ theme }) =>
+    theme.typography.lineHeight.relaxed};
+`;
+
+export const ProjectTags = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: ${({ theme }) => theme.spacing.sm};
+
+  margin: 0 0 ${({ theme }) => theme.spacing.lg};
+
+  padding: 0;
+
+  list-style: none;
+`;
+
+export const ProjectTag = styled.li`
+  padding: 5px 10px;
+
+  color: ${({ theme }) =>
+    theme.colors.textSecondary};
+
+  background-color: ${({ theme }) =>
+    theme.colors.surface};
+
+  border: 1px solid ${({ theme }) =>
+    theme.colors.border};
+
+  border-radius: ${({ theme }) =>
+    theme.borderRadius.md};
+
+  font-size: ${({ theme }) =>
+    theme.typography.caption};
+`;
+
+export const ProjectFooter = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: ${({ theme }) => theme.spacing.lg};
+
+  margin-top: auto;
+
+  padding-top: ${({ theme }) =>
+    theme.spacing.md};
+
+  border-top: 1px solid ${({ theme }) =>
+    theme.colors.border};
+`;
+
+export const ProjectLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+
+  gap: ${({ theme }) => theme.spacing.sm};
+
+  min-height: 44px;
+
+  color: ${({ theme }) =>
+    theme.colors.textPrimary};
+
+  font-size: ${({ theme }) =>
+    theme.typography.small};
+
+  font-weight: ${({ theme }) =>
+    theme.typography.weight.medium};
+
+  text-decoration: none;
+
+  transition: color 180ms ease;
+
+  &:hover {
+    color: ${({ theme }) =>
+      theme.colors.accent};
+  }
+
+  svg {
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+  }
+`;
+
+export const ProjectPending = styled.span`
+  display: inline-flex;
+  align-items: center;
+
+  gap: ${({ theme }) => theme.spacing.sm};
+
+  min-height: 44px;
+
+  color: ${({ theme }) =>
+    theme.colors.textMuted};
+
+  font-size: ${({ theme }) =>
+    theme.typography.small};
+
+  svg {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+  }
 `;

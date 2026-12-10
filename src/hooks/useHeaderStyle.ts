@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { throttle } from "@/utils";
 
@@ -10,7 +11,7 @@ interface HeaderStyleOptions {
 const useHeaderStyle = ({
   sideMenu = false,
   top = true,
-  sizeThreshold = 768,
+  sizeThreshold = 801,
 }: HeaderStyleOptions = {}) => {
   const [isTop, setIsTop] = useState(top);
   const [showSide, setShowSide] = useState(sideMenu);
@@ -18,7 +19,7 @@ const useHeaderStyle = ({
   // Synchronize the header with the current scroll position.
   useEffect(() => {
     const handleWindowScroll = throttle(() => {
-      setIsTop(window.scrollY < 100);
+      setIsTop(window.scrollY < 16);
     });
 
     handleWindowScroll();
@@ -57,33 +58,59 @@ const useHeaderStyle = ({
     };
   }, [sizeThreshold]);
 
-  // Allow keyboard users to dismiss mobile navigation.
+  // Handle keyboard and outside-click dismissal.
   useEffect(() => {
     if (!showSide) return;
+
+    const menu = document.getElementById("mobile-navigation");
+    const toggle = document.getElementById(
+      "mobile-navigation-toggle"
+    );
 
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === "Escape") {
         setShowSide(false);
+        toggle?.focus();
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
+    const handlePointerDown = (event: PointerEvent): void => {
+      const target = event.target;
 
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
+      if (!(target instanceof Node)) return;
+
+      if (
+        !menu?.contains(target) &&
+        !toggle?.contains(target)
+      ) {
+        setShowSide(false);
+      }
     };
-  }, [showSide]);
 
-  // Apply the blur effect while mobile navigation is open.
-  useEffect(() => {
-    const root = document.querySelector("#__next");
+    const handleFocusIn = (event: FocusEvent): void => {
+      const target = event.target;
 
-    if (!root) return;
+      if (!(target instanceof Node)) return;
 
-    root.classList.toggle("blur", showSide);
+      if (
+        !menu?.contains(target) &&
+        !toggle?.contains(target)
+      ) {
+        setShowSide(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("focusin", handleFocusIn);
 
     return () => {
-      root.classList.remove("blur");
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener(
+        "pointerdown",
+        handlePointerDown
+      );
+      document.removeEventListener("focusin", handleFocusIn);
     };
   }, [showSide]);
 

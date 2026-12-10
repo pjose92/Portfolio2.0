@@ -1,156 +1,243 @@
-import Badge from "@/components/ui/Badge";
+
+import styled from "styled-components";
 import Section from "@/components/ui/Section";
 import breakpoints from "@/styles/breakpoints";
-import { transitionAll } from "@/styles/transitions";
-import styled from "styled-components";
-
-interface AccordionProps {
-  $expanded: boolean;
-}
 
 export const AboutContainer = styled(Section)`
-  min-height: 40vh;
-  word-break: keep-all;
-`;
-
-export const AboutArticle = styled.article`
-  display: block;
-  p {
-    margin-block-end: 15px;
-  }
-  @media ${breakpoints.media_screens.landscape_tablet} {
-    display: grid;
-    grid-template-columns: 3fr minmax(250px, 2fr);
-    gap: 50px;
-  }
-  .about-summary {
-    display: block;
-    & > p {
-      font-size: 0.9rem;
-    }
-  }
-  .about-hero {
-    display: block;
-    margin: 50px auto 0px;
-    width: 70%;
-    position: relative;
-    @media ${breakpoints.media_screens.landscape_tablet} {
-      width: 100%;
-      margin: 0;
-    }
-
-    & > span {
-      max-width: 350px;
-      max-height: 350px;
-      border-radius: 50%;
-      box-shadow: 0px 0px 16px 2px #00e0d8;
-      transition: ${transitionAll};
-      & > img {
-        opacity: 1;
-      }
-      &:hover {
-        cursor: pointer;
-        box-shadow: 0px 0px 23px 15px #00e0d8;
-        & > img {
-          opacity: 0.7;
-        }
-      }
-    }
-  }
-`;
-
-export const AboutHighlight = styled.a`
-  display: inline-block;
-  text-decoration: none;
-  text-decoration-skip-ink: auto;
-  position: relative;
-  font-weight: 500;
-  color: ${(props) => props.theme.colors.text_secondary};
-  transition: ${transitionAll};
-  &:hover {
-    font-style: italic;
-    &:after {
-      width: 100%;
-    }
-  }
-  &:after {
-    content: "";
-    display: block;
-    width: 0px;
-    height: 1px;
-    position: relative;
-    bottom: 0.15em;
-    background-color: ${(props) => props.theme.colors.text_secondary};
-    transition: ${transitionAll};
-    opacity: 0.5;
-  }
-`;
-
-export const AboutHashtag = styled(Badge)`
-  height: 100%;
   width: 100%;
+
+  padding-block: ${({ theme }) =>
+    theme.layout.sectionSpacing.mobile};
+
+  @media ${breakpoints.media_screens.landscape_tablet} {
+    padding-block: ${({ theme }) =>
+      theme.layout.sectionSpacing.desktop};
+  }
 `;
 
-export const AboutListContainer = styled.ul`
+export const AboutIntroduction = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.md};
+
+  max-width: ${({ theme }) =>
+    theme.layout.contentMaxWidth};
+
+  margin-bottom: ${({ theme }) =>
+    theme.spacing["2xl"]};
+
+  p {
+    margin: 0;
+
+    color: ${({ theme }) =>
+      theme.colors.textSecondary};
+
+    font-size: ${({ theme }) =>
+      theme.typography.body};
+
+    line-height: ${({ theme }) =>
+      theme.typography.lineHeight.relaxed};
+  }
+`;
+
+export const CompetencyGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, minmax(160px, 200px));
-  padding: 0px;
-  overflow: hidden;
-  list-style: none;
-`;
-export const AboutListItem = styled.li`
-  position: relative;
-  font-size: 0.9em;
-  margin-bottom: 0.3em;
-  padding-left: 1.2em;
+  grid-template-columns: minmax(0, 1fr);
 
-  font-size: 0.9rem;
-  /* &:before {
-    content: "◈";
-    font-size: 0.8em;
-    padding-right: 2px;
-    color: ${(props) => props.theme.colors.text_secondary};
-  } */
+  gap: ${({ theme }) => theme.spacing.md};
+
+  @media ${breakpoints.media_screens.portrait_tablet} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+`;
+
+export const CompetencyCard = styled.article`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: ${({ theme }) => theme.spacing.lg};
+
+  background-color: ${({ theme }) =>
+    theme.colors.surface};
+
+  border: 1px solid ${({ theme }) =>
+    theme.colors.border};
+
+  border-radius: ${({ theme }) =>
+    theme.borderRadius.xl};
+
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-3px);
+
+      border-color: ${({ theme }) =>
+        theme.colors.borderStrong};
+
+      box-shadow: ${({ theme }) =>
+        theme.shadows.md};
+    }
+  }
+`;
+
+export const CompetencyIcon = styled.div`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  margin-bottom: ${({ theme }) =>
+    theme.spacing.lg};
+
+  background-color: ${({ theme }) =>
+    theme.colors.accentLight};
+
+  color: ${({ theme }) =>
+    theme.colors.accent};
+
+  border-radius: ${({ theme }) =>
+    theme.borderRadius.lg};
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+`;
+
+export const CompetencyTitle = styled.h3`
+  margin: 0 0 ${({ theme }) => theme.spacing.sm};
+
+  font-size: ${({ theme }) =>
+    theme.typography.h4};
+
+  font-weight: ${({ theme }) =>
+    theme.typography.weight.semibold};
+`;
+
+export const CompetencyDescription = styled.p`
+  margin: 0;
+
+  color: ${({ theme }) =>
+    theme.colors.textSecondary};
+
+  font-size: ${({ theme }) =>
+    theme.typography.small};
+
+  line-height: ${({ theme }) =>
+    theme.typography.lineHeight.relaxed};
 `;
 
 export const AboutTechnologies = styled.div`
-  & > p {
-    font-size: 0.9rem;
+  margin-top: ${({ theme }) =>
+    theme.spacing["3xl"]};
+`;
+
+export const TechnologiesHeading = styled.h3`
+  margin: 0 0 ${({ theme }) => theme.spacing.sm};
+
+  font-size: ${({ theme }) =>
+    theme.typography.h2};
+`;
+
+export const TechnologiesDescription = styled.p`
+  margin: 0 0 ${({ theme }) => theme.spacing.xl};
+
+  color: ${({ theme }) =>
+    theme.colors.textSecondary};
+`;
+
+export const TechGroupGrid = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: ${({ theme }) => theme.spacing.lg};
+
+  @media ${breakpoints.media_screens.portrait_tablet} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 `;
 
-export const TechGroupWrapper = styled.div`
-  margin-top: 1.5rem;
+export const TechGroup = styled.div`
+  min-width: 0;
+
+  padding: ${({ theme }) => theme.spacing.lg};
+
+  border: 1px solid ${({ theme }) =>
+    theme.colors.border};
+
+  border-radius: ${({ theme }) =>
+    theme.borderRadius.lg};
+
+  background-color: ${({ theme }) =>
+    theme.colors.background};
 `;
 
-export const TechGroupTitle = styled.button<AccordionProps>`
-  font-size: 1rem;
-  font-weight: 600;
-  width: 100%;
-  text-align: left;
-  background: transparent;
-  border: none;
-  padding: 0.5rem 0;
-  color: #333;
-  cursor: pointer;
+export const TechGroupTitle = styled.h4`
+  margin: 0 0 ${({ theme }) => theme.spacing.md};
+
+  font-size: ${({ theme }) =>
+    theme.typography.h5};
+
+  font-weight: ${({ theme }) =>
+    theme.typography.weight.semibold};
+
+  color: ${({ theme }) =>
+    theme.colors.textPrimary};
+`;
+
+export const AboutListContainer = styled.ul`
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: ${({ theme }) => theme.spacing.sm};
+
+  padding: 0;
+  margin: 0;
+
+  list-style: none;
+`;
+
+export const AboutListItem = styled.li`
+  display: inline-flex;
   align-items: center;
 
-  &:hover {
-    color: #0070f3;
+  gap: ${({ theme }) => theme.spacing.sm};
+
+  max-width: 100%;
+  padding: 8px 12px;
+
+  background-color: ${({ theme }) =>
+    theme.colors.surface};
+
+  color: ${({ theme }) =>
+    theme.colors.textSecondary};
+
+  border: 1px solid ${({ theme }) =>
+    theme.colors.border};
+
+  border-radius: ${({ theme }) =>
+    theme.borderRadius.md};
+
+  font-size: ${({ theme }) =>
+    theme.typography.small};
+
+  span {
+    overflow-wrap: anywhere;
   }
 
   svg {
-    transition: transform 0.3s ease;
-    transform: ${({ $expanded }) => ($expanded ? "rotate(180deg)" : "rotate(0)")};
-  }
-`;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
 
-export const AccordionContent = styled.div<AccordionProps>`
-  overflow: hidden;
-  max-height: ${({ $expanded }) => ($expanded ? "500px" : "0")};
-  opacity: ${({ $expanded }) => ($expanded ? 1 : 0)};
-  transition: all 0.3s ease;
-  margin-top: ${({ $expanded }) => ($expanded ? "0.5rem" : "0")};
+    color: ${({ theme }) =>
+      theme.colors.textPrimary};
+  }
 `;
