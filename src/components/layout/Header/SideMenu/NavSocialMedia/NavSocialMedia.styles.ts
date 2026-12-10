@@ -1,13 +1,19 @@
+
 import styled from "styled-components";
-import { socialLinkStyles } from "@/components/common/SocialLink/SocialLink.styles";
 
 export const AsideSocialContainer = styled.div`
-  grid-area: social;
   display: flex;
-  justify-content: center;
+  align-items: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  width: 75%;
-  margin: auto;
 
-  ${socialLinkStyles}
+  gap: ${({ theme }) => theme.spacing.md};
+
+  width: 100%;
+
+  padding-top: ${({ theme }) =>
+    theme.spacing.lg};
+
+  border-top: 1px solid ${({ theme }) =>
+    theme.colors.border};
 `;

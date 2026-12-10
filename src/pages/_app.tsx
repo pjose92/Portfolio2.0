@@ -1,13 +1,18 @@
+
 import type { AppProps } from "next/app";
-import GlobalTheme from "@/styles/GlobalTheme";
 import { Analytics } from "@vercel/analytics/react";
+
+import GlobalTheme from "@/styles/GlobalTheme";
+import { geist, geistMono } from "@/styles/fonts";
 
 function App({ Component, pageProps }: AppProps) {
   return (
-    <GlobalTheme>
-      <Component {...pageProps} />
-      <Analytics />
-    </GlobalTheme>
+    <div className={`${geist.variable} ${geistMono.variable}`}>
+      <GlobalTheme>
+        <Component {...pageProps} />
+        <Analytics />
+      </GlobalTheme>
+    </div>
   );
 }
 

@@ -1,4 +1,6 @@
+
 import { useEffect } from "react";
+
 import type { RefObject } from "react";
 import type ScrollReveal from "scrollreveal";
 
@@ -7,67 +9,102 @@ import scrollConfig from "@/config/scrollConfig";
 type SectionRef = RefObject<HTMLElement | null>;
 
 export default function useScrollReveal(
-  sections: readonly SectionRef[]
+  sections: readonly SectionRef[],
 ): void {
   useEffect(() => {
-    let cancelled = false;
-    let instance: ReturnType<typeof ScrollReveal> | null = null;
+    let disposed = false;
+    let requestId = 0;
+
+    let instance:
+      | ReturnType<typeof ScrollReveal>
+      | null = null;
+
+    // Capture the actual DOM nodes so cleanup does
+    // not depend on refs remaining populated.
+    const elements = sections
+      .map((ref) => ref.current)
+      .filter(
+        (element): element is HTMLElement =>
+          element !== null,
+      );
 
     const mediaQuery = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     );
 
-    const cleanUp = (): void => {
+    function cleanUp(): void {
       if (!instance) return;
 
-      for (const ref of sections) {
-        if (ref.current) {
-          instance.clean(ref.current);
-        }
+      for (const element of elements) {
+        instance.clean(element);
       }
 
       instance = null;
-    };
+    }
 
     async function animate(): Promise<void> {
-      if (mediaQuery.matches) return;
+      if (disposed || mediaQuery.matches) return;
+
+      const currentRequest = ++requestId;
 
       try {
         const { default: createScrollReveal } =
           await import("scrollreveal");
 
-        if (cancelled || mediaQuery.matches) return;
+        // Ignore outdated initialization requests.
+        if (
+          disposed ||
+          mediaQuery.matches ||
+          currentRequest !== requestId
+        ) {
+          return;
+        }
+
+        cleanUp();
 
         instance = createScrollReveal();
 
-        for (const ref of sections) {
-          if (ref.current) {
-            instance.reveal(ref.current, scrollConfig());
-          }
+        for (const element of elements) {
+          instance.reveal(
+            element,
+            scrollConfig(),
+          );
         }
       } catch (error) {
-        console.error("Unable to initialize ScrollReveal:", error);
+        cleanUp();
+
+        console.error(
+          "Unable to initialize ScrollReveal:",
+          error,
+        );
       }
     }
 
-    const handleMotionChange = (): void => {
+    function handleMotionChange(): void {
+      // Invalidate any pending initialization.
+      requestId++;
+
       if (mediaQuery.matches) {
         cleanUp();
       } else {
         void animate();
       }
-    };
+    }
 
     void animate();
 
-    mediaQuery.addEventListener("change", handleMotionChange);
+    mediaQuery.addEventListener(
+      "change",
+      handleMotionChange,
+    );
 
     return () => {
-      cancelled = true;
+      disposed = true;
+      requestId++;
 
       mediaQuery.removeEventListener(
         "change",
-        handleMotionChange
+        handleMotionChange,
       );
 
       cleanUp();

@@ -1,17 +1,41 @@
+
 import type { ComponentPropsWithRef } from "react";
-import { StyledSectionHeading } from "./SectionHeading.styles";
+
+import {
+  SectionHeadingContainer,
+  SectionEyebrow,
+  StyledSectionHeading,
+  SectionDescription,
+} from "./SectionHeading.styles";
 
 export type SectionHeadingProps =
-  ComponentPropsWithRef<"h2">;
+  ComponentPropsWithRef<"h2"> & {
+    eyebrow?: string;
+    description?: string;
+  };
 
 function SectionHeading({
   children,
+  eyebrow,
+  description,
   ...props
 }: SectionHeadingProps) {
   return (
-    <StyledSectionHeading {...props}>
-      {children}
-    </StyledSectionHeading>
+    <SectionHeadingContainer>
+      {eyebrow && (
+        <SectionEyebrow>{eyebrow}</SectionEyebrow>
+      )}
+
+      <StyledSectionHeading {...props}>
+        {children}
+      </StyledSectionHeading>
+
+      {description && (
+        <SectionDescription>
+          {description}
+        </SectionDescription>
+      )}
+    </SectionHeadingContainer>
   );
 }
 

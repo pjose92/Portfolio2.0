@@ -1,7 +1,7 @@
-
 export type ProjectType =
-  | "Front-End Project"
-  | "Data Analyst Project";
+  | "Software Engineering"
+  | "Data Analytics"
+  | "Finance";
 
 export interface ProjectTag {
   id: string;
@@ -9,12 +9,14 @@ export interface ProjectTag {
 }
 
 export interface Project {
-  id: number;
+  id: number | string;
   title: string;
   type: ProjectType;
   description: string;
-  image: string;
+  image?: string;
   tags: ProjectTag[];
-  source: string;
-  visit: string;
+  source?: string;
+  visit?: string;
+  featured?: boolean;
+  status?: "published" | "pending";
 }

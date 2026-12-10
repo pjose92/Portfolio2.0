@@ -1,12 +1,12 @@
+
 import {
   Layout,
   Header,
-  CustomRight,
-  SocialMedia,
   Landing,
   About,
   Contact,
   Experience,
+  Finance,
   Project,
   SEO,
 } from "@/components";
@@ -30,6 +30,7 @@ export default function Home() {
   const refLandingContainer = useRef<HTMLElement>(null);
   const revealAboutContainer = useRef<HTMLElement>(null);
   const revealExperienceContainer = useRef<HTMLElement>(null);
+  const revealFinanceContainer = useRef<HTMLElement>(null);
   const revealProjectContainer = useRef<HTMLElement>(null);
   const revealContactContainer = useRef<HTMLElement>(null);
 
@@ -38,10 +39,11 @@ export default function Home() {
     () => [
       revealAboutContainer,
       revealExperienceContainer,
+      revealFinanceContainer,
       revealProjectContainer,
       revealContactContainer,
     ],
-    []
+    [],
   );
 
   useScrollReveal(revealSections);
@@ -50,15 +52,42 @@ export default function Home() {
   const handleActiveLink = useCallback(() => {
     const scrollY = window.scrollY;
 
+    const headerHeight =
+      document
+        .querySelector("header")
+        ?.getBoundingClientRect().height ?? 0;
+
+    const activationPoint = scrollY + headerHeight + 24;
+
     const sections = [
-      { id: "home", element: refLandingContainer.current },
-      { id: "about", element: revealAboutContainer.current },
-      { id: "experience", element: revealExperienceContainer.current },
-      { id: "projects", element: revealProjectContainer.current },
-      { id: "contact", element: revealContactContainer.current },
+      {
+        id: "home",
+        element: refLandingContainer.current,
+      },
+      {
+        id: "about",
+        element: revealAboutContainer.current,
+      },
+      {
+        id: "experience",
+        element: revealExperienceContainer.current,
+      },
+      {
+        id: "finance",
+        element: revealFinanceContainer.current,
+      },
+      {
+        id: "projects",
+        element: revealProjectContainer.current,
+      },
+      {
+        id: "contact",
+        element: revealContactContainer.current,
+      },
     ] as const;
 
-    const documentHeight = document.documentElement.scrollHeight;
+    const documentHeight =
+      document.documentElement.scrollHeight;
 
     // Ensure Contact becomes active at the bottom of the page.
     if (
@@ -77,7 +106,7 @@ export default function Home() {
       const sectionTop =
         element.getBoundingClientRect().top + scrollY;
 
-      if (scrollY >= sectionTop) {
+      if (activationPoint >= sectionTop) {
         currentSection = id;
       }
     }
@@ -111,22 +140,36 @@ export default function Home() {
       <Layout>
         <SEO />
 
-        <Landing id="home" ref={refLandingContainer} />
+        <Landing
+          id="home"
+          ref={refLandingContainer}
+        />
 
-        <About id="about" ref={revealAboutContainer} />
+        <About
+          id="about"
+          ref={revealAboutContainer}
+        />
 
         <Experience
           id="experience"
           ref={revealExperienceContainer}
         />
 
-        <Project id="projects" ref={revealProjectContainer} />
+        <Finance
+          id="finance"
+          ref={revealFinanceContainer}
+        />
 
-        <Contact id="contact" ref={revealContactContainer} />
+        <Project
+          id="projects"
+          ref={revealProjectContainer}
+        />
+
+        <Contact
+          id="contact"
+          ref={revealContactContainer}
+        />
       </Layout>
-
-      <SocialMedia />
-      <CustomRight />
     </>
   );
 }

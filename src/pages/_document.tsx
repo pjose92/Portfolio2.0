@@ -1,3 +1,4 @@
+
 import Document, {
   Head,
   Html,
@@ -20,7 +21,7 @@ class MyDocument extends Document {
     const originalRenderPage = ctx.renderPage;
 
     try {
-      // Collect styled-components styles during server rendering.
+      // Collect styled-components styles during SSR.
       ctx.renderPage = () =>
         originalRenderPage({
           enhanceApp: (App) => (props) =>
@@ -39,7 +40,6 @@ class MyDocument extends Document {
         ),
       };
     } finally {
-      // Release stylesheet resources after rendering.
       sheet.seal();
     }
   }
@@ -47,17 +47,7 @@ class MyDocument extends Document {
   render() {
     return (
       <Html lang="en">
-        <Head>
-          <link
-            rel="preconnect"
-            href="https://fonts.googleapis.com"
-          />
-
-          <link
-            href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Space+Mono:wght@400;700&display=swap"
-            rel="stylesheet"
-          />
-        </Head>
+        <Head />
 
         <body>
           <Main />
