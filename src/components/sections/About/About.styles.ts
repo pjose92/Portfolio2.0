@@ -1,4 +1,3 @@
-
 import styled from "styled-components";
 import Section from "@/components/ui/Section";
 import breakpoints from "@/styles/breakpoints";
@@ -6,12 +5,10 @@ import breakpoints from "@/styles/breakpoints";
 export const AboutContainer = styled(Section)`
   width: 100%;
 
-  padding-block: ${({ theme }) =>
-    theme.layout.sectionSpacing.mobile};
+  padding-block: ${({ theme }) => theme.layout.sectionSpacing.mobile};
 
   @media ${breakpoints.media_screens.landscape_tablet} {
-    padding-block: ${({ theme }) =>
-      theme.layout.sectionSpacing.desktop};
+    padding-block: ${({ theme }) => theme.layout.sectionSpacing.desktop};
   }
 `;
 
@@ -20,23 +17,18 @@ export const AboutIntroduction = styled.div`
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.md};
 
-  max-width: ${({ theme }) =>
-    theme.layout.contentMaxWidth};
+  max-width: ${({ theme }) => theme.layout.contentMaxWidth};
 
-  margin-bottom: ${({ theme }) =>
-    theme.spacing["2xl"]};
+  margin-bottom: ${({ theme }) => theme.spacing["2xl"]};
 
   p {
     margin: 0;
 
-    color: ${({ theme }) =>
-      theme.colors.textSecondary};
+    color: ${({ theme }) => theme.colors.textSecondary};
 
-    font-size: ${({ theme }) =>
-      theme.typography.body};
+    font-size: ${({ theme }) => theme.typography.body};
 
-    line-height: ${({ theme }) =>
-      theme.typography.lineHeight.relaxed};
+    line-height: ${({ theme }) => theme.typography.lineHeight.relaxed};
   }
 `;
 
@@ -58,29 +50,22 @@ export const CompetencyCard = styled.article`
 
   padding: ${({ theme }) => theme.spacing.lg};
 
-  background-color: ${({ theme }) =>
-    theme.colors.surface};
+  background-color: ${({ theme }) => theme.colors.surface};
 
-  border: 1px solid ${({ theme }) =>
-    theme.colors.border};
+  border: 1px solid ${({ theme }) => theme.colors.border};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius.xl};
+  border-radius: ${({ theme }) => theme.borderRadius.xl};
 
-  transition:
-    border-color 180ms ease,
-    box-shadow 180ms ease,
+  transition: border-color 180ms ease, box-shadow 180ms ease,
     transform 180ms ease;
 
   @media (hover: hover) {
     &:hover {
       transform: translateY(-3px);
 
-      border-color: ${({ theme }) =>
-        theme.colors.borderStrong};
+      border-color: ${({ theme }) => theme.colors.borderStrong};
 
-      box-shadow: ${({ theme }) =>
-        theme.shadows.md};
+      box-shadow: ${({ theme }) => theme.shadows.md};
     }
   }
 `;
@@ -93,17 +78,13 @@ export const CompetencyIcon = styled.div`
   width: 48px;
   height: 48px;
 
-  margin-bottom: ${({ theme }) =>
-    theme.spacing.lg};
+  margin-bottom: ${({ theme }) => theme.spacing.lg};
 
-  background-color: ${({ theme }) =>
-    theme.colors.accentLight};
+  background-color: ${({ theme }) => theme.colors.accentLight};
 
-  color: ${({ theme }) =>
-    theme.colors.accent};
+  color: ${({ theme }) => theme.colors.accent};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius.lg};
+  border-radius: ${({ theme }) => theme.borderRadius.lg};
 
   svg {
     width: 24px;
@@ -114,43 +95,35 @@ export const CompetencyIcon = styled.div`
 export const CompetencyTitle = styled.h3`
   margin: 0 0 ${({ theme }) => theme.spacing.sm};
 
-  font-size: ${({ theme }) =>
-    theme.typography.h4};
+  font-size: ${({ theme }) => theme.typography.h4};
 
-  font-weight: ${({ theme }) =>
-    theme.typography.weight.semibold};
+  font-weight: ${({ theme }) => theme.typography.weight.semibold};
 `;
 
 export const CompetencyDescription = styled.p`
   margin: 0;
 
-  color: ${({ theme }) =>
-    theme.colors.textSecondary};
+  color: ${({ theme }) => theme.colors.textSecondary};
 
-  font-size: ${({ theme }) =>
-    theme.typography.small};
+  font-size: ${({ theme }) => theme.typography.small};
 
-  line-height: ${({ theme }) =>
-    theme.typography.lineHeight.relaxed};
+  line-height: ${({ theme }) => theme.typography.lineHeight.relaxed};
 `;
 
 export const AboutTechnologies = styled.div`
-  margin-top: ${({ theme }) =>
-    theme.spacing["3xl"]};
+  margin-top: ${({ theme }) => theme.spacing["3xl"]};
 `;
 
 export const TechnologiesHeading = styled.h3`
   margin: 0 0 ${({ theme }) => theme.spacing.sm};
 
-  font-size: ${({ theme }) =>
-    theme.typography.h2};
+  font-size: ${({ theme }) => theme.typography.h2};
 `;
 
 export const TechnologiesDescription = styled.p`
   margin: 0 0 ${({ theme }) => theme.spacing.xl};
 
-  color: ${({ theme }) =>
-    theme.colors.textSecondary};
+  color: ${({ theme }) => theme.colors.textSecondary};
 `;
 
 export const TechGroupGrid = styled.div`
@@ -162,6 +135,10 @@ export const TechGroupGrid = styled.div`
   @media ${breakpoints.media_screens.portrait_tablet} {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  @media ${breakpoints.media_screens.small_desktop} {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 `;
 
 export const TechGroup = styled.div`
@@ -169,27 +146,21 @@ export const TechGroup = styled.div`
 
   padding: ${({ theme }) => theme.spacing.lg};
 
-  border: 1px solid ${({ theme }) =>
-    theme.colors.border};
+  border: 1px solid ${({ theme }) => theme.colors.border};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius.lg};
+  border-radius: ${({ theme }) => theme.borderRadius.lg};
 
-  background-color: ${({ theme }) =>
-    theme.colors.background};
+  background-color: ${({ theme }) => theme.colors.background};
 `;
 
 export const TechGroupTitle = styled.h4`
   margin: 0 0 ${({ theme }) => theme.spacing.md};
 
-  font-size: ${({ theme }) =>
-    theme.typography.h5};
+  font-size: ${({ theme }) => theme.typography.h5};
 
-  font-weight: ${({ theme }) =>
-    theme.typography.weight.semibold};
+  font-weight: ${({ theme }) => theme.typography.weight.semibold};
 
-  color: ${({ theme }) =>
-    theme.colors.textPrimary};
+  color: ${({ theme }) => theme.colors.textPrimary};
 `;
 
 export const AboutListContainer = styled.ul`
@@ -213,20 +184,15 @@ export const AboutListItem = styled.li`
   max-width: 100%;
   padding: 8px 12px;
 
-  background-color: ${({ theme }) =>
-    theme.colors.surface};
+  background-color: ${({ theme }) => theme.colors.surface};
 
-  color: ${({ theme }) =>
-    theme.colors.textSecondary};
+  color: ${({ theme }) => theme.colors.textSecondary};
 
-  border: 1px solid ${({ theme }) =>
-    theme.colors.border};
+  border: 1px solid ${({ theme }) => theme.colors.border};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius.md};
+  border-radius: ${({ theme }) => theme.borderRadius.md};
 
-  font-size: ${({ theme }) =>
-    theme.typography.small};
+  font-size: ${({ theme }) => theme.typography.small};
 
   span {
     overflow-wrap: anywhere;
@@ -237,7 +203,6 @@ export const AboutListItem = styled.li`
     height: 18px;
     flex-shrink: 0;
 
-    color: ${({ theme }) =>
-      theme.colors.textPrimary};
+    color: ${({ theme }) => theme.colors.textPrimary};
   }
 `;

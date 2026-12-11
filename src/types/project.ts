@@ -8,6 +8,13 @@ export interface ProjectTag {
   name: string;
 }
 
+export interface ProjectCaseStudy {
+  objective: string;
+  approach: string;
+  implementation: string;
+  outcome: string;
+}
+
 export interface Project {
   id: number | string;
   title: string;
@@ -19,4 +26,5 @@ export interface Project {
   visit?: string;
   featured?: boolean;
   status?: "published" | "pending";
+  caseStudy?: ProjectCaseStudy;
 }

@@ -1,17 +1,13 @@
-
 import Link from "next/link";
 
-import {
-  FiArrowUpRight,
-  FiGithub,
-  FiLinkedin,
-  FiMapPin,
-} from "react-icons/fi";
+import { FiArrowUpRight, FiGithub, FiLinkedin, FiMapPin } from "react-icons/fi";
 
 import type { SectionProps } from "@/types";
 
+import brandingData from "@/config/brandingData";
 import contactData from "@/config/contactData";
 import socialLinksData from "@/config/socialMediaLinksData";
+import ResumeSelector from "@/components/common/ResumeSelector";
 
 import {
   LandingSection,
@@ -26,7 +22,6 @@ import {
   HeroActions,
   HeroPrimaryAction,
   HeroSecondaryAction,
-  HeroResumeAction,
   HeroMeta,
   HeroSocialLinks,
   HeroLocation,
@@ -45,29 +40,23 @@ function Landing({ id, ref }: SectionProps) {
           </HeroAvailability>
         )}
 
-        <HeroGreet>
-          Hi, I&apos;m {contactData.name}.
-        </HeroGreet>
+        <HeroGreet>Hi, I&apos;m {contactData.name}.</HeroGreet>
 
+        {/* Professional brand headline */}
         <HeroHeading>
-          Building digital{" "}
-          <br />
-          experiences that{" "}
-          <br />
-          <HeroAccent>make an impact.</HeroAccent>
+          {brandingData.headline.primary} <br />
+          {brandingData.headline.secondary} <br />
+          <HeroAccent>{brandingData.headline.accent}</HeroAccent>
         </HeroHeading>
 
+        {/* Professional role labels */}
         <HeroRole>
-          Software Engineer
+          {brandingData.roles[0]}
           <span aria-hidden="true"> · </span>
-          Solutions Engineer
+          {brandingData.roles[1]}
         </HeroRole>
 
-        <HeroSummary>
-          I build scalable, accessible, and user-focused
-          applications that bridge technology and business
-          needs.
-        </HeroSummary>
+        <HeroSummary>{brandingData.summary}</HeroSummary>
 
         <HeroActions>
           <HeroPrimaryAction as={Link} href="/#projects">
@@ -79,15 +68,7 @@ function Landing({ id, ref }: SectionProps) {
             Get in touch
           </HeroSecondaryAction>
 
-          <HeroResumeAction
-            href={contactData.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View my résumé (opens in a new tab)"
-          >
-            Résumé
-            <FiArrowUpRight aria-hidden="true" />
-          </HeroResumeAction>
+          <ResumeSelector label="Résumés" />
         </HeroActions>
 
         <HeroMeta>
@@ -102,8 +83,7 @@ function Landing({ id, ref }: SectionProps) {
                   name === "github"
                     ? "GitHub (opens in a new tab)"
                     : "LinkedIn (opens in a new tab)"
-                }
-              >
+                }>
                 {name === "github" ? (
                   <FiGithub aria-hidden="true" />
                 ) : (
