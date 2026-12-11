@@ -1,4 +1,15 @@
 import type { IconType } from "react-icons";
+import type { ProjectCaseStudy } from "./project";
+
+export interface FinanceProfile {
+  heading: {
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
+  introduction: string;
+  careerInterests: string[];
+}
 
 export interface FinanceEducation {
   degree: string;
@@ -22,4 +33,5 @@ export interface FinanceProject {
   description: string;
   tags: string[];
   repositoryUrl?: string;
+  caseStudy?: ProjectCaseStudy;
 }

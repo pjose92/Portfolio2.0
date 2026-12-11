@@ -1,12 +1,8 @@
-
 import { useState } from "react";
 
 import SectionHeading from "@/components/ui/SectionHeading";
 
-import type {
-  SectionProps,
-  ProjectType as ProjectCategory,
-} from "@/types";
+import type { SectionProps, ProjectType as ProjectCategory } from "@/types";
 
 import projects from "@/config/projectData";
 import ProjectCard from "./ProjectCard";
@@ -33,39 +29,27 @@ const tabs: ProjectFilter[] = [
 // the configuration order within each group.
 const sortedProjects = [...projects].sort(
   (first, second) =>
-    Number(Boolean(second.featured)) -
-    Number(Boolean(first.featured))
+    Number(Boolean(second.featured)) - Number(Boolean(first.featured)),
 );
 
 function Project({ id, ref }: SectionProps) {
-  const [selectedTab, setSelectedTab] =
-    useState<ProjectFilter>("All Projects");
+  const [selectedTab, setSelectedTab] = useState<ProjectFilter>("All Projects");
 
   const filteredProjects =
     selectedTab === "All Projects"
       ? sortedProjects
-      : sortedProjects.filter(
-          (project) => project.type === selectedTab
-        );
+      : sortedProjects.filter((project) => project.type === selectedTab);
 
   return (
-    <ProjectSection
-      id={id}
-      ref={ref}
-      aria-labelledby="projects-heading"
-    >
+    <ProjectSection id={id} ref={ref} aria-labelledby="projects-heading">
       <SectionHeading
         id="projects-heading"
         eyebrow="Selected work"
-        description="A collection of projects across software engineering, data analytics, and financial analysis."
-      >
-        Turning ideas into solutions.
+        description="Applied projects demonstrating technical execution, analytical problem-solving, and financial research across software engineering, data analytics, and finance.">
+        From analysis to practical solutions.
       </SectionHeading>
 
-      <TabContainer
-        role="group"
-        aria-label="Filter projects by category"
-      >
+      <TabContainer role="group" aria-label="Filter projects by category">
         {tabs.map((tab) => (
           <TabButton
             key={tab}
@@ -73,21 +57,15 @@ function Project({ id, ref }: SectionProps) {
             onClick={() => setSelectedTab(tab)}
             $active={selectedTab === tab}
             aria-pressed={selectedTab === tab}
-            aria-controls="project-results"
-          >
+            aria-controls="project-results">
             {tab}
           </TabButton>
         ))}
       </TabContainer>
 
-      <ProjectResults
-        role="status"
-        aria-live="polite"
-      >
+      <ProjectResults role="status" aria-live="polite">
         Showing {filteredProjects.length}{" "}
-        {filteredProjects.length === 1
-          ? "project"
-          : "projects"}
+        {filteredProjects.length === 1 ? "project" : "projects"}
       </ProjectResults>
 
       <ProjectContainer id="project-results">
@@ -97,10 +75,7 @@ function Project({ id, ref }: SectionProps) {
           </ComingSoonMessage>
         ) : (
           filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-            />
+            <ProjectCard key={project.id} project={project} />
           ))
         )}
       </ProjectContainer>

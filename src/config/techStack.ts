@@ -1,55 +1,291 @@
 import {
   SiReact,
   SiNextdotjs,
-  SiStyledcomponents,
+  SiTypescript,
+  SiJavascript,
   SiHtml5,
   SiCss3,
-  SiJavascript,
-  SiJest,
-  SiStorybook,
-  SiFigma,
-  SiJira,
-  SiMysql,
-  SiTableau,
-  SiPython,
-  SiPostgresql,
+  SiStyledcomponents,
+  SiTailwindcss,
+  SiSass,
+  SiVuedotjs,
+  SiRedux,
   SiNodedotjs,
   SiExpress,
+  SiPython,
+  SiMysql,
+  SiTableau,
+  SiPandas,
+  SiJest,
+  SiPostman,
+  SiStorybook,
+  SiGit,
+  SiGithub,
+  SiDocker,
+  SiJenkins,
+  SiGithubactions,
+  SiVercel,
+  SiFigma,
+  SiJira,
+  SiDatadog,
+  SiSentry,
 } from "react-icons/si";
+
+import {
+  FaAws,
+  FaBolt,
+  FaRocket,
+} from "react-icons/fa";
+
+import {
+  FiDatabase,
+  FiServer,
+  FiBarChart2,
+  FiLayers,
+} from "react-icons/fi";
+
 import type { Technology } from "@/types";
-import { FaRocket, FaBolt } from "react-icons/fa";
 
 const techStack: Technology[] = [
-  // Frontend
-  { id: "0", name: "React.JS", category: "Frontend", icon: SiReact },
-  { id: "1", name: "Next.JS", category: "Frontend", icon: SiNextdotjs },
+  // Frontend Engineering
   {
-    id: "2",
-    name: "Styled-Components",
-    category: "Frontend",
+    id: "react",
+    name: "React",
+    category: "Frontend Engineering",
+    icon: SiReact,
+  },
+  {
+    id: "nextjs",
+    name: "Next.js",
+    category: "Frontend Engineering",
+    icon: SiNextdotjs,
+  },
+  {
+    id: "typescript",
+    name: "TypeScript",
+    category: "Frontend Engineering",
+    icon: SiTypescript,
+  },
+  {
+    id: "javascript",
+    name: "JavaScript",
+    category: "Frontend Engineering",
+    icon: SiJavascript,
+  },
+  {
+    id: "html5",
+    name: "HTML5",
+    category: "Frontend Engineering",
+    icon: SiHtml5,
+  },
+  {
+    id: "css3",
+    name: "CSS3",
+    category: "Frontend Engineering",
+    icon: SiCss3,
+  },
+  {
+    id: "styled-components",
+    name: "Styled Components",
+    category: "Frontend Engineering",
     icon: SiStyledcomponents,
   },
-  { id: "3", name: "HTML", category: "Frontend", icon: SiHtml5 },
-  { id: "4", name: "CSS", category: "Frontend", icon: SiCss3 },
-  { id: "5", name: "JavaScript", category: "Frontend", icon: SiJavascript },
-  { id: "6", name: "Jest", category: "Frontend", icon: SiJest },
-  { id: "7", name: "Storybook", category: "Frontend", icon: SiStorybook },
-  { id: "8", name: "Figma", category: "Frontend", icon: SiFigma },
-  { id: "9", name: "LaunchDarkly", category: "Frontend", icon: FaRocket },
+  {
+    id: "tailwind",
+    name: "Tailwind CSS",
+    category: "Frontend Engineering",
+    icon: SiTailwindcss,
+  },
+  {
+    id: "sass",
+    name: "Sass",
+    category: "Frontend Engineering",
+    icon: SiSass,
+  },
+  {
+    id: "vue",
+    name: "Vue.js",
+    category: "Frontend Engineering",
+    icon: SiVuedotjs,
+  },
+  {
+    id: "redux",
+    name: "Redux",
+    category: "Frontend Engineering",
+    icon: SiRedux,
+  },
 
-  // Backend
-  { id: "16", name: "Node.js", category: "Backend", icon: SiNodedotjs },
-  { id: "17", name: "Express.js", category: "Backend", icon: SiExpress },
-  { id: "15", name: "Python", category: "Backend", icon: SiPython },
+  // Backend & Integration
+  {
+    id: "nodejs",
+    name: "Node.js",
+    category: "Backend & Integration",
+    icon: SiNodedotjs,
+  },
+  {
+    id: "express",
+    name: "Express.js",
+    category: "Backend & Integration",
+    icon: SiExpress,
+  },
+  {
+    id: "python",
+    name: "Python",
+    category: "Backend & Integration",
+    icon: SiPython,
+  },
+  {
+    id: "rest-api",
+    name: "REST APIs",
+    category: "Backend & Integration",
+    icon: FiServer,
+  },
 
-  // Data
-  { id: "12", name: "SQL", category: "Data", icon: SiPostgresql },
-  { id: "13", name: "MySQL", category: "Data", icon: SiMysql },
-  { id: "14", name: "Tableau", category: "Data", icon: SiTableau },
+  // Data & Analytics
+  {
+    id: "sql",
+    name: "SQL",
+    category: "Data & Analytics",
+    icon: FiDatabase,
+  },
+  {
+    id: "mysql",
+    name: "MySQL",
+    category: "Data & Analytics",
+    icon: SiMysql,
+  },
+  {
+    id: "pandas",
+    name: "pandas",
+    category: "Data & Analytics",
+    icon: SiPandas,
+  },
+  {
+    id: "tableau",
+    name: "Tableau",
+    category: "Data & Analytics",
+    icon: SiTableau,
+  },
+  {
+    id: "power-bi",
+    name: "Power BI",
+    category: "Data & Analytics",
+    icon: FiBarChart2,
+  },
+  {
+    id: "looker",
+    name: "Looker",
+    category: "Data & Analytics",
+    icon: FiBarChart2,
+  },
 
-  // Tools
-  { id: "10", name: "Shortcut", category: "Tools", icon: FaBolt },
-  { id: "11", name: "Jira", category: "Tools", icon: SiJira },
+  // Testing & Quality
+  {
+    id: "jest",
+    name: "Jest",
+    category: "Testing & Quality",
+    icon: SiJest,
+  },
+  {
+    id: "postman",
+    name: "Postman",
+    category: "Testing & Quality",
+    icon: SiPostman,
+  },
+  {
+    id: "storybook",
+    name: "Storybook",
+    category: "Testing & Quality",
+    icon: SiStorybook,
+  },
+
+  // DevOps & Cloud
+  {
+    id: "git",
+    name: "Git",
+    category: "DevOps & Cloud",
+    icon: SiGit,
+  },
+  {
+    id: "github",
+    name: "GitHub",
+    category: "DevOps & Cloud",
+    icon: SiGithub,
+  },
+  {
+    id: "docker",
+    name: "Docker",
+    category: "DevOps & Cloud",
+    icon: SiDocker,
+  },
+  {
+    id: "aws",
+    name: "AWS",
+    category: "DevOps & Cloud",
+    icon: FaAws,
+  },
+  {
+    id: "jenkins",
+    name: "Jenkins",
+    category: "DevOps & Cloud",
+    icon: SiJenkins,
+  },
+  {
+    id: "github-actions",
+    name: "GitHub Actions",
+    category: "DevOps & Cloud",
+    icon: SiGithubactions,
+  },
+  {
+    id: "vercel",
+    name: "Vercel",
+    category: "DevOps & Cloud",
+    icon: SiVercel,
+  },
+
+  // Professional Tools
+  {
+    id: "figma",
+    name: "Figma",
+    category: "Professional Tools",
+    icon: SiFigma,
+  },
+  {
+    id: "jira",
+    name: "Jira",
+    category: "Professional Tools",
+    icon: SiJira,
+  },
+  {
+    id: "shortcut",
+    name: "Shortcut",
+    category: "Professional Tools",
+    icon: FaBolt,
+  },
+  {
+    id: "launchdarkly",
+    name: "LaunchDarkly",
+    category: "Professional Tools",
+    icon: FaRocket,
+  },
+  {
+    id: "datadog",
+    name: "Datadog",
+    category: "Professional Tools",
+    icon: SiDatadog,
+  },
+  {
+    id: "sentry",
+    name: "Sentry",
+    category: "Professional Tools",
+    icon: SiSentry,
+  },
+  {
+    id: "aem",
+    name: "Adobe Experience Manager",
+    category: "Professional Tools",
+    icon: FiLayers,
+  },
 ];
 
 export default techStack;
