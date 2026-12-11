@@ -1,20 +1,17 @@
-
 import type { SiteMetadata } from "@/types";
 
+import brandingData from "./brandingData";
 import contactData from "./contactData";
 import socialMediaLinksData from "./socialMediaLinksData";
 
 const metaTag: SiteMetadata = {
   language: "en_US",
 
-  title:
-    "Jose Perez Guerrero | Software Engineering, Analytics & Finance",
+  title: brandingData.seo.title,
 
-  description:
-    "Chicago-based software engineer with experience in frontend development, data analytics, and an expanding focus on financial analysis and business solutions.",
+  description: brandingData.seo.description,
 
-  keywords:
-    "Jose Perez Guerrero, Chicago, Software Engineer, Solutions Engineer, Data Analytics, Financial Analysis, Financial Modeling, TypeScript, React, Next.js",
+  keywords: brandingData.seo.keywords.join(", "),
 
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||

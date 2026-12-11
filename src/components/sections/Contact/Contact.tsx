@@ -1,7 +1,5 @@
-
 import {
   FiMail,
-  FiFileText,
   FiGithub,
   FiLinkedin,
   FiMapPin,
@@ -11,10 +9,9 @@ import {
 import type { SectionProps } from "@/types";
 
 import SectionHeading from "@/components/ui/SectionHeading";
+import ResumeSelector from "@/components/common/ResumeSelector";
 
-import contactData, {
-  contactEmailUrl,
-} from "@/config/contactData";
+import contactData, { contactEmailUrl } from "@/config/contactData";
 
 import socialLinksData from "@/config/socialMediaLinksData";
 
@@ -27,7 +24,6 @@ import {
   ContactCardDescription,
   ContactActions,
   ContactPrimaryAction,
-  ContactSecondaryAction,
   ContactSocialGrid,
   ContactSocialCard,
   ContactSocialIcon,
@@ -52,16 +48,11 @@ const socialDetails = {
 
 function Contact({ id, ref }: SectionProps) {
   return (
-    <ContactSection
-      id={id}
-      ref={ref}
-      aria-labelledby="contact-heading"
-    >
+    <ContactSection id={id} ref={ref} aria-labelledby="contact-heading">
       <SectionHeading
         id="contact-heading"
         eyebrow="Get in touch"
-        description="I'm open to opportunities in software engineering, solutions engineering, financial analysis, and roles that bridge technology and business."
-      >
+        description="I'm open to opportunities in software engineering, solutions engineering, financial analysis, and roles that bridge technology and business.">
         Let&apos;s build something meaningful.
       </SectionHeading>
 
@@ -74,14 +65,11 @@ function Contact({ id, ref }: SectionProps) {
           </ContactAvailability>
         )}
 
-        <ContactCardHeading>
-          Have an opportunity in mind?
-        </ContactCardHeading>
+        <ContactCardHeading>Have an opportunity in mind?</ContactCardHeading>
 
         <ContactCardDescription>
-          Whether you&apos;re hiring, looking to collaborate,
-          or simply want to connect, I&apos;d love to hear
-          from you.
+          Whether you&apos;re hiring, looking to collaborate, or simply want to
+          connect, I&apos;d love to hear from you.
         </ContactCardDescription>
 
         <ContactActions>
@@ -91,15 +79,7 @@ function Contact({ id, ref }: SectionProps) {
             <FiArrowUpRight aria-hidden="true" />
           </ContactPrimaryAction>
 
-          <ContactSecondaryAction
-            href={contactData.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View my résumé (opens in a new tab)"
-          >
-            <FiFileText aria-hidden="true" />
-            View résumé
-          </ContactSecondaryAction>
+          <ResumeSelector label="View résumés" />
         </ContactActions>
       </ContactCard>
 
@@ -114,16 +94,13 @@ function Contact({ id, ref }: SectionProps) {
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Visit my ${details.title} profile (opens in a new tab)`}
-            >
+              aria-label={`Visit my ${details.title} profile (opens in a new tab)`}>
               <ContactSocialIcon>
                 <SocialIcon aria-hidden="true" />
               </ContactSocialIcon>
 
               <ContactSocialContent>
-                <ContactSocialTitle>
-                  {details.title}
-                </ContactSocialTitle>
+                <ContactSocialTitle>{details.title}</ContactSocialTitle>
 
                 <ContactSocialDescription>
                   {details.description}

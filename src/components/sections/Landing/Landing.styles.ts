@@ -1,4 +1,3 @@
-
 import styled, { css } from "styled-components";
 import Section from "@/components/ui/Section";
 import breakpoints from "@/styles/breakpoints";
@@ -11,18 +10,14 @@ export const LandingSection = styled(Section)`
   min-height: 100vh;
   min-height: 100svh;
 
-  padding-top: calc(
-    ${({ theme }) => theme.layout.headerHeight} + 48px
-  );
+  padding-top: calc(${({ theme }) => theme.layout.headerHeight} + 48px);
 
   padding-bottom: ${({ theme }) => theme.spacing["3xl"]};
 
   background-color: ${({ theme }) => theme.colors.background};
 
   @media ${breakpoints.media_screens.landscape_tablet} {
-    padding-top: calc(
-      ${({ theme }) => theme.layout.headerHeight} + 64px
-    );
+    padding-top: calc(${({ theme }) => theme.layout.headerHeight} + 64px);
 
     padding-bottom: ${({ theme }) => theme.spacing["4xl"]};
   }
@@ -81,8 +76,7 @@ export const HeroHeading = styled.h1`
   font-weight: ${({ theme }) => theme.typography.weight.bold};
 
   line-height: 1.06;
-  letter-spacing: ${({ theme }) =>
-    theme.typography.letterSpacing.tight};
+  letter-spacing: ${({ theme }) => theme.typography.letterSpacing.tight};
 
   color: ${({ theme }) => theme.colors.textPrimary};
 
@@ -129,8 +123,7 @@ export const HeroSummary = styled.p`
 export const HeroActions = styled.div`
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-
+  align-items: flex-start;
   gap: ${({ theme }) => theme.spacing.sm};
   margin-top: ${({ theme }) => theme.spacing.xl};
 
@@ -160,11 +153,8 @@ const heroActionStyles = css`
   white-space: nowrap;
   text-decoration: none;
 
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease,
+    color 180ms ease, transform 180ms ease;
 
   &:hover {
     transform: translateY(-2px);
@@ -204,18 +194,6 @@ export const HeroSecondaryAction = styled.a`
   }
 `;
 
-export const HeroResumeAction = styled.a`
-  ${heroActionStyles}
-
-  padding-inline: 12px;
-
-  color: ${({ theme }) => theme.colors.textSecondary};
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.accent};
-  }
-`;
-
 export const HeroMeta = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -242,9 +220,7 @@ export const HeroSocialLinks = styled.div`
 
     border-radius: ${({ theme }) => theme.borderRadius.md};
 
-    transition:
-      color 180ms ease,
-      background-color 180ms ease;
+    transition: color 180ms ease, background-color 180ms ease;
 
     &:hover {
       color: ${({ theme }) => theme.colors.accent};

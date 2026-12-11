@@ -23,6 +23,8 @@ export const ProjectContainer = styled.div`
 
   gap: ${({ theme }) => theme.spacing.lg};
 
+  align-items: start;
+
   @media ${breakpoints.media_screens.landscape_tablet} {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
