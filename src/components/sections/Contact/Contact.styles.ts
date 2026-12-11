@@ -1,4 +1,3 @@
-
 import styled from "styled-components";
 
 import Section from "@/components/ui/Section";
@@ -7,12 +6,10 @@ import breakpoints from "@/styles/breakpoints";
 export const ContactSection = styled(Section)`
   width: 100%;
 
-  padding-block: ${({ theme }) =>
-    theme.layout.sectionSpacing.mobile};
+  padding-block: ${({ theme }) => theme.layout.sectionSpacing.mobile};
 
   @media ${breakpoints.media_screens.landscape_tablet} {
-    padding-block: ${({ theme }) =>
-      theme.layout.sectionSpacing.desktop};
+    padding-block: ${({ theme }) => theme.layout.sectionSpacing.desktop};
   }
 `;
 
@@ -23,14 +20,11 @@ export const ContactCard = styled.div`
 
   padding: ${({ theme }) => theme.spacing.lg};
 
-  background-color: ${({ theme }) =>
-    theme.colors.surface};
+  background-color: ${({ theme }) => theme.colors.surface};
 
-  border: 1px solid ${({ theme }) =>
-    theme.colors.border};
+  border: 1px solid ${({ theme }) => theme.colors.border};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius["2xl"]};
+  border-radius: ${({ theme }) => theme.borderRadius["2xl"]};
 
   @media ${breakpoints.media_screens.portrait_tablet} {
     padding: ${({ theme }) => theme.spacing["2xl"]};
@@ -49,8 +43,7 @@ export const ContactAvailability = styled.div`
 
   font-size: ${({ theme }) => theme.typography.small};
 
-  font-weight: ${({ theme }) =>
-    theme.typography.weight.medium};
+  font-weight: ${({ theme }) => theme.typography.weight.medium};
 `;
 
 export const AvailabilityIndicator = styled.span`
@@ -59,57 +52,48 @@ export const AvailabilityIndicator = styled.span`
 
   flex-shrink: 0;
 
-  background-color: ${({ theme }) =>
-    theme.colors.success};
+  background-color: ${({ theme }) => theme.colors.success};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius.circle};
+  border-radius: ${({ theme }) => theme.borderRadius.circle};
 `;
 
 export const ContactCardHeading = styled.h3`
   margin: 0 0 ${({ theme }) => theme.spacing.md};
 
-  color: ${({ theme }) =>
-    theme.colors.textPrimary};
+  color: ${({ theme }) => theme.colors.textPrimary};
 
   font-size: ${({ theme }) => theme.typography.h2};
 
-  font-weight: ${({ theme }) =>
-    theme.typography.weight.semibold};
+  font-weight: ${({ theme }) => theme.typography.weight.semibold};
 
-  letter-spacing: ${({ theme }) =>
-    theme.typography.letterSpacing.heading};
+  letter-spacing: ${({ theme }) => theme.typography.letterSpacing.heading};
 
-  line-height: ${({ theme }) =>
-    theme.typography.lineHeight.heading};
+  line-height: ${({ theme }) => theme.typography.lineHeight.heading};
 `;
 
 export const ContactCardDescription = styled.p`
-  max-width: ${({ theme }) =>
-    theme.layout.contentMaxWidth};
+  max-width: ${({ theme }) => theme.layout.contentMaxWidth};
 
   margin: 0 0 ${({ theme }) => theme.spacing.xl};
 
-  color: ${({ theme }) =>
-    theme.colors.textSecondary};
+  color: ${({ theme }) => theme.colors.textSecondary};
 
-  font-size: ${({ theme }) =>
-    theme.typography.body};
+  font-size: ${({ theme }) => theme.typography.body};
 
-  line-height: ${({ theme }) =>
-    theme.typography.lineHeight.relaxed};
+  line-height: ${({ theme }) => theme.typography.lineHeight.relaxed};
 `;
 
 export const ContactActions = styled.div`
   display: flex;
   flex-wrap: wrap;
-
+  align-items: flex-start;
   width: 100%;
 
   gap: ${({ theme }) => theme.spacing.md};
 
   @media (max-width: 479px) {
     flex-direction: column;
+    align-items: stretch;
   }
 `;
 
@@ -126,35 +110,26 @@ export const ContactPrimaryAction = styled.a`
 
   color: ${({ theme }) => theme.colors.white};
 
-  background-color: ${({ theme }) =>
-    theme.colors.textPrimary};
+  background-color: ${({ theme }) => theme.colors.textPrimary};
 
-  border: 1px solid ${({ theme }) =>
-    theme.colors.textPrimary};
+  border: 1px solid ${({ theme }) => theme.colors.textPrimary};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius.md};
+  border-radius: ${({ theme }) => theme.borderRadius.md};
 
-  font-size: ${({ theme }) =>
-    theme.typography.small};
+  font-size: ${({ theme }) => theme.typography.small};
 
-  font-weight: ${({ theme }) =>
-    theme.typography.weight.medium};
+  font-weight: ${({ theme }) => theme.typography.weight.medium};
 
   text-decoration: none;
 
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease;
 
   &:hover {
     color: ${({ theme }) => theme.colors.white};
 
-    background-color: ${({ theme }) =>
-      theme.colors.accent};
+    background-color: ${({ theme }) => theme.colors.accent};
 
-    border-color: ${({ theme }) =>
-      theme.colors.accent};
+    border-color: ${({ theme }) => theme.colors.accent};
   }
 
   svg {
@@ -162,29 +137,6 @@ export const ContactPrimaryAction = styled.a`
     height: 18px;
 
     flex-shrink: 0;
-  }
-`;
-
-export const ContactSecondaryAction = styled(
-  ContactPrimaryAction
-)`
-  color: ${({ theme }) =>
-    theme.colors.textPrimary};
-
-  background-color: ${({ theme }) =>
-    theme.colors.background};
-
-  border-color: ${({ theme }) =>
-    theme.colors.borderStrong};
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.accent};
-
-    background-color: ${({ theme }) =>
-      theme.colors.accentLight};
-
-    border-color: ${({ theme }) =>
-      theme.colors.accent};
   }
 `;
 
@@ -212,23 +164,17 @@ export const ContactSocialCard = styled.a`
 
   padding: ${({ theme }) => theme.spacing.lg};
 
-  color: ${({ theme }) =>
-    theme.colors.textPrimary};
+  color: ${({ theme }) => theme.colors.textPrimary};
 
-  background-color: ${({ theme }) =>
-    theme.colors.background};
+  background-color: ${({ theme }) => theme.colors.background};
 
-  border: 1px solid ${({ theme }) =>
-    theme.colors.border};
+  border: 1px solid ${({ theme }) => theme.colors.border};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius.xl};
+  border-radius: ${({ theme }) => theme.borderRadius.xl};
 
   text-decoration: none;
 
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
+  transition: transform 180ms ease, border-color 180ms ease,
     box-shadow 180ms ease;
 
   & > svg {
@@ -237,16 +183,13 @@ export const ContactSocialCard = styled.a`
 
     flex-shrink: 0;
 
-    color: ${({ theme }) =>
-      theme.colors.textMuted};
+    color: ${({ theme }) => theme.colors.textMuted};
   }
 
   &:hover {
-    border-color: ${({ theme }) =>
-      theme.colors.borderStrong};
+    border-color: ${({ theme }) => theme.colors.borderStrong};
 
-    box-shadow: ${({ theme }) =>
-      theme.shadows.md};
+    box-shadow: ${({ theme }) => theme.shadows.md};
   }
 
   @media (hover: hover) {
@@ -266,14 +209,11 @@ export const ContactSocialIcon = styled.span`
 
   flex-shrink: 0;
 
-  color: ${({ theme }) =>
-    theme.colors.accent};
+  color: ${({ theme }) => theme.colors.accent};
 
-  background-color: ${({ theme }) =>
-    theme.colors.accentLight};
+  background-color: ${({ theme }) => theme.colors.accentLight};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius.lg};
+  border-radius: ${({ theme }) => theme.borderRadius.lg};
 
   svg {
     width: 24px;
@@ -292,22 +232,17 @@ export const ContactSocialContent = styled.div`
 `;
 
 export const ContactSocialTitle = styled.span`
-  color: ${({ theme }) =>
-    theme.colors.textPrimary};
+  color: ${({ theme }) => theme.colors.textPrimary};
 
-  font-weight: ${({ theme }) =>
-    theme.typography.weight.semibold};
+  font-weight: ${({ theme }) => theme.typography.weight.semibold};
 
-  font-size: ${({ theme }) =>
-    theme.typography.body};
+  font-size: ${({ theme }) => theme.typography.body};
 `;
 
 export const ContactSocialDescription = styled.span`
-  color: ${({ theme }) =>
-    theme.colors.textMuted};
+  color: ${({ theme }) => theme.colors.textMuted};
 
-  font-size: ${({ theme }) =>
-    theme.typography.small};
+  font-size: ${({ theme }) => theme.typography.small};
 `;
 
 export const ContactLocation = styled.p`
@@ -318,11 +253,9 @@ export const ContactLocation = styled.p`
 
   margin: ${({ theme }) => theme.spacing.xl} 0 0;
 
-  color: ${({ theme }) =>
-    theme.colors.textMuted};
+  color: ${({ theme }) => theme.colors.textMuted};
 
-  font-size: ${({ theme }) =>
-    theme.typography.small};
+  font-size: ${({ theme }) => theme.typography.small};
 
   svg {
     width: 16px;

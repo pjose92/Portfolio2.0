@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 
 import {
@@ -11,6 +10,8 @@ import {
 } from "react-icons/fi";
 
 import type { Project, ProjectType } from "@/types";
+
+import ProjectCaseStudy from "../ProjectCaseStudy";
 
 import {
   ProjectArticle,
@@ -52,14 +53,19 @@ function ProjectCard({ project }: ProjectCardProps) {
     visit,
     featured,
     status,
+    caseStudy,
   } = project;
 
   const CategoryIcon = categoryIcons[type];
 
-  const visitLabel =
-    type === "Data Analytics"
-      ? "View dashboard"
-      : "Live demo";
+  const visitLabel = type === "Data Analytics" ? "View dashboard" : "Live demo";
+
+  const sourceLabel =
+    type === "Finance"
+      ? "View financial project"
+      : type === "Data Analytics"
+      ? "View repository"
+      : "Source code";
 
   return (
     <ProjectArticle>
@@ -81,42 +87,32 @@ function ProjectCard({ project }: ProjectCardProps) {
               <CategoryIcon aria-hidden="true" />
             </PlaceholderIcon>
 
-            <PlaceholderLabel>
-              {type}
-            </PlaceholderLabel>
+            <PlaceholderLabel>{type}</PlaceholderLabel>
           </ProjectPlaceholder>
         )}
       </ProjectPreview>
 
       <ProjectContent>
         <ProjectMeta>
-          <ProjectCategoryLabel>
-            {type}
-          </ProjectCategoryLabel>
+          <ProjectCategoryLabel>{type}</ProjectCategoryLabel>
 
-          {featured && (
-            <FeaturedLabel>
-              Featured
-            </FeaturedLabel>
-          )}
+          {featured && <FeaturedLabel>Featured</FeaturedLabel>}
         </ProjectMeta>
 
-        <ProjectTitle>
-          {title}
-        </ProjectTitle>
+        <ProjectTitle>{title}</ProjectTitle>
 
-        <ProjectDescription>
-          {description}
-        </ProjectDescription>
+        <ProjectDescription>{description}</ProjectDescription>
 
         {tags.length > 0 && (
           <ProjectTags>
             {tags.map(({ name, id }) => (
-              <ProjectTag key={id}>
-                {name}
-              </ProjectTag>
+              <ProjectTag key={id}>{name}</ProjectTag>
             ))}
           </ProjectTags>
+        )}
+
+        {caseStudy && (
+          <ProjectCaseStudy caseStudy={caseStudy} projectTitle={title} />
         )}
 
         <ProjectFooter>
@@ -125,10 +121,9 @@ function ProjectCard({ project }: ProjectCardProps) {
               href={source}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`View ${title} source code on GitHub (opens in a new tab)`}
-            >
+              aria-label={`${sourceLabel}: ${title} on GitHub (opens in a new tab)`}>
               <FiGithub aria-hidden="true" />
-              Source code
+              {sourceLabel}
             </ProjectLink>
           )}
 
@@ -137,21 +132,18 @@ function ProjectCard({ project }: ProjectCardProps) {
               href={visit}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${visitLabel}: ${title} (opens in a new tab)`}
-            >
+              aria-label={`${visitLabel}: ${title} (opens in a new tab)`}>
               {visitLabel}
               <FiArrowUpRight aria-hidden="true" />
             </ProjectLink>
           )}
 
-          {status === "pending" &&
-            !source &&
-            !visit && (
-              <ProjectPending>
-                <FiClock aria-hidden="true" />
-                Publication pending
-              </ProjectPending>
-            )}
+          {status === "pending" && !source && !visit && (
+            <ProjectPending>
+              <FiClock aria-hidden="true" />
+              Publication pending
+            </ProjectPending>
+          )}
         </ProjectFooter>
       </ProjectContent>
     </ProjectArticle>

@@ -1,3 +1,4 @@
+import brandingData from "./brandingData";
 
 const contactData = {
   name: "Jose Perez Guerrero",
@@ -11,15 +12,12 @@ const contactData = {
     full: "Chicago, Illinois",
   },
 
-  resumeUrl:
-    "https://docs.google.com/document/d/14wHyRBLSzkqMdSVVo5pgYPOPM74IW8BTFRcnyfbyw58/edit",
-
   availability: {
     isAvailable: true,
     label: "Open to opportunities",
   },
 
-  tagline: "Engineering. Analytics. Finance.",
+  tagline: brandingData.tagline,
 
   emailSubject: "Contact from your Portfolio",
 } as const;

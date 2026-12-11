@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 
 import {
@@ -46,9 +45,7 @@ function formatDate(date: string): string {
   return dateFormatter.format(new Date(date));
 }
 
-function ExperienceCard({
-  experience,
-}: ExperienceCardProps) {
+function ExperienceCard({ experience }: ExperienceCardProps) {
   const {
     company,
     title,
@@ -70,10 +67,7 @@ function ExperienceCard({
 
   return (
     <TimelineItem>
-      <TimelineMarker
-        $isCurrent={!endDate}
-        aria-hidden="true"
-      />
+      <TimelineMarker $isCurrent={!endDate} aria-hidden="true" />
 
       <ExperienceCardContainer>
         <ExperienceCardHeader>
@@ -92,16 +86,13 @@ function ExperienceCard({
           </CompanyLogo>
 
           <CompanyDetails>
-            <ExperienceTitle>
-              {title}
-            </ExperienceTitle>
+            <ExperienceTitle>{title}</ExperienceTitle>
 
             <CompanyName
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${company} website (opens in a new tab)`}
-            >
+              aria-label={`${company} website (opens in a new tab)`}>
               {company}
               <FiArrowUpRight aria-hidden="true" />
             </CompanyName>
@@ -127,21 +118,17 @@ function ExperienceCard({
           )}
         </ExperienceMetadata>
 
-        <ExperienceSummary>
-          {summary}
-        </ExperienceSummary>
+        <ExperienceSummary>{summary}</ExperienceSummary>
 
         {jobs.length > 0 && (
           <>
             <AccomplishmentsHeading>
-              Key accomplishments
+              Key responsibilities &amp; contributions
             </AccomplishmentsHeading>
 
             <AccomplishmentsList>
               {jobs.map((job, index) => (
-                <AccomplishmentItem
-                  key={`${experience.id}-${index}`}
-                >
+                <AccomplishmentItem key={`${experience.id}-${index}`}>
                   <FiCheck aria-hidden="true" />
                   <span>{job}</span>
                 </AccomplishmentItem>
@@ -153,9 +140,7 @@ function ExperienceCard({
         {tags.length > 0 && (
           <ExperienceTags>
             {tags.map((tag) => (
-              <ExperienceTag key={tag}>
-                {tag}
-              </ExperienceTag>
+              <ExperienceTag key={tag}>{tag}</ExperienceTag>
             ))}
           </ExperienceTags>
         )}
@@ -165,8 +150,7 @@ function ExperienceCard({
             <ExperienceLink
               href={featuredLink.url}
               target="_blank"
-              rel="noopener noreferrer"
-            >
+              rel="noopener noreferrer">
               {featuredLink.label}
               <FiArrowUpRight aria-hidden="true" />
             </ExperienceLink>

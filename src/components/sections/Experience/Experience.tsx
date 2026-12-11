@@ -1,4 +1,3 @@
-
 import type { SectionProps } from "@/types";
 
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -11,6 +10,7 @@ import {
   ExperienceTimeline,
 } from "./Experience.styles";
 
+// Display professional experience in reverse chronological order.
 const sortedExperiences = [...experiencesData].sort(
   (first, second) =>
     second.startDate.localeCompare(first.startDate)
@@ -26,9 +26,9 @@ function Experience({ id, ref }: SectionProps) {
       <SectionHeading
         id="experience-heading"
         eyebrow="Professional experience"
-        description="A career built around technology, collaboration, and solving real-world business challenges."
+        description="A multidisciplinary background spanning software engineering, analytical problem-solving, and industrial operations."
       >
-        Experience that drives impact.
+        Experience across technology and business.
       </SectionHeading>
 
       <ExperienceTimeline>

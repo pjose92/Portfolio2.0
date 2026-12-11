@@ -6,7 +6,6 @@ export const ProjectArticle = styled.article`
   flex-direction: column;
 
   min-width: 0;
-  height: 100%;
 
   overflow: hidden;
 

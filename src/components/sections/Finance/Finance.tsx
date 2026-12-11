@@ -1,4 +1,3 @@
-
 import {
   FiBookOpen,
   FiGithub,
@@ -11,6 +10,7 @@ import type { SectionProps } from "@/types";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 import {
+  financeProfile,
   financeEducation,
   financeFocusAreas,
   financeToolkit,
@@ -19,6 +19,11 @@ import {
 
 import {
   FinanceContainer,
+  FinanceIntroduction,
+  CareerInterests,
+  CareerInterestsLabel,
+  CareerInterestList,
+  CareerInterest,
   EducationCard,
   EducationIcon,
   EducationContent,
@@ -50,7 +55,7 @@ import {
 const educationStatusLabels = {
   planned: "Planned start",
   "in-progress": "In progress — started",
-  completed: "Completed",
+  completed: "Completed — started",
 };
 
 function Finance({ id, ref }: SectionProps) {
@@ -62,11 +67,29 @@ function Finance({ id, ref }: SectionProps) {
     >
       <SectionHeading
         id="finance-heading"
-        eyebrow="Finance & Business"
-        description="Bringing an engineering mindset to financial analysis, business performance, and strategic decision-making."
+        eyebrow={financeProfile.heading.eyebrow}
+        description={financeProfile.heading.description}
       >
-        Where technology meets finance.
+        {financeProfile.heading.title}
       </SectionHeading>
+
+      <FinanceIntroduction>
+        {financeProfile.introduction}
+      </FinanceIntroduction>
+
+      <CareerInterests>
+        <CareerInterestsLabel>
+          Career interests
+        </CareerInterestsLabel>
+
+        <CareerInterestList>
+          {financeProfile.careerInterests.map((interest) => (
+            <CareerInterest key={interest}>
+              {interest}
+            </CareerInterest>
+          ))}
+        </CareerInterestList>
+      </CareerInterests>
 
       <EducationCard>
         <EducationIcon>
@@ -91,7 +114,7 @@ function Finance({ id, ref }: SectionProps) {
       </EducationCard>
 
       <FinanceSubheading>
-        Areas of focus
+        Financial competencies
       </FinanceSubheading>
 
       <FinanceFocusGrid>
@@ -115,7 +138,7 @@ function Finance({ id, ref }: SectionProps) {
       </FinanceFocusGrid>
 
       <FinanceSubheading>
-        Finance toolkit
+        Financial &amp; analytical toolkit
       </FinanceSubheading>
 
       <FinanceToolkit>
@@ -127,7 +150,7 @@ function Finance({ id, ref }: SectionProps) {
       </FinanceToolkit>
 
       <FinanceSubheading>
-        Featured financial analysis
+        Applied financial research
       </FinanceSubheading>
 
       <FinanceProjectGrid>
@@ -165,10 +188,10 @@ function Finance({ id, ref }: SectionProps) {
                   href={project.repositoryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`View ${project.company} financial model on GitHub (opens in a new tab)`}
+                  aria-label={`View ${project.company} financial project on GitHub (opens in a new tab)`}
                 >
                   <FiGithub aria-hidden="true" />
-                  View on GitHub
+                  View financial project
                   <FiArrowUpRight aria-hidden="true" />
                 </FinanceProjectLink>
               ) : (
