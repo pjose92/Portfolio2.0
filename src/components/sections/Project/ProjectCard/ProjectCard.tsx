@@ -24,6 +24,10 @@ import {
   ProjectCategoryLabel,
   FeaturedLabel,
   ProjectTitle,
+  ProfessionalProjectDetails,
+  ProfessionalProjectLabel,
+  ProfessionalProjectRole,
+  ProfessionalProjectAttribution,
   ProjectDescription,
   ProjectTags,
   ProjectTag,
@@ -54,11 +58,18 @@ function ProjectCard({ project }: ProjectCardProps) {
     featured,
     status,
     caseStudy,
+    professional,
   } = project;
 
   const CategoryIcon = categoryIcons[type];
 
-  const visitLabel = type === "Data Analytics" ? "View dashboard" : "Live demo";
+  // Distinguish production client applications
+  // from personal software demonstrations.
+  const visitLabel = professional
+    ? "View live project"
+    : type === "Data Analytics"
+    ? "View dashboard"
+    : "Live demo";
 
   const sourceLabel =
     type === "Finance"
@@ -100,6 +111,26 @@ function ProjectCard({ project }: ProjectCardProps) {
         </ProjectMeta>
 
         <ProjectTitle>{title}</ProjectTitle>
+
+        {/* Display employment and client attribution
+            only for professional projects. */}
+        {professional && (
+          <ProfessionalProjectDetails>
+            <ProfessionalProjectLabel>
+              Professional Client Project
+            </ProfessionalProjectLabel>
+
+            <ProfessionalProjectRole>
+              {professional.role}
+            </ProfessionalProjectRole>
+
+            <ProfessionalProjectAttribution>
+              {professional.employer}
+              {" · Client: "}
+              {professional.client}
+            </ProfessionalProjectAttribution>
+          </ProfessionalProjectDetails>
+        )}
 
         <ProjectDescription>{description}</ProjectDescription>
 
