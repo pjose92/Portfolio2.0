@@ -15,6 +15,12 @@ export interface ProjectCaseStudy {
   outcome: string;
 }
 
+export interface ProfessionalProject {
+  client: string;
+  employer: string;
+  role: string;
+}
+
 export interface Project {
   id: number | string;
   title: string;
@@ -27,4 +33,7 @@ export interface Project {
   featured?: boolean;
   status?: "published" | "pending";
   caseStudy?: ProjectCaseStudy;
+
+  // Optional metadata for professional client projects.
+  professional?: ProfessionalProject;
 }

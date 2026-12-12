@@ -1,6 +1,105 @@
 import type { Project } from "@/types";
 import { financeProjects } from "./financeData";
 
+// Professional client projects delivered during my time at iCrossing.
+const professionalProjects: Project[] = [
+  {
+    id: "bridgestone-tdg",
+    title: "Bridgestone — Tire Decision Guide",
+    type: "Software Engineering",
+
+    professional: {
+      client: "Bridgestone",
+      employer: "iCrossing",
+      role: "Lead Frontend Developer",
+    },
+
+    description:
+      "Led frontend development of an enterprise tire recommendation experience, integrating Adobe Experience Manager, REST APIs, and a multi-step decision guide to help customers identify suitable tires based on vehicle information and driving preferences.",
+
+    image: "/projects/bridgestone-tdg.webp",
+
+    caseStudy: {
+      objective:
+        "Deliver an intuitive, responsive tire selection experience that simplifies product discovery and supports customer purchasing decisions.",
+
+      approach:
+        "Led frontend architecture and developed reusable components, centralized state management, and API integrations to support a multi-step recommendation experience.",
+
+      implementation:
+        "Developed AEM components using HTL, JavaScript, Redux, HTML5, and Sass. Integrated vehicle selection, tire selection, and recommendation results through REST APIs while supporting shared functionality across both brands.",
+
+      outcome:
+        "Delivered a production enterprise application while supporting responsive design, performance optimization, production deployments, and ongoing maintenance.",
+    },
+
+    tags: [
+      { name: "AEM", id: "bridgestone-0" },
+      { name: "JavaScript", id: "bridgestone-1" },
+      { name: "Redux", id: "bridgestone-2" },
+      { name: "REST APIs", id: "bridgestone-3" },
+      { name: "HTML5", id: "bridgestone-4" },
+      { name: "Sass", id: "bridgestone-5" },
+      { name: "HTL", id: "bridgestone-6" },
+      { name: "Jenkins", id: "bridgestone-7" },
+      { name: "Git", id: "bridgestone-8" },
+    ],
+
+    visit: "https://tires.bridgestone.com/en-us/tire-decision-guide",
+
+    featured: true,
+    status: "published",
+  },
+
+  {
+    id: "firestone-tdg",
+    title: "Firestone — Tire Decision Guide",
+    type: "Software Engineering",
+
+    professional: {
+      client: "Firestone",
+      employer: "iCrossing",
+      role: "Lead Frontend Developer",
+    },
+
+    description:
+      "Led frontend development of a guided tire recommendation application, leveraging reusable enterprise components, API-driven functionality, and brand-specific user experiences within Adobe Experience Manager.",
+
+    image: "/projects/firestone-tdg.webp",
+
+    caseStudy: {
+      objective:
+        "Simplify tire discovery through an interactive questionnaire that connects customer requirements with relevant product recommendations.",
+
+      approach:
+        "Led frontend implementation using reusable architecture and shared functionality across the Bridgestone and Firestone experiences.",
+
+      implementation:
+        "Implemented multi-step questionnaire flows, vehicle and tire selection, Redux state management, REST API integrations, recommendation results, and responsive AEM components. Supported performance optimization and production delivery through Jenkins CI/CD workflows.",
+
+      outcome:
+        "Delivered a production customer-facing application while supporting maintainability, cross-brand component reuse, and ongoing enhancements.",
+    },
+
+    tags: [
+      { name: "AEM", id: "firestone-0" },
+      { name: "JavaScript", id: "firestone-1" },
+      { name: "Redux", id: "firestone-2" },
+      { name: "REST APIs", id: "firestone-3" },
+      { name: "HTML5", id: "firestone-4" },
+      { name: "Sass", id: "firestone-5" },
+      { name: "HTL", id: "firestone-6" },
+      { name: "Jenkins", id: "firestone-7" },
+      { name: "Git", id: "firestone-8" },
+    ],
+
+    visit: "https://www.firestonetire.com/tire-decision-guide/",
+
+    featured: true,
+    status: "published",
+  },
+];
+
 const softwareProjects: Project[] = [
   {
     id: 0,
@@ -69,8 +168,7 @@ const softwareProjects: Project[] = [
       { name: "Animation", id: "1_3" },
     ],
 
-    source:
-      "https://github.com/pjose92/Apple-Like-Magic-Scroll",
+    source: "https://github.com/pjose92/Apple-Like-Magic-Scroll",
 
     visit: "https://magicscrolling.netlify.app/",
     status: "published",
@@ -106,11 +204,9 @@ const softwareProjects: Project[] = [
       { name: "JavaScript", id: "2_2" },
     ],
 
-    source:
-      "https://github.com/pjose92/passwordGenerator",
+    source: "https://github.com/pjose92/passwordGenerator",
 
-    visit:
-      "https://nowpasswordgenerator.netlify.app/",
+    visit: "https://nowpasswordgenerator.netlify.app/",
 
     status: "published",
   },
@@ -226,8 +322,7 @@ const analyticsProjects: Project[] = [
       { name: "Data Quality", id: "5_4" },
     ],
 
-    source:
-      "https://github.com/pjose92/Chicago-Public-Arrest-Data",
+    source: "https://github.com/pjose92/Chicago-Public-Arrest-Data",
 
     status: "published",
   },
@@ -235,29 +330,26 @@ const analyticsProjects: Project[] = [
 
 // Convert finance projects into the shared project format.
 // Finance data remains the single source of truth.
-const financialProjects: Project[] = financeProjects.map(
-  (project) => ({
-    id: project.id,
-    title: `${project.company} — ${project.title}`,
-    type: "Finance",
-    description: project.description,
-    caseStudy: project.caseStudy,
+const financialProjects: Project[] = financeProjects.map((project) => ({
+  id: project.id,
+  title: `${project.company} — ${project.title}`,
+  type: "Finance",
+  description: project.description,
+  caseStudy: project.caseStudy,
 
-    tags: project.tags.map((tag, index) => ({
-      id: `${project.id}-${index}`,
-      name: tag,
-    })),
+  tags: project.tags.map((tag, index) => ({
+    id: `${project.id}-${index}`,
+    name: tag,
+  })),
 
-    source: project.repositoryUrl,
-    featured: true,
+  source: project.repositoryUrl,
+  featured: true,
 
-    status: project.repositoryUrl
-      ? "published"
-      : "pending",
-  })
-);
+  status: project.repositoryUrl ? "published" : "pending",
+}));
 
 const projects: Project[] = [
+  ...professionalProjects,
   ...financialProjects,
   ...analyticsProjects,
   ...softwareProjects,
