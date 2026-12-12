@@ -1,4 +1,3 @@
-
 import styled from "styled-components";
 
 export const ProjectArticle = styled.article`
@@ -9,29 +8,22 @@ export const ProjectArticle = styled.article`
 
   overflow: hidden;
 
-  background-color: ${({ theme }) =>
-    theme.colors.background};
+  background-color: ${({ theme }) => theme.colors.background};
 
-  border: 1px solid ${({ theme }) =>
-    theme.colors.border};
+  border: 1px solid ${({ theme }) => theme.colors.border};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius.xl};
+  border-radius: ${({ theme }) => theme.borderRadius.xl};
 
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
+  transition: transform 180ms ease, border-color 180ms ease,
     box-shadow 180ms ease;
 
   @media (hover: hover) {
     &:hover {
       transform: translateY(-4px);
 
-      border-color: ${({ theme }) =>
-        theme.colors.borderStrong};
+      border-color: ${({ theme }) => theme.colors.borderStrong};
 
-      box-shadow: ${({ theme }) =>
-        theme.shadows.lg};
+      box-shadow: ${({ theme }) => theme.shadows.lg};
     }
   }
 `;
@@ -44,11 +36,9 @@ export const ProjectPreview = styled.div`
 
   overflow: hidden;
 
-  background-color: ${({ theme }) =>
-    theme.colors.surface};
+  background-color: ${({ theme }) => theme.colors.surface};
 
-  border-bottom: 1px solid ${({ theme }) =>
-    theme.colors.border};
+  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 
   img {
     transition: transform 300ms ease;
@@ -87,20 +77,15 @@ export const PlaceholderIcon = styled.div`
   width: 72px;
   height: 72px;
 
-  color: ${({ theme }) =>
-    theme.colors.accent};
+  color: ${({ theme }) => theme.colors.accent};
 
-  background-color: ${({ theme }) =>
-    theme.colors.background};
+  background-color: ${({ theme }) => theme.colors.background};
 
-  border: 1px solid ${({ theme }) =>
-    theme.colors.border};
+  border: 1px solid ${({ theme }) => theme.colors.border};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius["2xl"]};
+  border-radius: ${({ theme }) => theme.borderRadius["2xl"]};
 
-  box-shadow: ${({ theme }) =>
-    theme.shadows.sm};
+  box-shadow: ${({ theme }) => theme.shadows.sm};
 
   svg {
     width: 36px;
@@ -109,17 +94,13 @@ export const PlaceholderIcon = styled.div`
 `;
 
 export const PlaceholderLabel = styled.span`
-  color: ${({ theme }) =>
-    theme.colors.textMuted};
+  color: ${({ theme }) => theme.colors.textMuted};
 
-  font-family: ${({ theme }) =>
-    theme.fonts.mono};
+  font-family: ${({ theme }) => theme.fonts.mono};
 
-  font-size: ${({ theme }) =>
-    theme.typography.caption};
+  font-size: ${({ theme }) => theme.typography.caption};
 
-  letter-spacing: ${({ theme }) =>
-    theme.typography.letterSpacing.wide};
+  letter-spacing: ${({ theme }) => theme.typography.letterSpacing.wide};
 
   text-transform: uppercase;
 `;
@@ -131,8 +112,7 @@ export const ProjectContent = styled.div`
   flex: 1;
   min-width: 0;
 
-  padding: ${({ theme }) =>
-    theme.spacing.lg};
+  padding: ${({ theme }) => theme.spacing.lg};
 `;
 
 export const ProjectMeta = styled.div`
@@ -143,25 +123,19 @@ export const ProjectMeta = styled.div`
 
   gap: ${({ theme }) => theme.spacing.sm};
 
-  margin-bottom: ${({ theme }) =>
-    theme.spacing.md};
+  margin-bottom: ${({ theme }) => theme.spacing.md};
 `;
 
 export const ProjectCategoryLabel = styled.span`
-  color: ${({ theme }) =>
-    theme.colors.accent};
+  color: ${({ theme }) => theme.colors.accent};
 
-  font-family: ${({ theme }) =>
-    theme.fonts.mono};
+  font-family: ${({ theme }) => theme.fonts.mono};
 
-  font-size: ${({ theme }) =>
-    theme.typography.caption};
+  font-size: ${({ theme }) => theme.typography.caption};
 
-  font-weight: ${({ theme }) =>
-    theme.typography.weight.medium};
+  font-weight: ${({ theme }) => theme.typography.weight.medium};
 
-  letter-spacing: ${({ theme }) =>
-    theme.typography.letterSpacing.wide};
+  letter-spacing: ${({ theme }) => theme.typography.letterSpacing.wide};
 
   text-transform: uppercase;
 `;
@@ -169,36 +143,78 @@ export const ProjectCategoryLabel = styled.span`
 export const FeaturedLabel = styled.span`
   padding: 4px 8px;
 
-  color: ${({ theme }) =>
-    theme.colors.textSecondary};
+  color: ${({ theme }) => theme.colors.textSecondary};
 
-  background-color: ${({ theme }) =>
-    theme.colors.surface};
+  background-color: ${({ theme }) => theme.colors.surface};
 
-  border: 1px solid ${({ theme }) =>
-    theme.colors.border};
+  border: 1px solid ${({ theme }) => theme.colors.border};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius.sm};
+  border-radius: ${({ theme }) => theme.borderRadius.sm};
 
-  font-size: ${({ theme }) =>
-    theme.typography.caption};
+  font-size: ${({ theme }) => theme.typography.caption};
 `;
 
 export const ProjectTitle = styled.h3`
   margin: 0 0 ${({ theme }) => theme.spacing.sm};
 
-  color: ${({ theme }) =>
-    theme.colors.textPrimary};
+  color: ${({ theme }) => theme.colors.textPrimary};
 
-  font-size: ${({ theme }) =>
-    theme.typography.h4};
+  font-size: ${({ theme }) => theme.typography.h4};
 
-  font-weight: ${({ theme }) =>
-    theme.typography.weight.semibold};
+  font-weight: ${({ theme }) => theme.typography.weight.semibold};
 
-  line-height: ${({ theme }) =>
-    theme.typography.lineHeight.heading};
+  line-height: ${({ theme }) => theme.typography.lineHeight.heading};
+
+  overflow-wrap: anywhere;
+`;
+
+export const ProfessionalProjectDetails = styled.div`
+  display: flex;
+  flex-direction: column;
+
+  gap: ${({ theme }) => theme.spacing.xs};
+
+  margin-bottom: ${({ theme }) => theme.spacing.md};
+
+  padding: ${({ theme }) => theme.spacing.md};
+
+  background-color: ${({ theme }) => theme.colors.surface};
+
+  border: 1px solid ${({ theme }) => theme.colors.border};
+
+  border-radius: ${({ theme }) => theme.borderRadius.md};
+`;
+
+export const ProfessionalProjectLabel = styled.span`
+  color: ${({ theme }) => theme.colors.accent};
+
+  font-family: ${({ theme }) => theme.fonts.mono};
+
+  font-size: ${({ theme }) => theme.typography.caption};
+
+  font-weight: ${({ theme }) => theme.typography.weight.medium};
+
+  letter-spacing: ${({ theme }) => theme.typography.letterSpacing.wide};
+
+  text-transform: uppercase;
+`;
+
+export const ProfessionalProjectRole = styled.span`
+  color: ${({ theme }) => theme.colors.textPrimary};
+
+  font-size: ${({ theme }) => theme.typography.small};
+
+  font-weight: ${({ theme }) => theme.typography.weight.semibold};
+
+  line-height: ${({ theme }) => theme.typography.lineHeight.heading};
+`;
+
+export const ProfessionalProjectAttribution = styled.span`
+  color: ${({ theme }) => theme.colors.textSecondary};
+
+  font-size: ${({ theme }) => theme.typography.caption};
+
+  line-height: ${({ theme }) => theme.typography.lineHeight.normal};
 
   overflow-wrap: anywhere;
 `;
@@ -206,14 +222,11 @@ export const ProjectTitle = styled.h3`
 export const ProjectDescription = styled.p`
   margin: 0 0 ${({ theme }) => theme.spacing.lg};
 
-  color: ${({ theme }) =>
-    theme.colors.textSecondary};
+  color: ${({ theme }) => theme.colors.textSecondary};
 
-  font-size: ${({ theme }) =>
-    theme.typography.small};
+  font-size: ${({ theme }) => theme.typography.small};
 
-  line-height: ${({ theme }) =>
-    theme.typography.lineHeight.relaxed};
+  line-height: ${({ theme }) => theme.typography.lineHeight.relaxed};
 `;
 
 export const ProjectTags = styled.ul`
@@ -232,20 +245,15 @@ export const ProjectTags = styled.ul`
 export const ProjectTag = styled.li`
   padding: 5px 10px;
 
-  color: ${({ theme }) =>
-    theme.colors.textSecondary};
+  color: ${({ theme }) => theme.colors.textSecondary};
 
-  background-color: ${({ theme }) =>
-    theme.colors.surface};
+  background-color: ${({ theme }) => theme.colors.surface};
 
-  border: 1px solid ${({ theme }) =>
-    theme.colors.border};
+  border: 1px solid ${({ theme }) => theme.colors.border};
 
-  border-radius: ${({ theme }) =>
-    theme.borderRadius.md};
+  border-radius: ${({ theme }) => theme.borderRadius.md};
 
-  font-size: ${({ theme }) =>
-    theme.typography.caption};
+  font-size: ${({ theme }) => theme.typography.caption};
 `;
 
 export const ProjectFooter = styled.div`
@@ -257,11 +265,9 @@ export const ProjectFooter = styled.div`
 
   margin-top: auto;
 
-  padding-top: ${({ theme }) =>
-    theme.spacing.md};
+  padding-top: ${({ theme }) => theme.spacing.md};
 
-  border-top: 1px solid ${({ theme }) =>
-    theme.colors.border};
+  border-top: 1px solid ${({ theme }) => theme.colors.border};
 `;
 
 export const ProjectLink = styled.a`
@@ -272,22 +278,18 @@ export const ProjectLink = styled.a`
 
   min-height: 44px;
 
-  color: ${({ theme }) =>
-    theme.colors.textPrimary};
+  color: ${({ theme }) => theme.colors.textPrimary};
 
-  font-size: ${({ theme }) =>
-    theme.typography.small};
+  font-size: ${({ theme }) => theme.typography.small};
 
-  font-weight: ${({ theme }) =>
-    theme.typography.weight.medium};
+  font-weight: ${({ theme }) => theme.typography.weight.medium};
 
   text-decoration: none;
 
   transition: color 180ms ease;
 
   &:hover {
-    color: ${({ theme }) =>
-      theme.colors.accent};
+    color: ${({ theme }) => theme.colors.accent};
   }
 
   svg {
@@ -306,11 +308,9 @@ export const ProjectPending = styled.span`
 
   min-height: 44px;
 
-  color: ${({ theme }) =>
-    theme.colors.textMuted};
+  color: ${({ theme }) => theme.colors.textMuted};
 
-  font-size: ${({ theme }) =>
-    theme.typography.small};
+  font-size: ${({ theme }) => theme.typography.small};
 
   svg {
     width: 16px;
