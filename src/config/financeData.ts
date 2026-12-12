@@ -86,27 +86,34 @@ export const financeProjects: FinanceProject[] = [
     title: "Three-Statement Financial Model",
 
     description:
-      "An independent financial modeling project examining Apple's financial performance through an integrated income statement, balance sheet, and cash flow statement.",
+      "An integrated Excel financial model analyzing Apple's FY2024–FY2026 historical performance and developing driver-based financial forecasts for FY2027–FY2029. Includes financial statement integration, scenario analysis, sensitivity analysis, and reconciliation controls.",
+
+    repositoryUrl:
+      "https://github.com/pjose92/Apple-Inc.-Three-Statement-Financial-Model",
 
     caseStudy: {
       objective:
-        "Develop practical financial modeling skills and examine the relationships between Apple's three primary financial statements.",
+        "Develop an integrated financial model to analyze Apple's historical financial performance, forecast future operating results, and evaluate the impact of changing business assumptions.",
 
       approach:
-        "Study the company's financial statements and their relationships within an integrated financial modeling framework.",
+        "Analyzed historical financial statements from Apple's FY2026 SEC Form 10-K and developed driver-based forecasts using separate Products and Services revenue assumptions, profitability metrics, working capital, capital expenditures, and financing assumptions.",
 
       implementation:
-        "Developed a three-statement financial model incorporating the income statement, balance sheet, and cash flow statement.",
+        "Built a 14-worksheet Excel model containing 502 formula cells, integrated income statement, balance sheet, and cash flow projections, financial dashboards, editable assumptions, Bear/Base/Bull operating scenarios, sensitivity analysis, and financial reconciliation controls.",
 
       outcome:
-        "An independent financial modeling project demonstrating the practical application of financial statement analysis and corporate finance concepts. Public documentation is pending.",
+        "The illustrative FY2027 base case projects $526.9 billion in revenue and $174.3 billion in operating income. The saved workbook documents 58 historical source line-item matches and nine passing forecast reconciliation checks. Forecasts are independent educational estimates and do not represent Apple management guidance.",
     },
 
     tags: [
+      "Microsoft Excel",
       "Financial Modeling",
       "Financial Statement Analysis",
-      "Corporate Finance",
-      "Three-Statement Modeling",
+      "FP&A",
+      "Financial Forecasting",
+      "Scenario Analysis",
+      "Sensitivity Analysis",
+      "SEC Filings",
     ],
   },
 ];
