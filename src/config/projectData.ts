@@ -10,7 +10,7 @@ const softwareProjects: Project[] = [
     description:
       "Designed and developed a responsive business website tailored to client requirements, delivering a streamlined online presence for a landscaping company.",
 
-    image: "/projects/spLandscape.png",
+    image: "/projects/spLandscape.webp",
 
     caseStudy: {
       objective:
@@ -46,7 +46,7 @@ const softwareProjects: Project[] = [
     description:
       "Recreated Apple's product storytelling experience through scroll-driven animations and interactive visual transitions. Designed specifically for desktop browsers.",
 
-    image: "/projects/Magic-Scroll.png",
+    image: "/projects/Magic-Scroll.webp",
 
     caseStudy: {
       objective:
@@ -84,7 +84,7 @@ const softwareProjects: Project[] = [
     description:
       "Developed an interactive password generation utility with customizable length and character options, emphasizing usability and configurable password creation.",
 
-    image: "/projects/passwordGenerator.png",
+    image: "/projects/passwordGenerator.webp",
 
     caseStudy: {
       objective:
@@ -125,7 +125,7 @@ const analyticsProjects: Project[] = [
     description:
       "Built an interactive Tableau dashboard exploring global cybersecurity incidents by attack type, frequency, and geographic region to identify patterns and emerging trends.",
 
-    image: "/projects/cybersec.png",
+    image: "/projects/cybersec.webp",
 
     caseStudy: {
       objective:
@@ -163,7 +163,7 @@ const analyticsProjects: Project[] = [
     description:
       "Analyzed Seattle Airbnb listings through an interactive Tableau dashboard, examining pricing, availability, ratings, and neighborhood-level trends to support rental market analysis.",
 
-    image: "/projects/airbnb.png",
+    image: "/projects/airbnb.webp",
 
     caseStudy: {
       objective:

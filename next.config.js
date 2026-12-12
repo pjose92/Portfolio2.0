@@ -1,18 +1,9 @@
-module.exports = {
-  // Only expose non-sensitive configuration.
-  env: {
-    ACCOUNT_INTERACTION_PUBLIC_KEY:
-      process.env.ACCOUNT_INTERACTION_PUBLIC_KEY,
-    INFURA_PROVIDER_ID:
-      process.env.INFURA_PROVIDER_ID,
-    ETHEREUM_NETWORK:
-      process.env.ETHEREUM_NETWORK,
-    CONTRACT_OWNER:
-      process.env.CONTRACT_OWNER,
-  },
-
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Explicitly define the application root.
   outputFileTracingRoot: __dirname,
 
+  // Enable additional React development checks.
   reactStrictMode: true,
 
   // Enable Styled Components compiler optimizations.
@@ -20,3 +11,5 @@ module.exports = {
     styledComponents: true,
   },
 };
+
+module.exports = nextConfig;

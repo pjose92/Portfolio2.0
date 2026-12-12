@@ -20,7 +20,7 @@ import {
 } from "react";
 
 import type { SectionId } from "@/types";
-import { useScrollReveal } from "@/hooks";
+import { useSectionReveal } from "@/hooks";
 import { throttle } from "@/utils";
 
 export default function Home() {
@@ -46,7 +46,7 @@ export default function Home() {
     [],
   );
 
-  useScrollReveal(revealSections);
+useSectionReveal(revealSections);
 
   // Update navigation according to the current scroll position.
   const handleActiveLink = useCallback(() => {

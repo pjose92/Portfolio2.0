@@ -1,7 +1,7 @@
 module.exports = {
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://jperezguerrero.com",
+    "https://www.jperezguerrero.com",
 
   changefreq: "monthly",
   priority: 0.7,
