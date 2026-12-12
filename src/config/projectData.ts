@@ -202,7 +202,7 @@ const analyticsProjects: Project[] = [
     description:
       "Processed and cleaned a public dataset exceeding 2 GB using Python and pandas, addressing data inconsistencies, formatting issues, and unnecessary records to prepare it for further analysis.",
 
-    image: "/projects/data-analyst-bg.jpg",
+    image: "/projects/data-analyst-bg.webp",
 
     caseStudy: {
       objective:
