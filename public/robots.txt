@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://jperezguerrero.com
+Host: https://www.jperezguerrero.com
 
 # Sitemaps
-Sitemap: https://jperezguerrero.com/sitemap.xml
+Sitemap: https://www.jperezguerrero.com/sitemap.xml

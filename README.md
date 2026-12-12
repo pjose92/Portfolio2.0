@@ -40,22 +40,22 @@ It is designed around three core disciplines:
 
 ## Technology Stack
 
-| Category           | Technology             |
-| ------------------ | ---------------------- |
-| Framework          | Next.js 16             |
-| UI Library         | React 19               |
-| Language           | TypeScript 6           |
-| Styling            | Styled Components 6    |
-| Typography         | Geist Sans, Geist Mono |
-| Icons              | React Icons            |
-| Animations         | ScrollReveal           |
-| Image Optimization | Next.js Image, Sharp   |
-| Code Quality       | ESLint 9, Prettier     |
-| Package Manager    | npm                    |
-| Runtime            | Node.js 26             |
-| SEO                | Next.js, next-sitemap  |
-| Analytics          | Vercel Analytics       |
-| Hosting            | Vercel                 |
+| Category           | Technology                               |
+| ------------------ | ---------------------------------------- |
+| Framework          | Next.js 16                               |
+| UI Library         | React 19                                 |
+| Language           | TypeScript 6                             |
+| Styling            | Styled Components 6                      |
+| Typography         | Geist Sans, Geist Mono                   |
+| Icons              | React Icons                              |
+| Animations         | IntersectionObserver, Web Animations API |
+| Image Optimization | Next.js Image, Sharp                     |
+| Code Quality       | ESLint 9, Prettier                       |
+| Package Manager    | npm                                      |
+| Runtime            | Node.js 26                               |
+| SEO                | Next.js, next-sitemap                    |
+| Analytics          | Vercel Analytics                         |
+| Hosting            | Vercel                                   |
 
 ## Project Architecture
 
@@ -311,10 +311,6 @@ To override the site URL locally, create a `.env.local` file:
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-The project also contains configuration for existing Ethereum integrations.
-
-Environment variables explicitly exposed through `next.config.js` must contain only non-sensitive values.
-
 Private keys, credentials, authentication tokens, and other secrets must never be committed to the repository or exposed through client-side configuration.
 
 ## Production Build
@@ -369,6 +365,69 @@ Feature branches are used for development and reviewed through pull requests bef
 - Finance and business positioning
 - Expandable project case studies
 - Multiple résumé support
+
+## Performance, Accessibility & SEO
+
+The portfolio is optimized for performance, accessibility,
+maintainability, and search engine discoverability.
+
+### Performance
+
+- WebP-optimized project images using Sharp.
+- 94.4% reduction in active project image storage.
+- Removal of unused dependencies and legacy assets.
+- Native IntersectionObserver and Web Animations API.
+- Next.js automatic image optimization.
+- Optimized Geist Sans and Geist Mono fonts.
+- Server-side rendering of Styled Components.
+
+### Accessibility
+
+- Semantic HTML structure.
+- Keyboard-accessible navigation and interactive components.
+- Visible keyboard focus indicators.
+- Reduced-motion preference support.
+- Responsive layouts across mobile and desktop devices.
+- Accessible project filters and expandable case studies.
+
+### Search Engine Optimization
+
+- Centralized metadata configuration.
+- Consistent canonical production URLs.
+- Open Graph and Twitter/X sharing metadata.
+- Dedicated 1200 × 630 social sharing image.
+- Person, WebSite, and ProfilePage JSON-LD structured data.
+- Automated sitemap and robots.txt generation.
+- Modern SVG and PNG favicons.
+
+### Security
+
+- HTTP security headers.
+- Disabled framework identification header.
+- Removal of obsolete Ethereum configuration.
+- No known dependency vulnerabilities at the latest audit.
+
+### Analytics
+
+Production traffic is monitored using Vercel Web Analytics.
+
+### Lighthouse Audit
+
+Local production build audited on December 12, 2026,
+using Lighthouse 13.5.0 and Chromium 158.
+
+| Category       | Mobile | Desktop |
+| -------------- | -----: | ------: |
+| Performance    |     95 |     100 |
+| Accessibility  |    100 |     100 |
+| Best Practices |     96 |      96 |
+| SEO            |    100 |     100 |
+
+Performance measurements may vary depending on
+network conditions, hardware, browser configuration,
+and deployment environment.
+
+Production deployment results are validated separately.
 
 ### Planned Improvements
 
