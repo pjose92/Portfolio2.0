@@ -1,13 +1,18 @@
-
 export interface SiteMetadata {
-  language: string;
+  name: string;
   title: string;
   description: string;
-  keywords: string;
-  url: string | undefined;
-  name: string;
-  location: string;
-  email: string;
-  github_account: string;
-  type: string;
+  url: string;
+  language: string;
+  locale: string;
+  type: "website";
+
+  image: {
+    path: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
+
+  themeColor: string;
 }
