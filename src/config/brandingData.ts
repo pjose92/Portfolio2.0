@@ -7,10 +7,7 @@ const brandingData = {
     accent: "Finance.",
   },
 
-  roles: [
-    "Software Engineer",
-    "Solutions Engineer",
-  ],
+  roles: ["Software Engineer", "Solutions Engineer"],
 
   summary:
     "I combine software engineering and data analytics with a growing expertise in financial modeling to build practical solutions and support better business decisions.",
@@ -36,12 +33,10 @@ const brandingData = {
   },
 
   seo: {
-    title:
-      "Jose Perez Guerrero | Engineering, Analytics & Finance",
+    title: "Jose Perez Guerrero | Engineering, Analytics & Finance",
 
     description:
       "Chicago-based software engineer combining technology, data analytics, and financial modeling to solve business challenges and support informed decisions.",
-
     keywords: [
       "Jose Perez Guerrero",
       "Chicago",

@@ -1,0 +1,28 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 128 128"
+>
+  <rect
+    width="128"
+    height="128"
+    rx="24"
+    fill="#0F172A"
+  />
+
+  <text
+    x="15"
+    y="83"
+    font-family="Arial, sans-serif"
+    font-size="62"
+    font-weight="700"
+    letter-spacing="-5"
+    fill="#FFFFFF"
+  >JP</text>
+
+  <circle
+    cx="108"
+    cy="78"
+    r="7"
+    fill="#3B82F6"
+  />
+</svg>

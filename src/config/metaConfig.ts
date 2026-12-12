@@ -2,33 +2,33 @@ import type { SiteMetadata } from "@/types";
 
 import brandingData from "./brandingData";
 import contactData from "./contactData";
-import socialMediaLinksData from "./socialMediaLinksData";
 
 const metaTag: SiteMetadata = {
-  language: "en_US",
+  name: contactData.name,
 
   title: brandingData.seo.title,
 
   description: brandingData.seo.description,
 
-  keywords: brandingData.seo.keywords.join(", "),
-
-  url:
+  url: (
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://jperezguerrero.com",
+    "https://www.jperezguerrero.com"
+  ).replace(/\/+$/, ""),
 
-  name: contactData.name,
+  language: "en",
 
-  location: contactData.location.city,
-
-  email: contactData.email,
-
-  github_account:
-    socialMediaLinksData.find(
-      (link) => link.name === "github"
-    )?.url ?? "",
+  locale: "en_US",
 
   type: "website",
+
+  image: {
+    path: "/og-image.png",
+    width: 1200,
+    height: 630,
+    alt: "Jose Perez Guerrero — Engineering, Analytics and Finance",
+  },
+
+  themeColor: "#FFFFFF",
 };
 
 export default metaTag;
